@@ -180,7 +180,7 @@ class StorageService
      */
     public function checkUserUploadPermission(string $roleName): bool
     {
-        return in_array($roleName, ['Руководитель', 'Менеджер', 'Сотрудник']);
+        return in_array($roleName, ['Суперадмин','Руководитель', 'Менеджер', 'Сотрудник']);
     }
 
     /**
