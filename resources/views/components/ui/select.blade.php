@@ -3,15 +3,18 @@
     'options'     => [],
     'selected'    => null,
     'id'          => null,
-    'name'        => null,        // необязательно: нужен, только если значение должно уйти в форму
+    'name'        => null,
     'placeholder' => null,
     'emptyText'   => 'Список пуст',
     'ariaLabel'   => null,
-    'variant'     => 'glass',     // glass | light
+    'variant'     => 'glass',
+    'teleport'    => false,
 ])
 
 @php
     $id = $id ?? $name ?? 'select-' . \Illuminate\Support\Str::random(6);
+
+    $options = $options instanceof \Illuminate\Contracts\Support\Arrayable ? $options->toArray() : $options;
 
     $current = $selected instanceof \BackedEnum ? $selected->value : $selected;
     if ($current === null || $current === '') {
@@ -54,12 +57,16 @@
         open: false,
         active: 0,
 
+        teleport: @js((bool) $teleport),
+        pos: { left: 0, width: 0, top: null, bottom: null, maxH: 240 },
+
         get selected() {
             return this.options.find(o => o.value === this.value)
         },
         show() {
             if (!this.options.length) return
             this.active = Math.max(0, this.options.findIndex(o => o.value === this.value))
+            this.place()
             this.open = true
             this.scrollToActive()
         },
@@ -91,21 +98,54 @@
                 this.$refs.list.querySelectorAll('[role=option]')[this.active]?.scrollIntoView({ block: 'nearest' })
             })
         },
+
+        // Позиционирование списка (только в режиме teleport)
+        place() {
+            if (!this.teleport) return
+
+            const r = this.$refs.button.getBoundingClientRect()
+
+            // кнопка уехала за пределы экрана при прокрутке → закрываем
+            if (this.open && (r.bottom < 0 || r.top > window.innerHeight)) {
+                this.close()
+                return
+            }
+
+            const gap = 6, margin = 8
+            const below = window.innerHeight - r.bottom - gap - margin
+            const above = r.top - gap - margin
+            const need = Math.min(240, this.options.length * 36 + 14) // ~высота пункта + padding списка
+            const flip = below < need && above > below                // мало места снизу → открыть вверх
+
+            this.pos = {
+                left: r.left,
+                width: r.width,
+                top: flip ? null : r.bottom + gap,
+                bottom: flip ? window.innerHeight - r.top + gap : null,
+                maxH: Math.max(120, Math.min(240, flip ? above : below)),
+            }
+        },
     }"
     x-modelable="value"
-   x-init="
-    Object.defineProperty($refs.input, 'value', {
-        get: function() { return this.getAttribute('value') || ''; },
-        set: function(val) {
-            this.setAttribute('value', val);
-            value = String(val);
-        }
-    });
-"
+    x-init="
+        Object.defineProperty($refs.input, 'value', {
+            configurable: true,
+            get: function() { return this.getAttribute('value') || ''; },
+            set: function(val) {
+                this.setAttribute('value', val);
+                value = String(val);
+            }
+        });
+    "
     @select-set="value = String($event.detail)"
     @select-options="options = $event.detail.map(o => ({ value: String(o.value), label: o.label }))"
-    @click.outside="close()"
-    @keydown.escape.stop="open && (close(), $refs.button.focus())"
+    {{-- при teleport список не потомок корня, поэтому @click.outside не подходит --}}
+    @click.window="if (open && !$el.contains($event.target) && !$refs.list.contains($event.target)) close()"
+    @if ($teleport)
+        @resize.window="open && place()"
+        @scroll.window.capture="open && $event.target !== $refs.list && place()"
+    @endif
+    @keydown.escape="if (open) { $event.stopPropagation(); close(); $refs.button.focus() }"
     {{ $attributes->merge(['class' => 'relative']) }}
 >
     <input
@@ -150,37 +190,54 @@
         ></i>
     </button>
 
-    <ul
-        id="{{ $id }}-listbox"
-        x-ref="list"
-        x-show="open"
-        style="display: none"
-        x-transition:enter="transition ease-out duration-150"
-        x-transition:enter-start="opacity-0 -translate-y-1"
-        x-transition:enter-end="opacity-100 translate-y-0"
-        x-transition:leave="transition ease-in duration-100"
-        x-transition:leave-start="opacity-100 translate-y-0"
-        x-transition:leave-end="opacity-0 -translate-y-1"
-        role="listbox"
-        tabindex="-1"
-        class="absolute z-30 mt-1.5 w-full max-h-60 overflow-auto py-1.5 bg-white border border-slate-200 rounded-xl shadow-lg shadow-slate-900/10 focus:outline-none"
-    >
-        <template x-for="(option, index) in options" :key="option.value">
-            <li
-                role="option"
-                :id="'{{ $id }}-option-' + index"
-                :aria-selected="option.value === value"
-                class="mx-1.5 px-3 py-2 flex items-center justify-between gap-3 rounded-lg text-sm text-slate-700 cursor-pointer"
-                :class="{
-                    'bg-emerald-50 text-emerald-700': active === index,
-                    'font-medium': option.value === value,
+    @if ($teleport)
+    <template x-teleport="body">
+    @endif
+        <ul
+            id="{{ $id }}-listbox"
+            x-ref="list"
+            x-show="open"
+            style="display: none"
+            @if ($teleport)
+                :style="{
+                    left: pos.left + 'px',
+                    width: pos.width + 'px',
+                    top: pos.top !== null ? pos.top + 'px' : 'auto',
+                    bottom: pos.bottom !== null ? pos.bottom + 'px' : 'auto',
+                    maxHeight: pos.maxH + 'px',
                 }"
-                @click="choose(index)"
-                @mousemove="if (active !== index) active = index"
-            >
-                <span class="truncate" x-text="option.label"></span>
-                <i x-show="option.value === value" class="fas fa-check text-emerald-500 text-[10px] shrink-0"></i>
-            </li>
-        </template>
-    </ul>
+                {{-- фокус может оказаться на списке (клик по скроллбару), а он вне корня --}}
+                @keydown.escape.stop="close(); $refs.button.focus()"
+            @endif
+            x-transition:enter="transition ease-out duration-150"
+            x-transition:enter-start="opacity-0 -translate-y-1"
+            x-transition:enter-end="opacity-100 translate-y-0"
+            x-transition:leave="transition ease-in duration-100"
+            x-transition:leave-start="opacity-100 translate-y-0"
+            x-transition:leave-end="opacity-0 -translate-y-1"
+            role="listbox"
+            tabindex="-1"
+            class="{{ $teleport ? 'fixed z-[60]' : 'absolute z-30 mt-1.5 w-full' }} max-h-60 overflow-auto py-1.5 bg-white border border-slate-200 rounded-xl shadow-lg shadow-slate-900/10 focus:outline-none"
+        >
+            <template x-for="(option, index) in options" :key="option.value">
+                <li
+                    role="option"
+                    :id="'{{ $id }}-option-' + index"
+                    :aria-selected="option.value === value"
+                    class="mx-1.5 px-3 py-2 flex items-center justify-between gap-3 rounded-lg text-sm text-slate-700 cursor-pointer"
+                    :class="{
+                        'bg-emerald-50 text-emerald-700': active === index,
+                        'font-medium': option.value === value,
+                    }"
+                    @click="choose(index)"
+                    @mousemove="if (active !== index) active = index"
+                >
+                    <span class="truncate" x-text="option.label"></span>
+                    <i x-show="option.value === value" class="fas fa-check text-emerald-500 text-[10px] shrink-0"></i>
+                </li>
+            </template>
+        </ul>
+    @if ($teleport)
+    </template>
+    @endif
 </div>

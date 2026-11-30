@@ -5,7 +5,7 @@ const ITEMS = {
     start:   { fn: 'startTask',              icon: 'fa-play',         color: 'text-green-500',  label: 'Начать' },
     review:  { fn: 'sendForReview',          icon: 'fa-check-circle', color: 'text-green-500',  label: 'На проверку' },
     approve: { fn: 'approveTask',            icon: 'fa-check-double', color: 'text-green-500',  label: 'Одобрить' },
-    welcomeApprove:{ fn:'approveTask',       icon:'fa-check-circle',  color:'text-green-500',   label:'Завершить'},
+    welcomeApprove:{ fn:'approveTask',       icon: 'fa-check-circle', color:'text-green-500',   label:'Завершить'},
     revise:  { fn: 'returnTaskToWork',       icon: 'fa-redo',         color: 'text-orange-500', label: 'На доработку' },
     reject:  { fn: 'showRejectModal',        icon: 'fa-times-circle', color: '',                label: 'Отказаться', text: 'text-red-600' },
 };

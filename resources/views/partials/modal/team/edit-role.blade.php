@@ -50,6 +50,7 @@
                     ariaLabel="Новая роль"
                     class="w-full"
                     :options="[]"
+                    :teleport="true"
                 />
             </div>
             <!-- Кнопки действий -->

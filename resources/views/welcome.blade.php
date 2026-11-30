@@ -453,7 +453,7 @@
                                 </div>
 
                                 <div class="grid grid-cols-2 gap-3">
-                                    <div class="relative">
+                                    <!-- <div class="relative">
                                         <i
                                             class="fas fa-flag absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 text-sm"
                                         ></i>
@@ -477,8 +477,20 @@
                                         <i
                                             class="fas fa-chevron-down absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 text-xs pointer-events-none"
                                         ></i>
-                                    </div>
-
+                                    </div> -->
+                               <x-ui.select
+                                    id="quickTaskPriority"
+                                    variant="light"
+                                    aria-label="Приоритет задачи"
+                                    class="w-full"
+                                    :selected="$priority ?? 'средний'"
+                                    :options="[
+                                        'низкий' => 'Низкий',
+                                        'средний' => '⚡ Средний',
+                                        'высокий' => 'Высокий',
+                                        'критический' => 'Критический',
+                                    ]"
+                                />
                                     <div class="relative">
                                         <i
                                             class="fas fa-calendar-alt absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 text-sm"
@@ -1717,6 +1729,8 @@
                 closeConfirmRestoreModal();
             if (e.target.id === "confirmForceDeleteModal")
                 closeConfirmForceDeleteModal();
+            if(e.target.id ==="taskModal")
+                closeTaskModal();
         });
 
         // Закрытие по Escape
@@ -1725,6 +1739,7 @@
                 closeConfirmArchiveModal();
                 closeConfirmRestoreModal();
                 closeConfirmForceDeleteModal();
+                closeTaskModal();
             }
         });
     </script>
