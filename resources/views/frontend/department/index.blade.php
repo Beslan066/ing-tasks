@@ -53,7 +53,6 @@
                         <x-ui.button
                 class="flex-1 px-3 py-2 md:px-6 md:py-2 text-[16px]"
                 variant="action"
-                icon="fas fa-plus"
                  onclick="openDepartmentModal()"
             >
                 <span>Новый отдел</span>

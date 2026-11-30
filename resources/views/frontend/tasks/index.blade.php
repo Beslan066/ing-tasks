@@ -10,7 +10,6 @@
             </div>
             <div class="flex space-x-4">
                 <button class="bg-primary text-white px-4 py-2 rounded-lg flex items-center space-x-2 hover:bg-secondary transition">
-                    <i class="fas fa-plus"></i>
                     <span>Новая задача</span>
                 </button>
                 <button class="bg-white border border-gray-300 text-gray-700 px-4 py-2 rounded-lg flex items-center space-x-2 hover:bg-gray-50 transition">

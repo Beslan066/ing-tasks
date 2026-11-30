@@ -137,7 +137,6 @@ $sortKey = request('sort', 'created_at') . '_' . request('order', 'desc');
                 id="newTaskBtn"
                 class="flex-1 px-3 py-2 md:px-6 md:py-2 text-[16px]"
                 variant="action"
-                icon="fas fa-plus"
                 onclick="openTaskModal()">
                 <span>Новая задача</span>
             </x-ui.button>
