@@ -84,131 +84,110 @@
             </div>
         </div>
 
-        <!-- Раскрывающаяся панель фильтров - ВАРИАНТ С ФОНОМ -->
-        @if($backgroundEnabled && $backgroundImage)
-            <div x-show="showFilters"
-                 x-transition:enter="transition ease-out duration-300"
-                 x-transition:enter-start="opacity-0 transform -translate-y-4"
-                 x-transition:enter-end="opacity-100 transform translate-y-0"
-                 x-transition:leave="transition ease-in duration-200"
-                 x-transition:leave-start="opacity-100 transform translate-y-0"
-                 x-transition:leave-end="opacity-0 transform -translate-y-4"
-                 class="backdrop-blur-md bg-transparent/20 rounded-lg shadow-md p-6 mb-8">
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div>
-                        <label class="block text-sm font-medium text-white mb-2">Поиск</label>
-                        <input type="text" x-model="filters.search" @input.debounce.500ms="loadPhotos"
-                               class="w-full px-4 py-2 border-none bg-transparent/20 rounded-lg outline-none placeholder:text-white"
-                               placeholder="Название, описание...">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-white mb-2">Категория</label>
-                        <select x-model="filters.category" @change="loadPhotos"
-                                class="w-full px-4 py-2 border-none bg-transparent/20 rounded-lg outline-none text-white">
-                            <option value="">Все категории</option>
-                            <template x-for="category in categoriesData" :key="category.id">
-                                <option :value="category.id" x-text="category.name"></option>
-                            </template>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-white mb-2">Теги</label>
-                        <select x-model="filters.tags" @change="loadPhotos"
-                                class="w-full px-4 py-2 border-none bg-transparent/20 rounded-lg outline-none text-white">
-                            <option value="">Все теги</option>
-                            <template x-for="tag in tagsData" :key="tag.id">
-                                <option :value="tag.id" x-text="tag.name"></option>
-                            </template>
-                        </select>
-                    </div>
-                </div>
-                <div x-show="hasActiveFilters" class="mt-4 flex flex-wrap gap-2">
+        @php
+    $dark = $backgroundEnabled && $backgroundImage;
+
+    $wrap = $dark
+        ? 'backdrop-blur-md bg-black/20'
+        : 'bg-white';
+
+    $label = $dark
+        ? 'text-white'
+        : 'text-gray-700';
+
+    $input = 'w-full px-3 py-2 text-sm border rounded-lg focus:outline-none transition-all duration-200 '
+        . ($dark
+            ? 'bg-white/10 border-white/20 text-white backdrop-blur-md placeholder:text-white/60 hover:bg-white/15 hover:border-white/30 focus:border-emerald-400 focus:ring-4 focus:ring-emerald-400/20'
+            : 'bg-slate-50/50 border-slate-200 text-slate-700 placeholder:text-slate-400 hover:border-slate-300 focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10');
+
+    $variant = $dark ? 'glass' : 'light';
+
+    $chip = $dark ? 'bg-white/15 text-white' : null;
+@endphp
+
+<!-- Раскрывающаяся панель фильтров -->
+<div x-show="showFilters"
+     x-cloak
+     x-transition:enter="transition ease-out duration-300"
+     x-transition:enter-start="opacity-0 transform -translate-y-4"
+     x-transition:enter-end="opacity-100 transform translate-y-0"
+     x-transition:leave="transition ease-in duration-200"
+     x-transition:leave-start="opacity-100 transform translate-y-0"
+     x-transition:leave-end="opacity-0 transform -translate-y-4"
+     class="relative z-[3] rounded-lg mb-[20px] {{ $wrap }}">
+    <div class="mx-auto px-4 sm:px-6 lg:px-8 py-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
+
+            <!-- Поиск -->
+            <div class="sm:col-span-2 lg:col-span-1">
+                <label for="photoFilterSearch" class="block text-sm font-medium mb-1 {{ $label }}">Поиск</label>
+                <input type="text"
+                       id="photoFilterSearch"
+                       x-model="filters.search"
+                       @input.debounce.500ms="loadPhotos"
+                       class="{{ $input }}"
+                       placeholder="Название, описание...">
+            </div>
+
+            <!-- Категория -->
+            <div>
+                <label for="photoFilterCategory-button" class="block text-sm font-medium mb-1 {{ $label }}">Категория</label>
+                <x-ui.select
+                    id="photoFilterCategory"
+                    :variant="$variant"
+                    :teleport="true"
+                    :options="['' => 'Все категории']"
+                    x-model="filters.category"
+                    @change="loadPhotos"
+                    x-effect="$el.dispatchEvent(new CustomEvent('select-options', { detail: [{ value: '', label: 'Все категории' }, ...categoriesData.map(c => ({ value: c.id, label: c.name }))] }))" />
+            </div>
+
+            <!-- Теги -->
+            <div>
+                <label for="photoFilterTags-button" class="block text-sm font-medium mb-1 {{ $label }}">Теги</label>
+                <x-ui.select
+                    id="photoFilterTags"
+                    :variant="$variant"
+                    :teleport="true"
+                    :options="['' => 'Все теги']"
+                    x-model="filters.tags"
+                    @change="loadPhotos"
+                    x-effect="$el.dispatchEvent(new CustomEvent('select-options', { detail: [{ value: '', label: 'Все теги' }, ...tagsData.map(t => ({ value: t.id, label: t.name }))] }))" />
+            </div>
+
+            <!-- Активные фильтры и сброс -->
+            <div x-show="hasActiveFilters"
+                 class="sm:col-span-2 lg:col-span-3 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
+                <div class="flex flex-wrap gap-2">
                     <template x-if="filters.search">
-                        <span class="inline-flex items-center gap-1 bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">
+                        <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-sm {{ $chip ?? 'bg-blue-100 text-blue-800' }}">
                             Поиск: <span x-text="filters.search"></span>
-                            <button @click="filters.search = ''; loadPhotos();" class="hover:text-blue-900">×</button>
+                            <button type="button" @click="filters.search = ''; loadPhotos();" class="hover:opacity-70">×</button>
                         </span>
                     </template>
                     <template x-if="filters.category">
-                        <span class="inline-flex items-center gap-1 bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">
+                        <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-sm {{ $chip ?? 'bg-green-100 text-green-800' }}">
                             Категория: <span x-text="getCategoryName(filters.category)"></span>
-                            <button @click="filters.category = ''; loadPhotos();" class="hover:text-green-900">×</button>
+                            <button type="button" @click="filters.category = ''; loadPhotos();" class="hover:opacity-70">×</button>
                         </span>
                     </template>
                     <template x-if="filters.tags">
-                        <span class="inline-flex items-center gap-1 bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm">
+                        <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-sm {{ $chip ?? 'bg-purple-100 text-purple-800' }}">
                             Тег: <span x-text="getTagName(filters.tags)"></span>
-                            <button @click="filters.tags = ''; loadPhotos();" class="hover:text-purple-900">×</button>
+                            <button type="button" @click="filters.tags = ''; loadPhotos();" class="hover:opacity-70">×</button>
                         </span>
                     </template>
-                    <button @click="clearFilters" class="text-gray-500 hover:text-gray-700 text-sm flex items-center gap-1">
-                        Очистить все
-                    </button>
                 </div>
+
+                <button type="button"
+                        @click="clearFilters"
+                        class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition text-center text-sm md:text-base">
+                    Сбросить
+                </button>
             </div>
-        @else
-            <!-- Раскрывающаяся панель фильтров - ОБЫЧНЫЙ ВАРИАНТ -->
-            <div x-show="showFilters"
-                 x-transition:enter="transition ease-out duration-300"
-                 x-transition:enter-start="opacity-0 transform -translate-y-4"
-                 x-transition:enter-end="opacity-100 transform translate-y-0"
-                 x-transition:leave="transition ease-in duration-200"
-                 x-transition:leave-start="opacity-100 transform translate-y-0"
-                 x-transition:leave-end="opacity-0 transform -translate-y-4"
-                 class="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 mb-8">
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Поиск</label>
-                        <input type="text" x-model="filters.search" @input.debounce.500ms="loadPhotos"
-                               class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-green-500 focus:border-green-500 dark:bg-gray-700 dark:text-white"
-                               placeholder="Название, описание...">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Категория</label>
-                        <select x-model="filters.category" @change="loadPhotos"
-                                class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-green-500 focus:border-green-500 dark:text-white bg-white">
-                            <option value="">Все категории</option>
-                            <template x-for="category in categoriesData" :key="category.id">
-                                <option :value="category.id" x-text="category.name"></option>
-                            </template>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Теги</label>
-                        <select x-model="filters.tags" @change="loadPhotos"
-                                class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-green-500 focus:border-green-500 dark:bg-gray-700 dark:text-white">
-                            <option value="">Все теги</option>
-                            <template x-for="tag in tagsData" :key="tag.id">
-                                <option :value="tag.id" x-text="tag.name"></option>
-                            </template>
-                        </select>
-                    </div>
-                </div>
-                <div x-show="hasActiveFilters" class="mt-4 flex flex-wrap gap-2">
-                    <template x-if="filters.search">
-                        <span class="inline-flex items-center gap-1 bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">
-                            Поиск: <span x-text="filters.search"></span>
-                            <button @click="filters.search = ''; loadPhotos();" class="hover:text-blue-900">×</button>
-                        </span>
-                    </template>
-                    <template x-if="filters.category">
-                        <span class="inline-flex items-center gap-1 bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">
-                            Категория: <span x-text="getCategoryName(filters.category)"></span>
-                            <button @click="filters.category = ''; loadPhotos();" class="hover:text-green-900">×</button>
-                        </span>
-                    </template>
-                    <template x-if="filters.tags">
-                        <span class="inline-flex items-center gap-1 bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm">
-                            Тег: <span x-text="getTagName(filters.tags)"></span>
-                            <button @click="filters.tags = ''; loadPhotos();" class="hover:text-purple-900">×</button>
-                        </span>
-                    </template>
-                    <button @click="clearFilters" class="text-gray-500 hover:text-gray-700 text-sm flex items-center gap-1">
-                        Очистить все
-                    </button>
-                </div>
-            </div>
-        @endif
+        </div>
+    </div>
+</div>
 
         <!-- Быстрые категории -->
         <div class="flex items-center justify-center py-4 flex-wrap gap-2 mb-8">

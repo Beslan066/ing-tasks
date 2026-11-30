@@ -365,7 +365,7 @@ class FileStorageController extends Controller
     private function checkUploadPermission($user): bool
     {
         // Руководитель, менеджер и сотрудник могут загружать файлы
-        return in_array($user->role->name, ['Руководитель', 'Менеджер', 'Сотрудник']);
+        return in_array($user->role->name, ['Суперадмин','Руководитель', 'Менеджер', 'Сотрудник']);
     }
 
     /**

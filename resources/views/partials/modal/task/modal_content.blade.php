@@ -230,16 +230,24 @@
                         class="col-span-3 max-[1250px]:col-span-2 max-[800px]:col-span-4">
                         На проверку
                     </x-ui.button>
-                @else
-                    <x-ui.button
+                @elseif($task->status === 'на проверке')
+                <x-ui.button
                         variant="action"
                         icon="fas fa-check"
                         onclick="approveTask({{ $task->id }})"
                         class="col-span-3 max-[1250px]:col-span-2 max-[800px]:col-span-4">
                         Завершить
                     </x-ui.button>
+                @else
+                    <x-ui.button
+                        variant="action"
+                        icon="fas fa-undo"
+                        class="col-span-3 max-[1250px]:col-span-2 max-[800px]:col-span-4">
+                        Вернуть на доработку
+                    </x-ui.button>
                 @endif
 
+                @if($task->status !== 'выполнена')
                 <x-ui.button
                     variant="danger-outline"
                     icon="fas fa-times-circle"
@@ -247,6 +255,7 @@
                     class="col-span-3 max-[1250px]:col-span-2 max-[800px]:col-span-4">
                     Отказаться
                 </x-ui.button>
+                @endif
             </div>
 
             {{-- Дополнительные ссылки --}}

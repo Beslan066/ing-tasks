@@ -164,29 +164,30 @@
                         label="Отдел"
                         class="flex-1 min-w-[200px]"
                         :options="$filterDepartmentOptions" />
-
-                    <div class="flex items-end gap-2">
-                          <x-ui.button variant="primary" icon="fas fa-search" onclick="applyFilters()">Применить</x-ui.button>
-                          <x-ui.button variant="outline" icon="fas fa-undo" onclick="resetFilters()">Сбросить</x-ui.button>
-                    </div>
-                </div>
-
-                <div class="mt-3">
-                    <!-- Сортировка -->
+                        <!-- Сортировка -->
                     <x-form.input-select
                         id="sortBy"
                         variant="dark"
+                        label="Сортировка"
                         aria-label="Сортировка задач"
                         selected="created_at_desc"
                         class="w-full sm:w-72"
                         onchange="sortTasks()"
                         :options="$filterSortOptions" />
+                    <div class="flex items-end gap-2">
+                          <x-ui.button variant="primary" icon="fas fa-search" onclick="applyFilters()">Применить</x-ui.button>
+                          <x-ui.button variant="outline" icon="fas fa-undo" onclick="resetFilters()">Сбросить</x-ui.button>
+                    </div>
                 </div>
             </div>
         @else
             <div id="filtersPanel" class="bg-white rounded-lg shadow mb-6 p-4 hidden transition-all duration-300 relative z-20">
                 <div class="flex flex-wrap gap-4">
-
+                    <div class="flex-[2] min-w-[250px]">
+                        <label for="searchTask" class="block text-[13px] font-medium text-slate-600 mb-1.5">Поиск</label>
+                        <input type="text" id="searchTask" placeholder="Поиск по названию или описанию..."
+                            class="w-full px-4 py-2.5 text-sm text-slate-700 placeholder:text-slate-400 bg-slate-50/50 border border-slate-200 hover:border-slate-300 rounded-xl focus:bg-white focus:outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all duration-200">
+                    </div>
                     <x-form.input-select
                         id="statusFilter"
                         variant="light"
@@ -200,12 +201,16 @@
                         label="Отдел"
                         class="flex-1 min-w-[200px]"
                         :options="$filterDepartmentOptions" />
-
-                    <div class="flex-[2] min-w-[250px]">
-                        <label for="searchTask" class="block text-[13px] font-medium text-slate-600 mb-1.5">Поиск</label>
-                        <input type="text" id="searchTask" placeholder="Поиск по названию или описанию..."
-                            class="w-full px-4 py-2.5 text-sm text-slate-700 placeholder:text-slate-400 bg-slate-50/50 border border-slate-200 hover:border-slate-300 rounded-xl focus:bg-white focus:outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all duration-200">
-                    </div>
+                         <!-- Сортировка -->
+                    <x-form.input-select
+                        id="sortBy"
+                        variant="light"
+                        label="Сортировка"
+                        aria-label="Сортировка задач"
+                        selected="created_at_desc"
+                        class="w-full sm:w-72"
+                        onchange="sortTasks()"
+                        :options="$filterSortOptions" />
 
                     <div class="flex items-end gap-2">
                         <!-- <button onclick="applyFilters()"
@@ -219,18 +224,6 @@
                         </button> -->
                       <x-ui.button variant="outline" icon="fas fa-undo" onclick="resetFilters()">Сбросить</x-ui.button>
                     </div>
-                </div>
-
-                <div class="mt-3">
-                    <!-- Сортировка -->
-                    <x-form.input-select
-                        id="sortBy"
-                        variant="light"
-                        aria-label="Сортировка задач"
-                        selected="created_at_desc"
-                        class="w-full sm:w-72"
-                        onchange="sortTasks()"
-                        :options="$filterSortOptions" />
                 </div>
             </div>
         @endif
