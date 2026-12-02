@@ -48,13 +48,20 @@
                     </template>
                 </button>
 
-                <button @click="showUploadModal = true"
+                <!-- <button @click="showUploadModal = true"
                         class="flex items-center gap-2 bg-gradient-to-br from-emerald-500 to-emerald-600 text-white px-6 py-3 rounded-lg font-medium hover:shadow-[0_8px_30px_rgba(16,185,129,0.35)] hover:-translate-y-0.5 transition-all duration-300">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
                     </svg>
                     Добавить
-                </button>
+                </button> -->
+                 <x-ui.button
+                class="flex-1 px-3 py-2 md:px-6 md:py-2 text-[16px]"
+                variant="action"
+               @click="showUploadModal = true"
+            >
+                <span>Добавить</span>
+            </x-ui.button>
             </div>
         </div>
 
@@ -276,10 +283,13 @@
                                x-text="hasActiveFilters ? 'Попробуйте изменить параметры поиска' : 'Будьте первым, кто добавит фотографию!'">
                             </p>
                         @endif
-                        <button @click="hasActiveFilters ? clearFilters() : (showUploadModal = true)"
-                                class="bg-gradient-to-br from-emerald-500 to-emerald-600 text-white px-6 py-3 rounded-lg font-medium hover:shadow-[0_8px_30px_rgba(16,185,129,0.35)] hover:-translate-y-0.5 transition-all duration-300">
-                            <span x-text="hasActiveFilters ? 'Сбросить фильтры' : 'Добавить фото'"></span>
-                        </button>
+                       <x-ui.button
+                                class="px-3 py-2 md:px-6 md:py-2 text-[16px] mx-auto my-0"
+                                variant="action"
+                            @click="hasActiveFilters ? clearFilters() : (showUploadModal = true)"
+                            >
+                                <span x-text="hasActiveFilters ? 'Сбросить фильтры' : 'Добавить фото'"></span>
+                            </x-ui.button>
                     </div>
                 </div>
             </template>

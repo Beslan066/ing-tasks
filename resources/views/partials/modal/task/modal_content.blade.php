@@ -241,7 +241,7 @@
                 @else
                     <x-ui.button
                         variant="action"
-                        icon="fas fa-undo"
+                        icon="fas fa-reply"
                         class="col-span-3 max-[1250px]:col-span-2 max-[800px]:col-span-4">
                         Вернуть на доработку
                     </x-ui.button>

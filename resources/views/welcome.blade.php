@@ -1730,6 +1730,8 @@
                 closeConfirmForceDeleteModal();
             if(e.target.id ==="taskModal")
                 closeTaskModal();
+            if(e.target.id ==="editTaskModal")
+                closeEditModal();
         });
 
         // Закрытие по Escape
@@ -1739,6 +1741,7 @@
                 closeConfirmRestoreModal();
                 closeConfirmForceDeleteModal();
                 closeTaskModal();
+                closeEditModal();
             }
         });
     </script>
