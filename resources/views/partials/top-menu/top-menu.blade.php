@@ -16,33 +16,33 @@
             <ul>
                 <li>
                     <a href="{{route('allTeamTasks')}}" class="top-menu__link text-white">
-                        <span class="font-medium">
+                        <span class="font-medium text-[16px]">
                             Задачи
                         </span>
                     </a>
                 </li>
                 <li><a href="#" class="top-menu__link text-white">
-                        <span class="font-medium">
+                        <span class="font-medium text-[16px]">
                             Аналитика
                         </span>
                     </a>
                 </li>
 
                 <li><a href="{{route('events.index')}}" class="top-menu__link text-white">
-                        <span class="font-medium">
+                        <span class="font-medium text-[16px]">
                             Календарь
                         </span>
                     </a>
                 </li>
                 <li>
                     <a href="#" class="top-menu__link text-white">
-                        <span class="font-medium">
+                        <span class="font-medium text-[16px]">
                             Отчеты
                         </span>
                     </a>
                 </li>
                 <li><a href="{{route('activity.index')}}" class="top-menu__link text-white">
-                        <span class="font-medium">
+                        <span class="font-medium text-[16px]">
                             Лента
                         </span>
                     </a>
@@ -71,11 +71,16 @@
                     @endif
                 </div>
             @endif
-             <button type="button" class="w-10 h-10 rounded-lg overflow-hidden bg-gradient-to-br
+             <a href="/profile" class="w-10 h-10 rounded-lg overflow-hidden bg-gradient-to-br
+                                    from-primary-500 to-primary-700 flex items-center justify-center
+                                    text-white font-bold shadow-lg">
+                 <img class="rounded" src="{{asset('storage/' . auth()->user()->avatar)}}" alt="{{auth()->user()->name}}">
+             </a>
+             <!-- <button type="button" class="w-10 h-10 rounded-lg overflow-hidden bg-gradient-to-br
                                     from-primary-500 to-primary-700 flex items-center justify-center
                                     text-white font-bold shadow-lg" onclick="userProfileModal()">
                  <img class="rounded" src="{{asset('storage/' . auth()->user()->avatar)}}" alt="{{auth()->user()->name}}">
-             </button>
+             </button> -->
         </div>
     </div>
 </div>

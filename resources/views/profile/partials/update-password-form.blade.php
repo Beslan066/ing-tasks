@@ -32,7 +32,7 @@
         </div>
 
         <div class="flex items-center gap-4">
-            <x-primary-button>{{ __('Обновить') }}</x-primary-button>
+            <x-ui.button type="submit">{{ __('Обновить') }}</x-ui.button>
 
             @if (session('status') === 'password-updated')
                 <p

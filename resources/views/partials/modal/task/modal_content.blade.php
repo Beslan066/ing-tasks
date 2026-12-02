@@ -203,7 +203,7 @@
                 </div>
             @else
                 <div class="mt-5 pt-5 border-t-2 border-slate-100">
-                    <div class="text-[11px] text-slate-500 p-3 bg-slate-50 border border-slate-200 rounded-lg text-center font-medium">
+                    <div class="text-[13px] text-slate-500 p-3 bg-slate-50 border border-slate-200 rounded-lg text-center font-medium">
                         <i class="fas fa-paperclip mr-1.5 opacity-60"></i>Нет вложений
                     </div>
                 </div>
@@ -294,24 +294,24 @@
         <div class="items-center border-b border-slate-200 bg-white flex rounded-tr-[24px] max-[800px]:rounded-none overflow-hidden">
             <button onclick="switchTaskTab('info')"
                     id="tabInfoBtn"
-                    class="flex-1 px-4 py-3.5 text-[13px] font-semibold transition-all duration-200 border-b-2 border-transparent text-slate-500 hover:text-slate-800 hidden max-[800px]:block">
+                    class="flex-1 px-4 py-3.5 text-[15px] font-semibold transition-all duration-200 border-b-2 border-transparent text-slate-500 hover:text-slate-800 hidden max-[800px]:block">
                 <i class="fas fa-info-circle mr-1.5 opacity-70"></i>
                 <span class="max-[500px]:hidden">Информация</span>
                 <span class="hidden max-[500px]:inline">Инфо</span>
             </button>
             <button onclick="switchTaskTab('comments')"
                     id="tabCommentsBtn"
-                    class="flex-1 px-4 py-3.5 text-[13px] font-semibold transition-all duration-200 border-b-2 border-transparent text-slate-500 hover:text-slate-800">
+                    class="flex-1 px-4 py-3.5 text-[15px] font-semibold transition-all duration-200 border-b-2 border-transparent text-slate-500 hover:text-slate-800">
                 <i class="fas fa-comments mr-1.5 opacity-70"></i>Сообщения
-                <span id="commentsCount" class="ml-1 text-[11px] text-slate-400 max-[500px]:hidden">
+                <span id="commentsCount" class="ml-1 text-[13px] text-slate-400 max-[500px]:hidden">
                     ({{ isset($comments) && $comments ? (method_exists($comments, 'total') ? $comments->total() : $comments->count()) : 0 }})
                 </span>
             </button>
             <button onclick="switchTaskTab('subtasks')"
                     id="tabSubtasksBtn"
-                    class="flex-1 px-4 py-3.5 text-[13px] font-semibold transition-all duration-200 border-b-2 border-transparent text-slate-500 hover:text-slate-800">
+                    class="flex-1 px-4 py-3.5 text-[15px] font-semibold transition-all duration-200 border-b-2 border-transparent text-slate-500 hover:text-slate-800">
                 <i class="fas fa-tasks mr-1.5 opacity-70"></i>Подзадачи
-                <span id="subtasksCount" class="ml-1 text-[11px] text-slate-400 max-[500px]:hidden">({{ $subtasks->count() }})</span>
+                <span id="subtasksCount" class="ml-1 text-[13px] text-slate-400 max-[500px]:hidden">({{ $subtasks->count() }})</span>
             </button>
         </div>
 
