@@ -9,6 +9,7 @@
     <link rel="shortcut icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-title" content="Менеджер+" />
+    <meta name="yandex-verification" content="59722ddb6c3a2d5d" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="description" content="Современное проектное управление. Agile-доски, корпоративный чат, всё в онлайн и мобильных приложениях." />
     <script src="https://cdn.tailwindcss.com"></script>

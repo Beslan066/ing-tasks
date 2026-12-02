@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="yandex-verification" content="59722ddb6c3a2d5d" />
     <title>МенеджерПлюс - Современная система управления задачами</title>
     <meta name="csrf-token" content="{{csrf_token()}}">
 
