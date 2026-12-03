@@ -66,7 +66,7 @@ default => 'Базовый'
                             class="w-8 h-8 rounded-lg bg-primary-500/10 flex items-center justify-center mr-3 flex-shrink-0">
                             <i class="fas fa-check text-primary-500 text-sm"></i>
                         </div>
-                        <span class="font-medium {{ $backgroundEnabled && $backgroundImage ? 'text-white' : '' }}">Мои
+                        <span class="font-medium text-[16px]{{ $backgroundEnabled && $backgroundImage ? 'text-white' : '' }}">Мои
                             задачи</span>
                     </a>
                     @if(auth()->user()->isLeader())
@@ -76,7 +76,7 @@ default => 'Базовый'
                             class="w-8 h-8 rounded-lg bg-purple-500/10 flex items-center justify-center mr-3 flex-shrink-0">
                             <i class="fas fa-landmark text-purple-500 text-sm"></i>
                         </div>
-                        <span class="font-medium {{ $backgroundEnabled && $backgroundImage ? 'text-white' : '' }}">Моя
+                        <span class="font-medium text-[16px]{{ $backgroundEnabled && $backgroundImage ? 'text-white' : '' }}">Моя
                             компания</span>
                     </a>
                     @endif
@@ -87,7 +87,7 @@ default => 'Базовый'
                             <i class="fas fa-building text-orange-500 text-sm"></i>
                         </div>
                         <span
-                            class="font-medium {{ $backgroundEnabled && $backgroundImage ? 'text-white' : '' }}">Отделы</span>
+                            class="font-medium text-[16px]{{ $backgroundEnabled && $backgroundImage ? 'text-white' : '' }}">Отделы</span>
                     </a>
 
                     <a href="{{route('team.index')}}"
@@ -97,7 +97,7 @@ default => 'Базовый'
                             <i class="fas fa-users text-blue-500 text-sm"></i>
                         </div>
                         <span
-                            class="font-medium {{ $backgroundEnabled && $backgroundImage ? 'text-white' : '' }}">Пользователи</span>
+                            class="font-medium text-[16px]{{ $backgroundEnabled && $backgroundImage ? 'text-white' : '' }}">Пользователи</span>
                     </a>
 
                     <a href="{{route('chat.index')}}"
@@ -107,7 +107,7 @@ default => 'Базовый'
                             <i class="fas fa-comments text-pink-500 text-sm"></i>
                         </div>
                         <span
-                            class="font-medium {{ $backgroundEnabled && $backgroundImage ? 'text-white' : '' }}">Мессенджер</span>
+                            class="font-medium text-[16px]{{ $backgroundEnabled && $backgroundImage ? 'text-white' : '' }}">Мессенджер</span>
                     </a>
 
                     <a href="{{route('files.index')}}"
@@ -117,7 +117,7 @@ default => 'Базовый'
                             <i class="fas fa-hard-drive text-brown-500 text-sm"></i>
                         </div>
                         <span
-                            class="font-medium {{ $backgroundEnabled && $backgroundImage ? 'text-white' : '' }}">Хранилище</span>
+                            class="font-medium text-[16px]{{ $backgroundEnabled && $backgroundImage ? 'text-white' : '' }}">Хранилище</span>
                     </a>
 
                     <a href="{{route('tools.index')}}"
@@ -127,7 +127,7 @@ default => 'Базовый'
                             <i class="fas fa-tools text-yellow-500 text-sm"></i>
                         </div>
                         <span
-                            class="font-medium {{ $backgroundEnabled && $backgroundImage ? 'text-white' : '' }}">Инструменты</span>
+                            class="font-medium text-[16px]{{ $backgroundEnabled && $backgroundImage ? 'text-white' : '' }}">Инструменты</span>
                     </a>
                     <a href="{{route('frontend.news.index')}}"
                         class="nav-item flex items-center px-4 py-3 text-sidebar-text hover:text-white hover:bg-transparent/20 hover:rounded-lg {{request()->routeIs('news.index*') ? 'active' : ''}}">
@@ -136,7 +136,7 @@ default => 'Базовый'
                             <i class="fas fa-newspaper text-green-500 text-sm"></i>
                         </div>
                         <span
-                            class="font-medium {{ $backgroundEnabled && $backgroundImage ? 'text-white' : '' }}">Новости,
+                            class="font-medium text-[16px]{{ $backgroundEnabled && $backgroundImage ? 'text-white' : '' }}">Новости,
                             поддержка</span>
                     </a>
 
@@ -147,7 +147,7 @@ default => 'Базовый'
                             <i class="fas fa-credit-card text-yellow-500 text-sm"></i>
                         </div>
                         <span
-                            class="font-medium {{ $backgroundEnabled && $backgroundImage ? 'text-white' : '' }}">Лицензия
+                            class="font-medium text-[16px]{{ $backgroundEnabled && $backgroundImage ? 'text-white' : '' }}">Лицензия
                             и оплата</span>
                     </a>
                 </div>

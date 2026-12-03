@@ -576,7 +576,7 @@
                                     onclick="window.openTaskViewModal({{ $task->id }}, { urlPrefix: '/home' }); return false;"
                                 >
                                     <h4
-                                        class="font-medium cursor-pointer hover:text-blue-600 flex-1"
+                                        class="font-medium cursor-pointer hover:text-blue-600 flex-1 text-[15px]"
                                     >
                                         {{ $task->name }}
                                     </h4>
@@ -723,10 +723,10 @@
                                                     class="w-1.5 rounded-sm {{ $signal['level'] >= 4 ? $signal['filled'] : $signal['empty'] }} h-5"
                                                 ></div>
                                             </div>
-                                            <span
+                                            <!-- <span
                                                 class="text-xs font-medium {{ $signal['text'] }}"
                                                 >{{ ucfirst($task->priority) }}</span
-                                            >
+                                            > -->
                                         </div>
                                     @else
                                         <span class="text-sm text-gray-400"
@@ -800,7 +800,7 @@
                         >
                             <div class="flex justify-between items-start mb-2">
                                 <h4
-                                    class="font-medium cursor-pointer hover:text-blue-600 flex-1"
+                                    class="font-medium cursor-pointer hover:text-blue-600 flex-1 text-[15px]"
                                     onclick="window.openTaskViewModal({{ $task->id }}, { urlPrefix: '/home' }); return false;"
                                 >
                                     {{ $task->name }}
@@ -929,10 +929,10 @@
                                                 class="w-1.5 rounded-sm {{ $signal['level'] >= 4 ? $signal['filled'] : $signal['empty'] }} h-5"
                                             ></div>
                                         </div>
-                                        <span
+                                        <!-- <span
                                             class="text-xs font-medium {{ $signal['text'] }}"
                                             >{{ ucfirst($task->priority) }}</span
-                                        >
+                                        > -->
                                     </div>
 
                                     @if ($task->category)
@@ -1014,7 +1014,7 @@
                         >
                             <div class="flex justify-between items-start mb-2">
                                 <h4
-                                    class="font-medium cursor-pointer hover:text-blue-600 flex-1"
+                                    class="font-medium cursor-pointer hover:text-blue-600 flex-1 text-[15px]"
                                     onclick="window.openTaskViewModal({{ $task->id }}, { urlPrefix: '/home' })"
                                 >
                                     {{ $task->name }}
@@ -1156,10 +1156,10 @@
                                                 class="w-1.5 rounded-sm {{ $signal['level'] >= 4 ? $signal['filled'] : $signal['empty'] }} h-5"
                                             ></div>
                                         </div>
-                                        <span
+                                        <!-- <span
                                             class="text-xs font-medium {{ $signal['text'] }}"
                                             >{{ ucfirst($task->priority) }}</span
-                                        >
+                                        > -->
                                     </div>
 
                                     @if ($task->status == 'просрочена')
@@ -1225,7 +1225,7 @@
                         >
                             <div class="flex justify-between items-start mb-2">
                                 <h4
-                                    class="font-medium cursor-pointer hover:text-blue-600 flex-1"
+                                    class="font-medium cursor-pointer hover:text-blue-600 flex-1 text-[15px]"
                                     onclick="window.openTaskViewModal({{ $task->id }}, { urlPrefix: '/home' })"
                                 >
                                     {{ $task->name }}

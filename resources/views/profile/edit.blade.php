@@ -7,37 +7,81 @@
             <div class="grid grid-cols-1 lg:grid-cols-5 xl:grid-cols-4 gap-6">
                 <!-- Основные настройки -->
                 <div class="lg:col-span-3 xl:col-span-3 space-y-2">
-                    <!-- Информация профиля -->
-                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
-                        <div class="border-b border-gray-200 bg-gray-50 px-6 py-4">
-                            <div class="flex items-center">
-                                <svg class="w-5 h-5 text-blue-600 mr-2" fill="none" stroke="currentColor"
-                                     viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                          d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
-                                </svg>
-                                <h3 class="text-lg font-semibold text-gray-800 max-[500px]:text-[16px]">Личная информация</h3>
+                    @php
+                    $securityOpen = $errors->updatePassword->isNotEmpty() || session('status') === 'password-updated';
+                    $profileOpen = !$securityOpen;
+                @endphp
+                        <!-- Информация профиля -->
+                        <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+                            <div class="border-b border-gray-200 bg-gray-50">
+                                <button type="button"
+                                data-accordion
+                                        onclick="toggleAccordion(this)"
+                                        aria-expanded="{{ $profileOpen ? 'true' : 'false' }}"
+                                        aria-controls="profile-info-body"
+                                        class="w-full flex items-center justify-between text-left focus:outline-none px-6 py-4">
+                                    <span class="flex items-center">
+                                        <svg class="w-5 h-5 text-blue-600 mr-2" fill="none" stroke="currentColor"
+                                            viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                                        </svg>
+                                        <span class="text-lg font-semibold text-gray-800 max-[500px]:text-[16px]">Личная информация</span>
+                                    </span>
+
+                                    <svg data-chevron
+                                        class="w-5 h-5 text-gray-500 transition-transform duration-300 {{ $profileOpen ? 'rotate-180' : '' }}"
+                                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                    </svg>
+                                </button>
+                            </div>
+
+                            <div id="profile-info-body"
+                                class="grid transition-[grid-template-rows] duration-300 ease-in-out {{ $profileOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]' }}"
+                                {{ $profileOpen ? '' : 'inert' }}>
+                                <div class="overflow-hidden">
+                                    <div class="p-6">
+                                        @include('profile.partials.update-profile-information-form')
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                        <div class="p-6">
-                            @include('profile.partials.update-profile-information-form')
-                        </div>
-                    </div>
 
                     <!-- Смена пароля -->
                     <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
-                        <div class="border-b border-gray-200 bg-gray-50 px-6 py-4">
-                            <div class="flex items-center">
-                                <svg class="w-5 h-5 text-blue-600 mr-2" fill="none" stroke="currentColor"
-                                     viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                          d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                        <div class="border-b border-gray-200 bg-gray-50">
+                            <button type="button"
+                            data-accordion
+                                    onclick="toggleAccordion(this)"
+                                    aria-expanded="{{ $securityOpen ? 'true' : 'false' }}"
+                                    aria-controls="security-body"
+                                    class="w-full flex items-center justify-between text-left focus:outline-none px-6 py-4">
+                                <span class="flex items-center">
+                                    <svg class="w-5 h-5 text-blue-600 mr-2" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                                    </svg>
+                                    <span class="text-lg font-semibold text-gray-800 max-[500px]:text-[16px]">Безопасность</span>
+                                </span>
+
+                                <svg data-chevron
+                                    class="w-5 h-5 text-gray-500 transition-transform duration-300 {{ $securityOpen ? 'rotate-180' : '' }}"
+                                    fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                                 </svg>
-                                <h3 class="text-lg font-semibold text-gray-800 max-[500px]:text-[16px]">Безопасность</h3>
-                            </div>
+                            </button>
                         </div>
-                        <div class="p-6">
-                            @include('profile.partials.update-password-form')
+
+                        <div id="security-body"
+                            class="grid transition-[grid-template-rows] duration-300 ease-in-out {{ $securityOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]' }}"
+                            {{ $securityOpen ? '' : 'inert' }}>
+                            <div class="overflow-hidden">
+                                <div class="p-6">
+                                    @include('profile.partials.update-password-form')
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -92,20 +136,20 @@
                                 <p class="text-blue-100 text-sm">{{ Auth::user()->email }}</p>
                             </div>
 
-{{--                            <!-- Кнопка удаления аватара -->--}}
-{{--                            @if(Auth::user()->avatar)--}}
-{{--                                <div class="mt-3">--}}
-{{--                                    <button type="button"--}}
-{{--                                            onclick="confirmAvatarDelete()"--}}
-{{--                                            class="text-sm text-blue-100 hover:text-white transition duration-200 flex items-center justify-center gap-1">--}}
-{{--                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">--}}
-{{--                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"--}}
-{{--                                                  d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>--}}
-{{--                                        </svg>--}}
-{{--                                        Удалить аватар--}}
-{{--                                    </button>--}}
-{{--                                </div>--}}
-{{--                            @endif--}}
+                                    {{--                            <!-- Кнопка удаления аватара -->--}}
+                                    {{--                            @if(Auth::user()->avatar)--}}
+                                    {{--                                <div class="mt-3">--}}
+                                    {{--                                    <button type="button"--}}
+                                    {{--                                            onclick="confirmAvatarDelete()"--}}
+                                    {{--                                            class="text-sm text-blue-100 hover:text-white transition duration-200 flex items-center justify-center gap-1">--}}
+                                    {{--                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">--}}
+                                    {{--                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"--}}
+                                    {{--                                                  d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>--}}
+                                    {{--                                        </svg>--}}
+                                    {{--                                        Удалить аватар--}}
+                                    {{--                                    </button>--}}
+                                    {{--                                </div>--}}
+                                    {{--                            @endif--}}
 
 
                         </div>
@@ -121,6 +165,27 @@
                                         @endif
                                 </span>
                                 </div>
+                                @if(Auth::user()->company)
+                                    <div class="flex items-center justify-between text-sm">
+                                        <span class="text-gray-600">Организация:</span>
+                                        <span class="font-semibold text-gray-800 text-right">{{ Auth::user()->company->name }}</span>
+                                    </div>
+
+                                    @if(Auth::user()->company->phone)
+                                        <div class="flex items-center justify-between text-sm">
+                                            <span class="text-gray-600">Телефон:</span>
+                                            <span class="font-semibold text-gray-800">{{ Auth::user()->company->phone }}</span>
+                                        </div>
+                                    @endif
+                                @endif
+
+                                @php $ownedCompanies = Auth::user()->ownedCompanies()->pluck('name'); @endphp
+                                @if($ownedCompanies->isNotEmpty())
+                                    <div class="flex items-start justify-between gap-4 text-sm">
+                                        <span class="text-gray-600 shrink-0">Владеет:</span>
+                                        <span class="font-semibold text-gray-800 text-right">{{ $ownedCompanies->implode(', ') }}</span>
+                                    </div>
+                                @endif
                                 <div class="flex items-center justify-between text-sm">
                                     <span class="text-gray-600">Дата регистрации:</span>
                                     <span
@@ -181,13 +246,6 @@
         @method('DELETE')
     </form>
 
-    <!-- Форма удаления аккаунта -->
-    <form id="delete-account-form" action="{{ route('profile.destroy') }}" method="POST" class="hidden">
-        @csrf
-        @method('DELETE')
-        <input type="password" name="password" id="delete-password">
-    </form>
-
     @push('scripts')
         <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
         <script>
@@ -230,36 +288,33 @@
             }
 
             function confirmAccountDeletion() {
-                Swal.fire({
-                    title: 'Удалить аккаунт?',
-                    html: `
-                <p class="mb-3">Вы уверены, что хотите удалить свой аккаунт?</p>
-                <p class="text-sm text-red-600">Это действие необратимо! Все ваши данные будут удалены.</p>
-                <div class="mt-4">
-                    <input type="password" id="password-confirm" class="swal2-input w-full px-3 py-2 border rounded-lg" placeholder="Введите ваш пароль" required>
-                </div>
-            `,
-                    icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonColor: '#d33',
-                    cancelButtonColor: '#3085d6',
-                    confirmButtonText: 'Да, удалить аккаунт',
-                    cancelButtonText: 'Отмена',
-                    preConfirm: () => {
-                        const password = Swal.getPopup().querySelector('#password-confirm').value;
-                        if (!password) {
-                            Swal.showValidationMessage('Пожалуйста, введите пароль');
-                        }
-                        return {password: password};
-                    }
-                }).then((result) => {
-                    if (result.isConfirmed) {
-                        const passwordInput = document.getElementById('delete-password');
-                        passwordInput.value = result.value.password;
-                        document.getElementById('delete-account-form').submit();
-                    }
-                });
+                const modal = document.getElementById('delete-account-modal');
+                modal.showModal();
+            }
+        </script>
+        <script>
+            function setAccordion(btn, open) {
+                const body = document.getElementById(btn.getAttribute('aria-controls'));
+
+                btn.setAttribute('aria-expanded', String(open));
+                body.classList.toggle('grid-rows-[1fr]', open);
+                body.classList.toggle('grid-rows-[0fr]', !open);
+                body.toggleAttribute('inert', !open);
+                btn.querySelector('[data-chevron]').classList.toggle('rotate-180', open);
+            }
+
+            function toggleAccordion(btn) {
+                const willOpen = btn.getAttribute('aria-expanded') !== 'true';
+
+                if (willOpen) {
+                    document.querySelectorAll('[data-accordion]').forEach(other => {
+                        if (other !== btn) setAccordion(other, false);
+                    });
+                }
+
+                setAccordion(btn, willOpen);
             }
         </script>
     @endpush
+     @include ('partials.modal.profile.delete-account-modal')
 @endsection

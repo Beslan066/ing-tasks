@@ -146,7 +146,7 @@
                         :options="[
                             'name' => 'Сортировать по названию',
                             'tasks' => 'По количеству задач',
-                            'emails' => 'По новым письмам'
+                            'status' => 'По статусу'
                         ]"
                     />
             </div>
@@ -394,7 +394,35 @@ function filterDepartments(status) {
 
 
 function sortDepartments(criteria) {
-    alert(`Сортировка по: ${criteria}. В реальном приложении здесь будет перезагрузка с сортировкой.`);
+    const cards = Array.from(document.querySelectorAll('.department-card'));
+    if (cards.length === 0) return;
+
+    const container = cards[0].parentNode;
+
+    switch (criteria) {
+        case 'name':
+            cards.sort((a, b) => {
+                const nameA = a.dataset.name;
+                const nameB = b.dataset.name;
+                return nameA.localeCompare(nameB, 'ru');
+            });
+            break;
+
+        case 'tasks':
+            cards.sort((a, b) => {
+                return Number(b.dataset.tasks) - Number(a.dataset.tasks);
+            });
+            break;
+
+        case 'status':
+            cards.sort((a, b) => {
+                return a.dataset.status.localeCompare(b.dataset.status, 'ru');
+            });
+            break;
+    }
+
+    // Отрисовываем новый порядок
+    cards.forEach(card => container.appendChild(card));
 }
 
 
