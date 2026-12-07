@@ -138,13 +138,16 @@
                       <div>
                             <label for="attachment" class="block text-white/90 text-xs font-medium mb-1">Файл</label>
                             <input type="file" name="attachment" id="attachment"
-                                class="w-full text-xs text-white/70 file:mr-2 file:py-1 file:px-3 file:rounded-md file:border-0 file:text-sm file:bg-gradient-to-br file:from-emerald-500 file:to-emerald-600 file:text-white cursor-pointer file:transition-all file:duration-300 hover:file:shadow-[0_4px_15px_rgba(16,185,129,0.35)] active:file:translate-y-0 active:file:shadow-none">
+                                class="w-full text-xs text-white/70 file:mr-2 file:py-1 file:px-3 file:rounded-md file:border-0 file:text-sm file:bg-emerald-500  file:text-white cursor-pointer file:hover:bg-emerald-600 active:file:translate-y-0 active:file:shadow-none focus:ring-4 file:focus:ring-emerald-500/20 file:shadow-sm file:hover:shadow-md file:hover:cursor-pointer">
                             <p class="text-white/50 text-[10px] mt-1">Max 10MB (jpg, png, pdf, zip, doc)</p>
                         </div>
-                        <button type="submit"
-                                class="text-white font-medium py-1.5 px-4 rounded-md text-sm bg-gradient-to-br from-emerald-500 to-emerald-600 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(16,185,129,0.35)] active:translate-y-0 active:shadow-none">
-                            Отправить
-                        </button>
+                          <x-ui.button
+                          type="submit"
+                            class="flex-1 px-3 py-2 md:px-6 md:py-2 text-sm md:text-base"
+                            variant="action"
+                        >
+                            <span>Отправить</span>
+                        </x-ui.button>
                     </form>
 
                     @if ($errors->any())
@@ -193,14 +196,17 @@
                         <div>
                             <label for="attachment" class="block text-white/90 text-xs font-medium mb-1">Файл</label>
                             <input type="file" name="attachment" id="attachment"
-                                class="w-full text-xs text-white/70 file:mr-2 file:py-1 file:px-3 file:rounded-md file:border-0 file:text-sm file:bg-gradient-to-br file:from-emerald-500 file:to-emerald-600 file:text-white cursor-pointer file:transition-all file:duration-300 hover:file:shadow-[0_4px_15px_rgba(16,185,129,0.35)] active:file:translate-y-0 active:file:shadow-none">
+                                class="w-full text-xs text-white/70 file:mr-2 file:py-1 file:px-3 file:rounded-md file:border-0 file:text-sm file:bg-emerald-500  file:text-white cursor-pointer file:hover:bg-emerald-600 active:file:translate-y-0 active:file:shadow-none focus:ring-4 file:focus:ring-emerald-500/20 file:shadow-sm file:hover:shadow-md file:hover:cursor-pointer">
                             <p class="text-white/50 text-[10px] mt-1">Max 10MB (jpg, png, pdf, zip, doc)</p>
                         </div>
                         <div>
-                            <button type="submit"
-                                class="text-white font-medium py-1.5 px-4 rounded-md text-sm bg-gradient-to-br from-emerald-500 to-emerald-600 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(16,185,129,0.35)] active:translate-y-0 active:shadow-none">
-                            Отправить
-                        </button>
+                           <x-ui.button
+                          type="submit"
+                            class="flex-1 px-3 py-2 md:px-6 md:py-2 text-sm md:text-base"
+                            variant="action"
+                        >
+                            <span>Отправить</span>
+                        </x-ui.button>
                         </div>
                     </form>
                 </div>

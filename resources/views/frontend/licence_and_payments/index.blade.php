@@ -195,16 +195,23 @@
                     </div>
                     <div class="mt-5 space-y-3">
                         @if(!$isPremium)
-                               <button onclick="openUpgradeModal()"
-                                        class="w-full text-white font-medium py-2 px-4 rounded-lg bg-gradient-to-br from-emerald-500 to-emerald-600 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(16,185,129,0.35)] active:translate-y-0 active:shadow-none">
-                                    Обновить до Премиум
-                                </button>
-
+                    <x-ui.button
+                    onclick="openUpgradeModal()"
+                        class="w-full lex-1 px-3 py-2 md:px-6 md:py-2 text-sm md:text-base"
+                        variant="action"
+                        icon="fas fa-user-plus"
+                    >
+                        <span>Обновить до Премиум</span>
+                    </x-ui.button>
                         @endif
-                        <button onclick="openAddUsersModal()"
-                                    class="w-full text-white font-medium py-2 px-4 rounded-lg {{ $isPremium ? 'bg-gradient-to-br from-emerald-500 to-emerald-600 hover:shadow-[0_8px_30px_rgba(16,185,129,0.35)]' : 'bg-gray-100 hover:bg-gray-200 text-gray-800' }} transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 active:shadow-none">
-                                Добавить пользователей
-                            </button>
+                             <x-ui.button
+                    onclick="openAddUsersModal()"
+                        class="w-full flex-1 px-3 py-2 md:px-6 md:py-2 text-sm md:text-base"
+                        variant="action"
+                        icon="fas fa-user-plus"
+                    >
+                        <span>Добавить пользователей</span>
+                    </x-ui.button>
                     </div>
                 </div>
             @else
@@ -221,15 +228,23 @@
                     </div>
                     <div class="mt-5 space-y-3">
                         @if(!$isPremium)
-                           <button onclick="openUpgradeModal()"
-                                    class="w-full text-white font-medium py-2 px-4 rounded-lg bg-gradient-to-br from-emerald-500 to-emerald-600 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(16,185,129,0.35)] active:translate-y-0 active:shadow-none">
-                                Обновить до Премиум
-                            </button>
+                                  <x-ui.button
+                                 onclick="openUpgradeModal()"
+                                class="w-full flex-1 px-3 py-2 md:px-6 md:py-2 text-sm md:text-base"
+                                variant="action"
+                                icon="fas fa-user-plus"
+                            >
+                                <span>Обновить до Премиум</span>
+                            </x-ui.button>
                         @endif
-                        <button onclick="openAddUsersModal()"
-                                    class="w-full text-white font-medium py-2 px-4 rounded-lg {{ $isPremium ? 'bg-gradient-to-br from-emerald-500 to-emerald-600 hover:shadow-[0_8px_30px_rgba(16,185,129,0.35)]' : 'bg-gray-100 hover:bg-gray-200 text-gray-800' }} transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 active:shadow-none">
-                                Добавить пользователей
-                            </button>
+                        <x-ui.button
+                            onclick="openAddUsersModal()"
+                            class="w-full flex-1 px-3 py-2 md:px-6 md:py-2 text-sm md:text-base"
+                            variant="action"
+                            icon="fas fa-user-plus"
+                        >
+                            <span>Добавить пользователей</span>
+                        </x-ui.button>
                     </div>
                 </div>
             @endif
