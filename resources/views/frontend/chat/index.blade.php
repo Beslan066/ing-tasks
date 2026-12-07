@@ -491,7 +491,7 @@
                                         </button>
                                         <div x-show="showDepartmentChats" x-cloak class="ml-4 space-y-1">
                                             <template x-for="dept in departments" :key="dept.id">
-                                                <button @click="createDepartmentChat(dept.id)"
+                                                <button @click="createDepartmentChat(dept)"
                                                         class="flex w-full items-center gap-2 rounded-lg px-3 py-1.5 text-sm text-gray-600 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-700">
                                                     <i class="fas fa-users text-xs w-4"></i>
                                                     <span x-text="dept.name"></span>
@@ -1323,6 +1323,7 @@
                 },
 
                 selectChat(chat) {
+                    console.log("selectChat 1326:",chat)
                     this.activeChat = chat;
                     this.showChatInfo = false;
                     this.sidebarOpen = false;
@@ -1377,7 +1378,7 @@
                 loadMessages(chat) {
                     this.loadingMessages = true;
                     this.messages = [];
-
+    console.log("loadMessages 1380:",chat)
                     fetch(`/chat/chats/${chat.id}/messages?limit=5`, {
                         headers: {
                             'Accept': 'application/json',
@@ -1651,9 +1652,10 @@
                         });
                 },
 
-                 async createDepartmentChat(departmentId) {
-                    console.log('createDepartmentChat called', departmentId);
-
+                 async createDepartmentChat(department) {
+                    console.log('createDepartmentChat called', department);
+    console.log('department.id:', department.id);
+    const departmentId = department.id;
                     try {
                         const res = await fetch('/chat/department-chat', {
                             method: 'POST',
@@ -1673,16 +1675,17 @@
 
                         const data = JSON.parse(text);
     console.log(data);
-                        if (data.success) {
+                        if (data.success && data.chat) {
+                            console.log('Department chat created successfully:', data);
                             this.loadChats();
                             this.selectChat(data.chat);
                             this.showDepartmentChats = false;
                         } else {
+                            console.error('Error creating department chat:', data.message);
                             alert(data.message || 'Ошибка при создании чата отдела2');
                         }
                     } catch (error) {
                         console.error('Error creating department chat:', error);
-                           console.log('Error creating department chat:', error);
                         alert('Ошибка при создании чата отдела1');
                     }
                 },

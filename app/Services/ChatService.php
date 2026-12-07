@@ -116,36 +116,77 @@ class ChatService
         }
     }
 
-    public function createDepartmentChat(Department $department, User $creator)
-    {
-        DB::beginTransaction();
-        try {
-            $chat = Chat::create([
-                'name' => "Чат отдела: {$department->name}",
-                'type' => Chat::TYPE_DEPARTMENT,
-                'company_id' => $department->company_id,
-                'department_id' => $department->id,
-                'created_by' => $creator->id,
-                'is_active' => true,
-            ]);
+    // public function createDepartmentChat(Department $department, User $creator)
+    // {
+    //     DB::beginTransaction();
+    //     try {
+    //         $chat = Chat::create([
+    //             'name' => "Чат отдела: {$department->name}",
+    //             'type' => Chat::TYPE_DEPARTMENT,
+    //             'company_id' => $department->company_id,
+    //             'department_id' => $department->id,
+    //             'created_by' => $creator->id,
+    //             'is_active' => true,
+    //         ]);
 
-            foreach ($department->users as $user) {
-                $chat->users()->attach($user->id, [
-                    'role' => $user->id === $department->supervisor_id ? ChatUser::ROLE_ADMIN : ChatUser::ROLE_MEMBER,
-                    'joined_at' => now(),
-                ]);
+    //         foreach ($department->users as $user) {
+    //             $chat->users()->attach($user->id, [
+    //                 'role' => $user->id === $department->supervisor_id ? ChatUser::ROLE_ADMIN : ChatUser::ROLE_MEMBER,
+    //                 'joined_at' => now(),
+    //             ]);
+    //         }
+
+    //         $this->sendSystemMessage($chat, "Чат отдела '{$department->name}' создан");
+
+    //         DB::commit();
+    //         return $chat;
+    //     } catch (\Exception $e) {
+    //         DB::rollBack();
+    //         throw $e;
+    //     }
+    // }
+public function createDepartmentChat(Department $department, User $creator)
+{
+    DB::beginTransaction();
+    try {
+        $chat = Chat::create([
+            'name' => "Чат отдела: {$department->name}",
+            'type' => Chat::TYPE_DEPARTMENT,
+            'company_id' => $department->company_id,
+            'department_id' => $department->id,
+            'created_by' => $creator->id,
+            'is_active' => true,
+        ]);
+
+        $creatorAttached = false;
+
+        foreach ($department->users as $user) {
+            if ($user->id === $creator->id) {
+                $creatorAttached = true;
             }
 
-            $this->sendSystemMessage($chat, "Чат отдела '{$department->name}' создан");
-
-            DB::commit();
-            return $chat;
-        } catch (\Exception $e) {
-            DB::rollBack();
-            throw $e;
+            $chat->users()->attach($user->id, [
+                'role' => $user->id === $department->supervisor_id ? ChatUser::ROLE_ADMIN : ChatUser::ROLE_MEMBER,
+                'joined_at' => now(),
+            ]);
         }
-    }
 
+        if (!$creatorAttached) {
+            $chat->users()->attach($creator->id, [
+                'role' => ChatUser::ROLE_ADMIN,
+                'joined_at' => now(),
+            ]);
+        }
+
+        $this->sendSystemMessage($chat, "Чат отдела '{$department->name}' создан");
+
+        DB::commit();
+        return $chat;
+    } catch (\Exception $e) {
+        DB::rollBack();
+        throw $e;
+    }
+}
     public function createCompanyChat(Company $company, User $creator)
     {
         DB::beginTransaction();
