@@ -259,65 +259,105 @@
 
 </main>
 
-<!-- ===== ПОДВАЛ ===== -->
 <footer class="bg-white border-t border-gray-100">
     <div class="container-wide py-12">
         <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
             <div class="col-span-2 md:col-span-1">
-                <a href="#" class="flex items-center gap-3">
+                <a href="/" class="flex items-center gap-3">
                     <div class="w-8 h-8 rounded-xl flex items-center justify-center text-white font-bold text-xs" style="background: linear-gradient(135deg, #10b981, #059669);">
                         МП
                     </div>
                     <span class="text-lg font-bold text-gray-800">Менеджер<span style="background: linear-gradient(135deg, #10b981, #059669); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Плюс</span></span>
                 </a>
                 <p class="mt-4 text-sm text-gray-400 max-w-xs">Современная система управления командами и задачами.</p>
+                <p class="mt-2 text-xs text-gray-400">Разработчик и правообладатель: <a href="https://ingtech.pro" target="_blank" class="text-gray-500 hover:text-[#10b981] underline transition">ООО «ИНГТЕХ»</a></p>
             </div>
             <div>
                 <h4 class="font-semibold text-gray-800 text-sm">Продукт</h4>
                 <ul class="mt-3 space-y-2 text-sm text-gray-400">
-                    <li><a href="#" class="hover:text-[#10b981] transition">Новости</a></li>
-                    <li><a href="#" class="hover:text-[#10b981] transition">Документы</a></li>
-                    <li><a href="#" class="hover:text-[#10b981] transition">Тарифы</a></li>
+                    <li><a href="/posts" class="hover:text-[#10b981] transition">Новости</a></li>
+                    <li><a href="{{ route('licence') }}" class="hover:text-[#10b981] transition">Документы</a></li>
+                    <li><a href="/#pricing" class="hover:text-[#10b981] transition">Тарифы</a></li>
                 </ul>
             </div>
             <div>
                 <h4 class="font-semibold text-gray-800 text-sm">Компания</h4>
                 <ul class="mt-3 space-y-2 text-sm text-gray-400">
-                    <li><a href="#" class="hover:text-[#10b981] transition">О нас</a></li>
-                    <li><a href="#" class="hover:text-[#10b981] transition">Блог</a></li>
-                    <li><a href="#" class="hover:text-[#10b981] transition">Контакты</a></li>
+                    <li><a href="/about-us" class="hover:text-[#10b981] transition">О нас</a></li>
+                    <li><a href="/requisites" class="hover:text-[#10b981] transition">Реквизиты</a></li>
+                    <li><a href="/contacts" class="hover:text-[#10b981] transition">Контакты</a></li>
                 </ul>
             </div>
             <div>
                 <h4 class="font-semibold text-gray-800 text-sm">Подписка</h4>
                 <p class="mt-3 text-sm text-gray-400">Подпишитесь, чтобы получать последние новости и обновления.</p>
-                <div class="mt-3 flex">
-                    <input type="email" placeholder="Email" class="flex-1 px-4 py-2.5 rounded-l-xl border border-r-0 border-gray-200 bg-white focus:border-[#10b981] focus:ring-2 focus:ring-[#10b981]/20 outline-none transition text-gray-800 placeholder:text-gray-400 text-sm" />
-                    <button class="btn-primary text-white px-4 py-2.5 rounded-r-xl">
+                <form class="mt-3 flex">
+                    <input type="email" required placeholder="Email" class="flex-1 px-4 py-2.5 rounded-l-xl border border-r-0 border-gray-200 bg-white focus:border-[#10b981] focus:ring-2 focus:ring-[#10b981]/20 outline-none transition text-gray-800 placeholder:text-gray-400 text-sm" />
+                    <button type="submit" class="btn-primary text-white px-4 py-2.5 rounded-r-xl">
                         <i data-lucide="send" class="w-4 h-4"></i>
                     </button>
-                </div>
+                </form>
+                <p class="mt-2 text-[11px] text-gray-400 leading-tight">
+                    Нажимая кнопку, вы соглашаетесь с <a href="{{ route('privacy') }}" class="underline hover:text-[#10b981]">Политикой конфиденциальности</a>.
+                </p>
             </div>
         </div>
-        <div class="border-t border-gray-100 mt-8 pt-6 flex flex-col sm:flex-row justify-between items-center text-sm text-gray-400">
-            <span>© 2026 МенеджерПлюс. Все права защищены.</span>
-            <div>
-                <a href="{{route('licence')}}">Лицензионное соглашение / Оферта</a>
-                <a href="{{route('privacy')}}">Политика конфиденциальности</a>
-                <a href="{{route('terms')}}">Правила использования сервиса</a>
-            </div>
-            <div class="flex gap-4 mt-3 sm:mt-0">
-                <a href="#" class="hover:text-[#10b981] transition"><i data-lucide="twitter" class="w-4 h-4"></i></a>
-                <a href="#" class="hover:text-[#10b981] transition"><i data-lucide="github" class="w-4 h-4"></i></a>
-                <a href="#" class="hover:text-[#10b981] transition"><i data-lucide="youtube" class="w-4 h-4"></i></a>
-                <a href="#" class="hover:text-[#10b981] transition"><i data-lucide="linkedin" class="w-4 h-4"></i></a>
+
+        <div class="border-t border-gray-100 mt-8 pt-6 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 text-xs text-gray-400">
+            <span class="max-w-xl leading-relaxed">© 2026 ООО «ИНГТЕХ» (ИНН 0600025663, ОГРН 1260600002860). Все права защищены. Платформа «МенеджерПлюс» является собственным программным продуктом ООО «ИНГТЕХ».</span>
+            
+            <div class="flex flex-wrap gap-x-5 gap-y-2 text-gray-500">
+                <a href="{{ route('licence') }}" class="hover:text-[#10b981] transition">Лицензионное соглашение / Оферта</a>
+                <a href="{{ route('privacy') }}" class="hover:text-[#10b981] transition">Политика конфиденциальности</a>
+                <a href="{{ route('terms') }}" class="hover:text-[#10b981] transition">Правила использования сервиса</a>
             </div>
         </div>
     </div>
 </footer>
 
+<!-- ===== COOKIE БАННЕР ===== -->
+<div id="cookie-banner" class="fixed bottom-4 left-4 right-4 md:left-auto md:right-6 md:bottom-6 md:max-w-md bg-white border border-gray-200/90 rounded-2xl shadow-xl shadow-gray-900/10 p-5 z-50 hidden transition-all duration-300">
+    <div class="flex items-start gap-3.5">
+        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
+            <i data-lucide="cookie" class="w-5 h-5"></i>
+        </div>
+        <div class="flex-1">
+            <h4 class="text-sm font-bold text-gray-900 mb-1">Мы используем файлы cookie</h4>
+            <p class="text-xs text-gray-500 leading-relaxed mb-3.5">
+                Сайт <strong>менеджерплюс.рф</strong> использует файлы cookie и сервис аналитики Яндекс.Метрика для корректной работы платформы и улучшения интерфейса. Продолжая пользоваться сайтом, вы соглашаетесь с <a href="{{ route('privacy') }}" class="text-emerald-600 hover:underline font-medium">Политикой конфиденциальности</a>.
+            </p>
+            <div class="flex items-center gap-2.5">
+                <button id="cookie-accept-btn" type="button" class="btn-primary text-xs font-semibold px-4 py-2 rounded-xl shadow-sm">
+                    Принять
+                </button>
+                <a href="{{ route('privacy') }}" class="btn-outline text-xs font-medium px-3.5 py-2 rounded-xl">
+                    Подробнее
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
 <script>
     lucide.createIcons();
+
+
+     // Логика Cookie-баннера
+    document.addEventListener('DOMContentLoaded', function () {
+        const banner = document.getElementById('cookie-banner');
+        const acceptBtn = document.getElementById('cookie-accept-btn');
+        const storageKey = 'mp_cookie_accepted_v1';
+
+        if (!localStorage.getItem(storageKey)) {
+            banner.classList.remove('hidden');
+        }
+
+        acceptBtn.addEventListener('click', function () {
+            localStorage.setItem(storageKey, 'true');
+            banner.classList.add('opacity-0', 'translate-y-2');
+            setTimeout(() => banner.classList.add('hidden'), 300);
+        });
+    });
 </script>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">

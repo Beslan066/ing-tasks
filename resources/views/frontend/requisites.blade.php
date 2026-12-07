@@ -33,7 +33,7 @@
                     <dl class="space-y-4 text-sm">
                         <div class="flex justify-between gap-4 py-2 border-b border-gray-100">
                             <dt class="text-gray-500">Полное наименование</dt>
-                            <dd class="font-semibold text-gray-800 text-right">Общество с ограниченной ответственностью «Ингтех»</dd>
+                            <dd class="font-semibold text-gray-800 text-right">Общество с ограниченной ответственностью «ИНГТЕХ»</dd>
                         </div>
                         <div class="flex justify-between gap-4 py-2 border-b border-gray-100">
                             <dt class="text-gray-500">Сокращённое наименование</dt>
@@ -70,7 +70,7 @@
                         <p class="text-gray-600 leading-relaxed">
                             386101, Республика Ингушетия,<br>
                             Назрановский район, с. Экажево,<br>
-                            ул. Центральная, д. 1
+                            ул.Ахриева, д. 7
                         </p>
                     </div>
 

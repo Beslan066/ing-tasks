@@ -17,87 +17,113 @@
 
     <div class="container-wide">
         <!-- Хлебные крошки -->
-    <div class="flex items-center gap-2 text-xs text-gray-400 mb-6">
-        <a href="/" class="hover:text-emerald-600 transition-colors">Главная</a>
-        <i data-lucide="chevron-right" class="w-3 h-3"></i>
-        <span class="text-gray-600">Лицензионное соглашение</span>
-    </div>
-
-    <div class="grid grid-cols-1 lg:grid-cols-4 gap-8 items-start">
-        <!-- Левое боковое меню (Навигация) -->
-        <div class="lg:col-span-1 bg-white p-4 rounded-2xl border border-gray-100 shadow-sm sticky top-24">
-            <p class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3 px-3">Юридическая информация</p>
-            <nav class="flex lg:flex-col gap-1 overflow-x-auto whitespace-nowrap lg:whitespace-normal">
-                <a href="{{ route('licence') }}" class="w-full text-left px-4 py-3 rounded-xl text-sm font-medium flex items-center gap-3 transition-all bg-emerald-50 text-emerald-700 border-l-4 border-emerald-500">
-                    <i data-lucide="file-text" class="w-4 h-4 shrink-0"></i> Лицензионная оферта
-                </a>
-                <a href="{{ route('privacy') }}" class="w-full text-left px-4 py-3 rounded-xl text-sm font-medium flex items-center gap-3 transition-all text-gray-600 hover:bg-gray-50">
-                    <i data-lucide="shield-check" class="w-4 h-4 shrink-0"></i> Конфиденциальность
-                </a>
-                <a href="{{ route('terms') }}" class="w-full text-left px-4 py-3 rounded-xl text-sm font-medium flex items-center gap-3 transition-all text-gray-600 hover:bg-gray-50">
-                    <i data-lucide="scale" class="w-4 h-4 shrink-0"></i> Правила сервиса
-                </a>
-            </nav>
+        <div class="flex items-center gap-2 text-xs text-gray-400 mb-6">
+            <a href="/" class="hover:text-emerald-600 transition-colors">Главная</a>
+            <i data-lucide="chevron-right" class="w-3 h-3"></i>
+            <span class="text-gray-600">Лицензионное соглашение</span>
         </div>
 
-        <!-- Контентная зона -->
-        <div class="lg:col-span-3 bg-white p-6 md:p-10 rounded-2xl border border-gray-100 shadow-sm">
-            <div class="flex items-center gap-3 mb-4">
-                <span class="px-3 py-1 bg-emerald-100 text-emerald-800 text-xs font-semibold rounded-full">Публичная оферта</span>
-                <span class="text-xs text-gray-400">Редакция от 22.10.2026</span>
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8 items-start">
+            <!-- Левое боковое меню (Навигация) -->
+            <div class="lg:col-span-1 bg-white p-4 rounded-2xl border border-gray-100 shadow-sm sticky top-24">
+                <p class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3 px-3">Юридическая информация</p>
+                <nav class="flex lg:flex-col gap-1 overflow-x-auto whitespace-nowrap lg:whitespace-normal">
+                    <a href="{{ route('licence') }}" class="w-full text-left px-4 py-3 rounded-xl text-sm font-medium flex items-center gap-3 transition-all bg-emerald-50 text-emerald-700 border-l-4 border-emerald-500">
+                        <i data-lucide="file-text" class="w-4 h-4 shrink-0"></i> Лицензионная оферта
+                    </a>
+                    <a href="{{ route('privacy') }}" class="w-full text-left px-4 py-3 rounded-xl text-sm font-medium flex items-center gap-3 transition-all text-gray-600 hover:bg-gray-50">
+                        <i data-lucide="shield-check" class="w-4 h-4 shrink-0"></i> Конфиденциальность
+                    </a>
+                    <a href="{{ route('terms') }}" class="w-full text-left px-4 py-3 rounded-xl text-sm font-medium flex items-center gap-3 transition-all text-gray-600 hover:bg-gray-50">
+                        <i data-lucide="scale" class="w-4 h-4 shrink-0"></i> Правила сервиса
+                    </a>
+                </nav>
             </div>
-            
-            <h1 class="text-2xl md:text-3xl font-bold text-gray-900 mb-6">Договор-оферта о предоставлении права использования программы для ЭВМ «МенеджерПлюс»</h1>
-            
-            <div class="text-sm text-gray-500 mb-8 bg-gray-50 p-4 rounded-xl border border-gray-100 leading-relaxed">
-                Настоящий документ является официальным предложением (публичной офертой) в соответствии со ст. 437 Гражданского кодекса РФ и определяет условия предоставления доступа к SaaS-платформе менеджерплюс.рф.
-            </div>
-            
-            <div class="space-y-6 text-gray-600 text-sm leading-relaxed">
-                <div>
-                    <h3 class="text-base font-bold text-gray-900 mb-2">1. Предмет договора</h3>
-                    <p>1.1. Лицензиар предоставляет Лицензиату право использования (простую неисключительную лицензию) Программы «МенеджерПлюс» через веб-интерфейс на условиях удаленного доступа (SaaS) в пределах доступных функциональных возможностей и выбранного Тарифного плана.</p>
-                </div>
 
-                <div>
-                    <h3 class="text-base font-bold text-gray-900 mb-2">2. Порядок заключения договора (Акцепт)</h3>
-                    <p>2.1. Полным и безоговорочным акцептом настоящей оферты (ст. 438 ГК РФ) признается совершение Лицензиатом любого из следующих действий: завершение процедуры регистрации на Сайте с созданием записи в таблице пользователей (флаг <code>is_active = true</code>) или проведение авансового платежа в счет оплаты Лицензии.</p>
+            <!-- Контентная зона -->
+            <div class="lg:col-span-3 bg-white p-6 md:p-10 rounded-2xl border border-gray-100 shadow-sm">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="px-3 py-1 bg-emerald-100 text-emerald-800 text-xs font-semibold rounded-full">Публичная оферта</span>
+                    <span class="text-xs text-gray-400">Редакция от 07.12.2026</span>
                 </div>
+                
+                <h1 class="text-2xl md:text-3xl font-bold text-gray-900 mb-6">Лицензионный договор-оферта о предоставлении права использования программы для ЭВМ «МенеджерПлюс»</h1>
+                
+                <div class="text-sm text-gray-600 mb-8 bg-gray-50 p-5 rounded-xl border border-gray-100 leading-relaxed">
+                    Настоящий документ является официальным предложением (публичной офертой) <strong>Общества с ограниченной ответственностью «ИНГТЕХ»</strong> (ОГРН 1260600002860, ИНН 0600025663, КПП 060001001, юридический адрес: 386150, Республика Ингушетия, р-н Назрановский, с. Экажево, ул. Ахриева, д. 7), именуемого в дальнейшем «Лицензиар», в соответствии со ст. 437 Гражданского кодекса РФ и определяет условия предоставления права использования SaaS-платформы <strong>менеджерплюс.рф</strong> любому дееспособному физическому лицу, индивидуальному предпринимателю или юридическому лицу (далее — «Лицензиат»).
+                </div>
+                
+                <div class="space-y-6 text-gray-600 text-sm leading-relaxed">
+                    <div>
+                        <h3 class="text-base font-bold text-gray-900 mb-2">1. Предмет договора и интеллектуальные права</h3>
+                        <p>1.1. Лицензиар предоставляет Лицензиату на условиях простой (неисключительной) лицензии право использования программы для ЭВМ «МенеджерПлюс» (далее — «Платформа») через веб-интерфейс и API на условиях удалённого доступа (модель SaaS) на территории всего мира в пределах функциональных возможностей выбранного Тарифного плана.</p>
+                        <p class="mt-2">1.2. Все исключительные права на Платформу, включая исходный и объектный код, дизайн, архитектуру, базы данных, алгоритмы и логотипы, принадлежат исключительно <strong>ООО «ИНГТЕХ»</strong>. Настоящий Договор не предусматривает отчуждение исключительных прав Лицензиату.</p>
+                        <p class="mt-2">1.3. Все исключительные права на контент, загружаемый и создаваемый Лицензиатом в рабочем пространстве (задачи, файлы, тексты, переписка), принадлежат самому Лицензиату. Лицензиат предоставляет Лицензиару безвозмездное право на техническое хранение, резервное копирование, обработку и передачу указанного контента исключительно в целях обеспечения функционирования Платформы для самого Лицензиата.</p>
+                    </div>
 
-                <div>
-                    <h3 class="text-base font-bold text-gray-900 mb-2">3. Тарифные планы и технические лимиты</h3>
-                    <p class="mb-3">3.1. Объем предоставляемых вычислительных ресурсов строго лимитирован архитектурой хранения и типами лицензий в СУБД:</p>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-4">
-                        <div class="p-4 bg-gray-50 rounded-xl border border-gray-100">
-                            <p class="font-semibold text-gray-900 text-xs mb-1">Базовый (basic)</p>
-                            <span class="text-xs text-gray-500">Диск: 2 ГБ<br>Файл до: 100 МБ</span>
+                    <div>
+                        <h3 class="text-base font-bold text-gray-900 mb-2">2. Порядок заключения договора (Акцепт) и ограничения</h3>
+                        <p>2.1. Полным и безоговорочным акцептом настоящей оферты (ст. 438 ГК РФ) признаётся совершение Лицензиатом любого из следующих действий: завершение процедуры регистрации учётной записи на сайте <span class="text-gray-900 font-medium">менеджерплюс.рф</span> либо оплата лицензионного вознаграждения по выбранному Тарифному плану.</p>
+                        <p class="mt-2">2.2. Лицензиату строго запрещается копировать, модифицировать, декомпилировать, дизассемблировать Платформу, передавать доступ к своей учётной записи третьим лицам, предоставлять сублицензии, а также использовать Платформу для создания конкурирующих программных продуктов.</p>
+                    </div>
+
+                    <div>
+                        <h3 class="text-base font-bold text-gray-900 mb-2">3. Тарифные планы и технические лимиты</h3>
+                        <p class="mb-3">3.1. Объём предоставляемых вычислительных ресурсов и дискового пространства определяется выбранным Тарифным планом:</p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-4">
+                            <div class="p-4 bg-gray-50 rounded-xl border border-gray-100">
+                                <p class="font-semibold text-gray-900 text-xs mb-1">Базовый (Basic)</p>
+                                <span class="text-xs text-gray-500">Диск: 2 ГБ<br>Файл до: 100 МБ</span>
+                            </div>
+                            <div class="p-4 bg-gray-50 rounded-xl border border-gray-100">
+                                <p class="font-semibold text-gray-900 text-xs mb-1">Оптимальный (Optimal)</p>
+                                <span class="text-xs text-gray-500">Диск: 50 ГБ<br>Файл до: 500 МБ</span>
+                            </div>
+                            <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-100">
+                                <p class="font-semibold text-emerald-900 text-xs mb-1">Премиум (Premium)</p>
+                                <span class="text-xs text-emerald-700">Диск: 1000 ГБ<br>Файл до: 1 ГБ</span>
+                            </div>
                         </div>
-                        <div class="p-4 bg-gray-50 rounded-xl border border-gray-100">
-                            <p class="font-semibold text-gray-900 text-xs mb-1">Оптимальный (optimal)</p>
-                            <span class="text-xs text-gray-500">Диск: 50 ГБ<br>Файл до: 500 МБ</span>
-                        </div>
-                        <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-100">
-                            <p class="font-semibold text-emerald-900 text-xs mb-1">Премиум (premium)</p>
-                            <span class="text-xs text-emerald-700">Диск: 1000 ГБ<br>Файл до: 1 ГБ</span>
+                        <p>3.2. При превышении установленного лимита дискового пространства возможность загрузки новых файлов автоматически приостанавливается до момента очистки хранилища либо перехода на Тариф с большим объёмом памяти.</p>
+                        <p class="mt-2">3.3. Подключение дополнительных рабочих мест (пользователей) сверх лимита Тарифа оплачивается отдельно и действует в течение оплаченного расчётного периода.</p>
+                        <p class="mt-2">3.4. В рамках настоящего Договора предоставляется только право использования готового функционала Платформы. Услуги по индивидуальному внедрению, настройке, обучению персонала или доработке модулей под задачи Лицензиата оказываются на основании <a href="https://ingtech.pro" target="_blank" class="text-emerald-600 hover:underline">Публичной оферты на оказание услуг ООО «ИНГТЕХ»</a> или отдельного договора.</p>
+                    </div>
+
+                    <div>
+                        <h3 class="text-base font-bold text-gray-900 mb-2">4. Порядок расчётов, автопродление и возврат средств</h3>
+                        <p>4.1. Использование Базового тарифа осуществляется безвозмездно (если иное не указано на странице тарифов). Платные Тарифы оплачиваются на условиях 100% предоплаты за выбранный расчётный период (месяц или год).</p>
+                        <p class="mt-2">4.2. Обязательства по оплате считаются исполненными с момента зачисления денежных средств на расчётный счёт Лицензиара либо подтверждения успешной транзакции платёжным провайдером.</p>
+                        <p class="mt-2">4.3. <strong>Автопродление подписки:</strong> При включённой Лицензиатом функции автоматического продления в настройках биллинга Лицензиат даёт согласие на автоматическое безакцептное списание стоимости следующего расчётного периода с привязанной банковской карты за 1 (один) календарный день до окончания текущей подписки. Отключить автопродление можно в любой момент в личном кабинете до даты списания.</p>
+                        <p class="mt-2">4.4. <strong>Порядок возврата средств:</strong></p>
+                        <ul class="list-disc pl-5 mt-1 space-y-1">
+                            <li><strong>Для юридических лиц и ИП:</strong> Право использования Платформы считается предоставленным в полном объёме в момент активации Тарифа. При досрочном отказе от использования Платформы уплаченное лицензионное вознаграждение возврату не подлежит.</li>
+ <li><strong>Для физических лиц (потребителей):</strong> Физическое лицо вправе отказаться от платной подписки в любое время, направив заявление на <a href="mailto:info@менеджерплюс.рф" class="text-emerald-600 hover:underline">info@менеджерплюс.рф</a>. Возврат осуществляется пропорционально неиспользованным полным календарным дням оплаченного периода за вычетом фактически понесённых Лицензиаром комиссий платёжных систем в течение 10 рабочих дней.</li>
+                        </ul>
+                        <p class="mt-2">4.5. При неоплате очередного периода платного Тарифа учётная запись переводится на Базовый тариф. Если объём загруженных данных превышает лимит Базового тарифа (2 ГБ), избыточные файлы хранятся в течение 30 (тридцати) календарных дней, после чего могут быть удалены.</p>
+                    </div>
+
+                    <div>
+                        <h3 class="text-base font-bold text-gray-900 mb-2">5. Гарантии, доступность и ограничение ответственности</h3>
+                        <p>5.1. Платформа предоставляется на условиях «Как есть» («As Is»). Плановый уровень доступности Платформы составляет 99% в месяц без учёта плановых технических работ, проводимых преимущественно в ночное время (с 02:00 до 06:00 МСК).</p>
+                        <p class="mt-2">5.2. Лицензиар не несёт ответственности за упущенную выгоду, косвенные убытки, нарушение Лицензиатом собственных сроков по задачам и проектам, содержание загружаемого контента, а также за работоспособность и безопасность сторонних сервисов и почтовых (SMTP) серверов, подключаемых Лицензиатом самостоятельно.</p>
+                        <p class="mt-2">5.3. Совокупная ответственность Лицензиара по любым претензиям ограничена суммой, фактически уплаченной Лицензиатом за последний оплаченный период подписки, но не более чем за 3 (три) месяца.</p>
+                    </div>
+
+                    <div>
+                        <h3 class="text-base font-bold text-gray-900 mb-2">6. Разрешение споров и реквизиты Лицензиара</h3>
+                        <p>6.1. Претензионный порядок обязателен. Срок рассмотрения письменной претензии — 10 (десять) рабочих дней с даты её получения. Споры с юридическими лицами и ИП рассматриваются в Арбитражном суде Республики Ингушетия, споры с физическими лицами — в соответствии с законодательством РФ.</p>
+                        <div class="mt-4 p-4 bg-gray-50 rounded-xl border border-gray-100 text-xs space-y-1">
+                            <p class="font-bold text-gray-900">Реквизиты Лицензиара:</p>
+                            <p>Общество с ограниченной ответственностью «ИНГТЕХ»</p>
+                            <p>Юридический адрес: 386150, Республика Ингушетия, р-н Назрановский, с. Экажево, ул. Ахриева, д. 7</p>
+                            <p>ИНН: 0600025663 | КПП: 060001001 | ОГРН: 1260600002860</p>
+                            <p>Р/с: 40702 810 8 6051 0000992 в ПАО «СБЕРБАНК», БИК: 040702615, К/с: 30101810907020000615</p>
+                            <p>Email для обращений и претензий: <a href="mailto:info@менеджерплюс.рф" class="text-emerald-600 hover:underline">info@менеджерплюс.рф</a> | Тел.: +7 906 791-31-31</p>
                         </div>
                     </div>
-                    <p>3.2. При превышении лимита хранилища (флаг <code>is_storage_limit_exceeded</code>) возможность загрузки новых файлов блокируется до момента очистки пространства или смены тарифа.</p>
-                    <p class="mt-2">3.3. Докупка мест для сотрудников (<code>AdditionalUserPurchase</code>) тарифицируется отдельно и действует строго до наступления даты экспирации (<code>expires_at</code>).</p>
-                </div>
-
-                <div>
-                    <h3 class="text-base font-bold text-gray-900 mb-2">4. Порядок расчетных операций и Автопродление</h3>
-                    <p>4.1. Обязательства по оплате считаются исполненными в момент изменения статуса платежа в БД на «completed» на основании успешной верификации вебхука платежного провайдера.</p>
-                    <p class="mt-2">4.2. При включенной функции автопродления (<code>auto_renew = true</code>) Лицензиат дает согласие на автоматическое списание средств за 1 день до окончания подписки.</p>
-                </div>
-
-                <div>
-                    <h3 class="text-base font-bold text-gray-900 mb-2">5. Ограничение ответственности</h3>
-                    <p>5.1. Платформа предоставляется на условиях «As Is» («Как есть»). Лицензиар не несет ответственности за упущенную выгоду бизнеса, срывы дедлайнов в задачах (<code>Task</code>) или событиях (<code>Event</code>), а также за безопасность сторонних SMTP-серверов, данные которых внесены в модель <code>SmtpSetting</code>.</p>
                 </div>
             </div>
         </div>
-    </div>
     </div>
 </section>
 @endsection

@@ -150,6 +150,16 @@
                     <x-input-error :messages="$errors->get('password_confirmation')" class="mt-1" />
                 </div>
 
+                <div>
+                    <label class="inline-flex items-center gap-2 cursor-pointer">
+                        <input 
+                            type="checkbox" 
+                            class="w-4 h-4 rounded accent-blue-600 focus:ring-2 focus:ring-blue-500"
+                        />
+                        <span class="text-sm text-gray-700">Я принимаю условия Лицензионного соглашения, Правил использования сервиса и даю Согласие на обработку персональных данных в соответствии с Политикой конфиденциальности. (слова с заглавной буквы сделать кликабельными ссылками на соответствующие страницы).</span>
+                    </label>
+                </div>
+
                 <!-- Submit Button -->
                 <button type="submit"
                         class="group relative w-full flex justify-center py-2.5 px-4 border border-transparent text-sm font-semibold rounded-lg text-white bg-gradient-to-r  focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transition-all duration-200 transform hover:scale-[1.02]" style="background: linear-gradient(135deg, #10b981, #059669);">

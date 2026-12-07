@@ -43,7 +43,7 @@
                 <div class="space-y-6">
                     <div class="bg-white rounded-2xl p-8 border border-gray-100">
                         <h3 class="text-lg font-bold text-gray-800">Наш адрес</h3>
-                        <p class="text-gray-500 mt-2">386101, Республика Ингушетия, Назрановский район, с. Экажево, ул. Центральная, д. 1.</p>
+                        <p class="text-gray-500 mt-2">386101, Республика Ингушетия, Назрань, пр. Базоркина</p>
                     </div>
                     <div class="bg-white rounded-2xl p-8 border border-gray-100">
                         <h3 class="text-lg font-bold text-gray-800">Email</h3>
@@ -52,14 +52,6 @@
                     <div class="bg-white rounded-2xl p-8 border border-gray-100">
                         <h3 class="text-lg font-bold text-gray-800">Телефон</h3>
                         <a href="tel:+79067913131" class="text-[#10b981] font-semibold hover:underline mt-2 block">+7 906 791 31 31</a>
-                    </div>
-                    <div class="bg-white rounded-2xl p-8 border border-gray-100">
-                        <h3 class="text-lg font-bold text-gray-800">Реквизиты</h3>
-                        <p class="text-gray-500 mt-2">ООО «Ингтех», ИНН 0600000000, ОГРН 1200000000000</p>
-                        <a href="{{ route('requisites') }}" class="inline-flex items-center gap-2 mt-3 text-[#10b981] font-semibold hover:underline">
-                            <i data-lucide="file-text" class="w-4 h-4"></i>
-                            Полные реквизиты
-                        </a>
                     </div>
                 </div>
             </div>
