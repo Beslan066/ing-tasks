@@ -1,11 +1,11 @@
 <x-guest-layout>
-    <div class="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
-        <div class="absolute inset-0 overflow-hidden">
-            <div class="absolute -top-40 -right-32 w-80 h-80 bg-green-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse"></div>
-            <div class="absolute -bottom-40 -left-32 w-80 h-80 bg-blue-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse animation-delay-2000"></div>
-        </div>
+    <div class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute -top-40 -right-32 w-80 h-80 bg-green-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse"></div>
+        <div class="absolute -bottom-40 -left-32 w-80 h-80 bg-blue-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse animation-delay-2000"></div>
+    </div>
 
-        <div class="max-w-md w-full space-y-6 relative z-10">
+        <div class="max-w-md w-full space-y-6 relative z-10 py-12 px-4">
             <!-- Header -->
             <div class="text-center">
                 <h2 class="text-4xl font-extrabold bg-gradient-to-r from-gray-900 to-gray-600 bg-clip-text text-transparent">
@@ -151,25 +151,20 @@
                 </div>
 
                 <div>
-                    <label class="inline-flex items-center gap-2 cursor-pointer">
-                        <input 
-                            type="checkbox" 
-                            class="w-4 h-4 rounded accent-blue-600 focus:ring-2 focus:ring-blue-500"
+                    <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                        <input
+                            type="checkbox"
+                            required
+                            class="mt-0.5 w-4 h-4 rounded border-gray-300 text-emerald-600 accent-emerald-600 focus:ring-2 focus:ring-emerald-500/30 cursor-pointer"
                         />
-                        <span class="text-sm text-gray-700">Я принимаю условия Лицензионного соглашения, Правил использования сервиса и даю Согласие на обработку персональных данных в соответствии с Политикой конфиденциальности. (слова с заглавной буквы сделать кликабельными ссылками на соответствующие страницы).</span>
+                        <span class="text-sm text-gray-700">Я принимаю условия <a href="{{ route('licence') }}" rel="noopener noreferrer" target="_blank" class="text-emerald-600 hover:underline font-medium">Лицензионного соглашения</a>, <a href="{{ route('terms') }}" rel="noopener noreferrer" target="_blank" class="text-emerald-600 hover:underline font-medium">Правил использования сервиса</a> и даю <a href="{{ route('privacy') }}" rel="noopener noreferrer" target="_blank" class="text-emerald-600 hover:underline font-medium">Согласие на обработку персональных данных</a> в соответствии с Политикой конфиденциальности.</span>
                     </label>
                 </div>
 
                 <!-- Submit Button -->
-                <button type="submit"
-                        class="group relative w-full flex justify-center py-2.5 px-4 border border-transparent text-sm font-semibold rounded-lg text-white bg-gradient-to-r  focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transition-all duration-200 transform hover:scale-[1.02]" style="background: linear-gradient(135deg, #10b981, #059669);">
-                    <span class="absolute left-0 inset-y-0 flex items-center pl-3">
-                        <svg class="h-5 w-5 text-green-300 group-hover:text-green-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/>
-                        </svg>
-                    </span>
+                <x-ui.button type="submit" variant="action" icon="fas fa-user-plus" class="w-full">
                     Создать аккаунт
-                </button>
+                </x-ui.button>
 
                 <!-- Login Link -->
                 <div class="text-center">
