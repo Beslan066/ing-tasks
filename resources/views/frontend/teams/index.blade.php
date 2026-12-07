@@ -57,7 +57,7 @@
                 @if(auth()->user()->isLeader())
                     <x-ui.button
                         id="inviteUserBtn"
-                        class="flex-1 px-3 py-2 md:px-6 md:py-2 text-[16px]"
+                        class="flex-1 px-3 py-2 md:px-6 md:py-2 text-sm md:text-base"
                         variant="action"
                         icon="fas fa-user-plus"
                     >
@@ -287,21 +287,23 @@
                     </div>
                     <div class="flex flex-wrap gap-2 w-full sm:w-auto">
                         <a href="{{ route('team.export-table', array_merge(request()->query(), ['format' => 'excel'])) }}"
-                            class="flex-1 md:flex-none text-white px-3 py-2 md:px-4 md:py-2 rounded-lg flex items-center justify-center space-x-2 text-sm md:text-base max-[500px]:basis-1/2 bg-gradient-to-br from-emerald-500 to-emerald-600 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(16,185,129,0.35)] active:translate-y-0 active:shadow-none">
-                                <i class="fas fa-file-excel"></i>
+                            class="flex-1 md:flex-none max-[500px]:w-full flex items-center justify-center px-5 py-2.5 rounded-xl text-[14px] font-medium bg-emerald-500 hover:bg-emerald-600 text-white focus:outline-none focus:ring-4 focus:ring-emerald-500/20 shadow-sm hover:shadow-md transition-all duration-200">
+                                <i class="fas fa-file-excel text-[12px] mr-1.5" aria-hidden="true"></i>
                                 <span>Excel</span>
                             </a>
-                        <a href="{{ route('team.export-table', array_merge(request()->query(), ['format' => 'pdf'])) }}"
-                            class="flex-1 md:flex-none text-white px-3 py-2 md:px-4 md:py-2 rounded-lg flex items-center justify-center space-x-2 text-sm md:text-base max-[500px]:basis-1/2 bg-gradient-to-br from-red-500 to-red-600 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(239,68,68,0.35)] active:translate-y-0 active:shadow-none">
-                                <i class="fas fa-file-pdf"></i>
+
+                            <a href="{{ route('team.export-table', array_merge(request()->query(), ['format' => 'pdf'])) }}"
+                            class="flex-1 md:flex-none max-[500px]:w-full flex items-center justify-center px-5 py-2.5 rounded-xl text-[14px] font-medium bg-rose-500 hover:bg-rose-600 text-white focus:outline-none focus:ring-4 focus:ring-rose-500/20 shadow-sm hover:shadow-md transition-all duration-200">
+                                <i class="fas fa-file-pdf text-[12px] mr-1.5" aria-hidden="true"></i>
                                 <span>PDF</span>
                             </a>
-                        <a href="{{ route('team.print-table', request()->query()) }}"
-                        target="_blank"
-                        class="flex-1 md:flex-none text-white px-3 py-2 md:px-4 md:py-2 rounded-lg flex items-center justify-center space-x-2 text-sm md:text-base max-[500px]:basis-1/2 bg-gradient-to-br from-blue-500 to-blue-600 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(59,130,246,0.35)] active:translate-y-0 active:shadow-none">
-                            <i class="fas fa-print"></i>
-                            <span>Печать</span>
-                        </a>
+
+                            <a href="{{ route('team.print-table', request()->query()) }}"
+                            target="_blank"
+                            class="flex-1 md:flex-none max-[500px]:w-full flex items-center justify-center px-5 py-2.5 rounded-xl text-[14px] font-medium bg-blue-500 hover:bg-blue-600 text-white focus:outline-none focus:ring-4 focus:ring-blue-500/20 shadow-sm hover:shadow-md transition-all duration-200">
+                                <i class="fas fa-print text-[12px] mr-1.5" aria-hidden="true"></i>
+                                <span>Печать</span>
+                            </a>
                     </div>
                 </div>
 
@@ -630,21 +632,23 @@
                     </div>
                     <div class="flex flex-wrap gap-2 w-full sm:w-auto">
                         <a href="{{ route('team.export-table', array_merge(request()->query(), ['format' => 'excel'])) }}"
-                            class="flex-1 md:flex-none text-white px-3 py-2 md:px-4 md:py-2 rounded-lg flex items-center justify-center space-x-2 text-sm md:text-base max-[500px]:basis-1/2 bg-gradient-to-br from-emerald-500 to-emerald-600 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(16,185,129,0.35)] active:translate-y-0 active:shadow-none">
-                                <i class="fas fa-file-excel"></i>
+                            class="flex-1 md:flex-none max-[500px]:w-full flex items-center justify-center px-5 py-2.5 rounded-xl text-[14px] font-medium bg-emerald-500 hover:bg-emerald-600 text-white focus:outline-none focus:ring-4 focus:ring-emerald-500/20 shadow-sm hover:shadow-md transition-all duration-200">
+                                <i class="fas fa-file-excel text-[12px] mr-1.5" aria-hidden="true"></i>
                                 <span>Excel</span>
                             </a>
-                        <a href="{{ route('team.export-table', array_merge(request()->query(), ['format' => 'pdf'])) }}"
-                            class="flex-1 md:flex-none text-white px-3 py-2 md:px-4 md:py-2 rounded-lg flex items-center justify-center space-x-2 text-sm md:text-base max-[500px]:basis-1/2 bg-gradient-to-br from-red-500 to-red-600 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(239,68,68,0.35)] active:translate-y-0 active:shadow-none">
-                                <i class="fas fa-file-pdf"></i>
+
+                            <a href="{{ route('team.export-table', array_merge(request()->query(), ['format' => 'pdf'])) }}"
+                            class="flex-1 md:flex-none max-[500px]:w-full flex items-center justify-center px-5 py-2.5 rounded-xl text-[14px] font-medium bg-rose-500 hover:bg-rose-600 text-white focus:outline-none focus:ring-4 focus:ring-rose-500/20 shadow-sm hover:shadow-md transition-all duration-200">
+                                <i class="fas fa-file-pdf text-[12px] mr-1.5" aria-hidden="true"></i>
                                 <span>PDF</span>
                             </a>
-                        <a href="{{ route('team.print-table', request()->query()) }}"
-                        target="_blank"
-                        class="flex-1 md:flex-none text-white px-3 py-2 md:px-4 md:py-2 rounded-lg flex items-center justify-center space-x-2 text-sm md:text-base max-[500px]:basis-1/2 bg-gradient-to-br from-blue-500 to-blue-600 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(59,130,246,0.35)] active:translate-y-0 active:shadow-none">
-                            <i class="fas fa-print"></i>
-                            <span>Печать</span>
-                        </a>
+
+                            <a href="{{ route('team.print-table', request()->query()) }}"
+                            target="_blank"
+                            class="flex-1 md:flex-none max-[500px]:w-full flex items-center justify-center px-5 py-2.5 rounded-xl text-[14px] font-medium bg-blue-500 hover:bg-blue-600 text-white focus:outline-none focus:ring-4 focus:ring-blue-500/20 shadow-sm hover:shadow-md transition-all duration-200">
+                                <i class="fas fa-print text-[12px] mr-1.5" aria-hidden="true"></i>
+                                <span>Печать</span>
+                            </a>
                     </div>
                 </div>
 
@@ -1175,143 +1179,221 @@
             // ============================================
             // ФУНКЦИЯ RENDER USER MODAL
             // ============================================
-            function renderUserModal(data) {
+          function renderUserModal(data) {
                 const user = data.user;
                 const stats = data.stats;
 
+                // ───────── Общие стили (как в taskModal) ─────────
+                const PILL_BASE = 'px-3 py-1.5 border rounded-lg text-[12px] font-medium transition-all duration-200';
+                const PILL_ON  = 'bg-emerald-500 hover:bg-emerald-600 text-white border-emerald-500 shadow-sm';
+                const PILL_OFF = 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50 hover:border-slate-300';
+                const pill = (active) => `${PILL_BASE} ${active ? PILL_ON : PILL_OFF}`;
+
+                const TAB_BASE = 'tab-btn py-2.5 px-1 border-b-2 outline-none font-medium text-[13px] focus:outline-none transition-all duration-200 max-[500px]:text-[12px]';
+                const TAB_ON   = 'text-emerald-600 border-emerald-500';
+                const TAB_OFF  = 'text-slate-400 border-transparent hover:text-slate-600';
+
+                const INPUT = 'px-4 py-2.5 bg-slate-50/50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all duration-200 text-slate-700 text-sm hover:border-slate-300';
+                const BTN_SECONDARY = 'inline-flex items-center gap-1.5 px-3 py-1.5 border border-slate-200 rounded-lg text-[12px] font-medium text-slate-600 bg-white hover:bg-slate-50 hover:border-slate-300 transition-all duration-200';
+                const BTN_PRIMARY = 'inline-flex items-center justify-center px-5 py-2.5 rounded-xl text-[14px] font-medium bg-emerald-500 hover:bg-emerald-600 text-white focus:outline-none focus:ring-4 focus:ring-emerald-500/20 shadow-sm hover:shadow-md transition-all duration-200';
+                const BTN_OUTLINE = 'inline-flex items-center justify-center px-5 py-2.5 rounded-xl text-[14px] font-medium text-slate-600 bg-white border border-slate-200 hover:bg-slate-50 hover:border-slate-300 focus:outline-none focus:ring-4 focus:ring-slate-200/60 transition-all duration-200';
+                const EXPORT_BASE = 'flex-1 md:flex-none inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-[14px] font-medium focus:outline-none focus:ring-4 transition-all duration-200 max-[500px]:basis-1/2';
+
+                const loader = (text, py = 'py-8') => `
+                    <div class="flex justify-center items-center ${py}">
+                        <div class="animate-spin rounded-full h-6 w-6 border-b-2 border-emerald-500"></div>
+                        <span class="ml-3 text-[13px] text-slate-500">${text}</span>
+                    </div>`;
+
+                const statCard = (value, label, colorClass) => `
+                    <div class="bg-slate-50/50 border border-slate-100 rounded-xl p-4 text-center">
+                        <div class="text-2xl font-semibold ${colorClass}">${value}</div>
+                        <div class="text-[12px] text-slate-500 mt-1">${label}</div>
+                    </div>`;
+
+                const setPillActive = (selector, activeBtn) => {
+                    modalContent.querySelectorAll(selector).forEach(b => {
+                        b.classList.remove(...PILL_ON.split(' '), ...PILL_OFF.split(' '));
+                        b.classList.add(...(b === activeBtn ? PILL_ON : PILL_OFF).split(' '));
+                    });
+                };
+
+                const rateColor = getCompletionRateColor(data.completion_rate);
+                const rateBg = rateColor.startsWith('text-') ? rateColor.replace('text-', 'bg-') : 'bg-emerald-500';
+                const userName = user.name || '?';
+
                 modalContent.innerHTML = `
-    <div class="grid grid-cols-1 min-[800px]:grid-cols-3 gap-6">
-        <div class="lg:col-span-1">
-            <div class="bg-gray-50 rounded-lg p-6">
-                <div class="text-center mb-6">
-                    ${user.avatar ? `<img src="/storage/${user.avatar}" alt="${user.name}" class="w-24 h-24 rounded-full mx-auto mb-4 object-cover">` :
-                    `<div class="w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-4" style="background-color: #16a34a"><span class="text-white text-2xl font-bold">${user.name.charAt(0)}</span></div>`}
-                    <h4 class="text-xl font-bold text-gray-900">${escapeHtml(user.name)}</h4>
-                    <p class="text-gray-600">${escapeHtml(user.email)}</p>
-                    <div class="mt-2 flex items-center justify-center gap-2">
-                        <span class="inline-block px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">
-                            ${user.role ? user.role.name : 'Роль не назначена'}
+    <div class="grid grid-cols-1 min-[800px]:grid-cols-3 gap-x-6 gap-y-6">
+
+        <!-- ═════ Левая колонка: профиль ═════ -->
+        <div class="min-[800px]:col-span-1">
+            <div class="bg-slate-50/50 border border-slate-100 rounded-2xl p-6 max-[500px]:p-5">
+                <div class="text-center">
+                    ${user.avatar
+                        ? `<img src="/storage/${user.avatar}" alt="${escapeHtml(userName)}" class="w-24 h-24 rounded-full mx-auto mb-4 object-cover ring-4 ring-white shadow-sm">`
+                        : `<div class="w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-4 bg-emerald-500 ring-4 ring-white shadow-sm"><span class="text-white text-3xl font-semibold">${escapeHtml(userName.charAt(0))}</span></div>`}
+                    <h4 class="text-[18px] font-semibold text-slate-800 tracking-tight break-words">${escapeHtml(userName)}</h4>
+                    <p class="text-[13px] text-slate-400 mt-0.5 break-all">${escapeHtml(user.email)}</p>
+
+                    <div class="mt-3 flex flex-wrap items-center justify-center gap-2">
+                        <span class="inline-flex items-center px-3 py-1 bg-emerald-50 text-emerald-700 border border-emerald-100 rounded-full text-[12px] font-medium">
+                            ${user.role ? escapeHtml(user.role.name) : 'Роль не назначена'}
                         </span>
                         @if(auth()->user()->isLeader())
-                <button onclick="openRoleEditModal(${user.id})"
-                                            class="inline-block px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm hover:bg-purple-200 transition flex items-center gap-1">
-                            <i class="fas fa-edit text-xs"></i>
+                        <button onclick="openRoleEditModal(${user.id})" class="${BTN_SECONDARY} !rounded-full !px-3 !py-1">
+                            <i class="fas fa-edit text-[10px] opacity-70"></i>
                             <span>Изменить</span>
-                            </button>
+                        </button>
                         @endif
+                    </div>
                 </div>
-            </div>
-            <div class="space-y-4">
-                <div>
-                    <div class="flex justify-between items-center mb-2">
-                        <label class="text-sm font-medium text-gray-600">Отделы:</label>
-@if(auth()->user()->isLeader())
-                <button id="editDepartmentsBtn" class="text-blue-600 hover:text-blue-800 text-sm flex items-center gap-1">
-                    <i class="fas fa-edit text-xs"></i> <span>Редактировать</span>
-                </button>
-@endif
-                </div>
-                <div id="departmentsList" class="flex flex-wrap gap-2">
-${user.departments && user.departments.length > 0 ?
-                    user.departments.map(dept => `<span class="px-2 py-1 bg-gray-100 text-gray-700 rounded text-xs">${escapeHtml(dept.name)}</span>`).join('') :
-                    '<span class="text-gray-400 text-sm">Не назначен</span>'}
+
+                <div class="mt-6 pt-5 border-t border-slate-100 space-y-5">
+                    <!-- Отделы -->
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="text-[13px] font-medium text-slate-600">Отделы</label>
+                            @if(auth()->user()->isLeader())
+                            <button id="editDepartmentsBtn" type="button" class="${BTN_SECONDARY} !px-2.5 !py-1">
+                                <i class="fas fa-edit text-[10px] opacity-70"></i>
+                                <span>Изменить</span>
+                            </button>
+                            @endif
+                        </div>
+                        <div id="departmentsList" class="flex flex-wrap gap-2">
+                            ${user.departments && user.departments.length > 0
+                                ? user.departments.map(dept => `<span class="px-2.5 py-1 bg-white border border-slate-200 text-slate-600 rounded-lg text-[11px] font-medium">${escapeHtml(dept.name)}</span>`).join('')
+                                : '<span class="text-slate-400 text-[13px]">Не назначен</span>'}
                         </div>
                         <div id="departmentsEditForm" class="hidden mt-3">
-                            <select id="departmentsSelect" multiple class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm" size="5"></select>
-                            <div class="flex gap-2 mt-2">
-                                <button id="saveDepartmentsBtn" class="text-white px-3 py-1 rounded flex items-center justify-center space-x-1.5 text-sm bg-gradient-to-br from-emerald-500 to-emerald-600 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_4px_12px_rgba(16,185,129,0.35)] active:translate-y-0 active:shadow-none"><span>Сохранить</span></button>
-                                <button id="cancelDepartmentsBtn" class="bg-gray-500 text-white px-3 py-1 rounded text-sm">Отмена</button>
+                            <select id="departmentsSelect" multiple size="5" class="w-full ${INPUT}"></select>
+                            <p class="text-[11px] text-slate-400 mt-1.5">Удерживайте Ctrl (⌘), чтобы выбрать несколько</p>
+                            <div class="flex gap-2 mt-3">
+                                <button id="saveDepartmentsBtn" type="button" class="${BTN_PRIMARY}"><span>Сохранить</span></button>
+                                <button id="cancelDepartmentsBtn" type="button" class="${BTN_OUTLINE}">Отмена</button>
                             </div>
                         </div>
                     </div>
-                    <div><label class="text-sm font-medium text-gray-600">Зарегистрирован:</label><p class="text-gray-900">${new Date(user.created_at).toLocaleDateString('ru-RU')}</p></div>
-                    ${user.last_login_at ? `<div><label class="text-sm font-medium text-gray-600">Последний вход:</label><p class="text-gray-900">${new Date(user.last_login_at).toLocaleString('ru-RU')}</p></div>` : ''}
+
+                    <!-- Даты -->
+                    <div>
+                        <label class="block text-[13px] font-medium text-slate-600 mb-0.5">Зарегистрирован</label>
+                        <p class="text-sm text-slate-800">${new Date(user.created_at).toLocaleDateString('ru-RU')}</p>
+                    </div>
+                    ${user.last_login_at ? `
+                    <div>
+                        <label class="block text-[13px] font-medium text-slate-600 mb-0.5">Последний вход</label>
+                        <p class="text-sm text-slate-800">${new Date(user.last_login_at).toLocaleString('ru-RU')}</p>
+                    </div>` : ''}
                 </div>
             </div>
         </div>
-        <div class="min-[800px]:col-span-2">
-            <!-- Вкладки -->
-            <div class="border-b border-gray-200 mb-4">
-                <nav class="flex space-x-4">
-                    <button class="tab-btn px-4 py-2 text-sm font-medium text-green-600 border-b-2 border-green-600" data-tab="tasks">
-                        Задачи
+
+        <!-- ═════ Правая колонка: вкладки ═════ -->
+        <div class="min-[800px]:col-span-2 min-w-0">
+            <div class="border-b border-slate-100 mb-5">
+                <nav class="flex space-x-6" aria-label="Tabs">
+                    <button type="button" class="${TAB_BASE} ${TAB_ON}" data-tab="tasks">
+                        <i class="fas fa-list-check mr-1.5 opacity-70"></i>Задачи
                     </button>
-                    <button class="tab-btn px-4 py-2 text-sm font-medium text-gray-500 hover:text-gray-700" data-tab="visits">
-                        Посещения
+                    <button type="button" class="${TAB_BASE} ${TAB_OFF}" data-tab="visits">
+                        <i class="fas fa-clock mr-1.5 opacity-70"></i>Посещения
                     </button>
                 </nav>
             </div>
 
-            <!-- Вкладка Задачи -->
-            <div id="tab-tasks" class="tab-content">
-                <div class="mb-6">
-                    <h4 class="text-lg font-semibold mb-4">Статистика выполнения задач</h4>
-                    <div class="flex space-x-2 mb-4 max-[420px]:flex-wrap max-[420px]:space-x-0 max-[420px]:gap-2">
-                        <button class="period-filter-btn px-3 py-1 bg-gradient-to-br from-emerald-500 to-emerald-600 text-white rounded text-sm" data-period="week">Неделя</button>
-                        <button class="period-filter-btn px-3 py-1 bg-gray-200 text-gray-700 rounded text-sm" data-period="month">Месяц</button>
-                        <button class="period-filter-btn px-3 py-1 bg-gray-200 text-gray-700 rounded text-sm" data-period="year">Год</button>
-                        <button class="period-filter-btn px-3 py-1 bg-gray-200 text-gray-700 rounded text-sm" data-period="all">Все время</button>
+            <!-- Вкладка: Задачи -->
+            <div id="tab-tasks" class="tab-content space-y-6">
+                <div>
+                    <div class="mb-4">
+                        <h4 class="text-[13px] font-medium text-slate-700">Статистика выполнения задач</h4>
+                        <p class="text-[11px] text-slate-400 mt-0.5">Выберите период для отображения</p>
                     </div>
-                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-                        <div class="bg-white border border-gray-200 rounded-lg p-4 text-center"><div class="text-2xl font-bold text-blue-600">${stats.total_tasks}</div><div class="text-sm text-gray-600">Всего задач</div></div>
-                        <div class="bg-white border border-gray-200 rounded-lg p-4 text-center"><div class="text-2xl font-bold text-green-600">${stats.completed_tasks}</div><div class="text-sm text-gray-600">Выполнено</div></div>
-                        <div class="bg-white border border-gray-200 rounded-lg p-4 text-center"><div class="text-2xl font-bold ${getCompletionRateColor(data.completion_rate)}">${data.completion_rate}%</div><div class="text-sm text-gray-600">Средний % выполнения</div></div>
-                        <div class="bg-white border border-gray-200 rounded-lg p-4 text-center"><div class="text-2xl font-bold ${stats.overdue_tasks > 0 ? 'text-red-600' : 'text-green-600'}">${stats.overdue_tasks}</div><div class="text-sm text-gray-600">Просрочено</div></div>
+
+                    <div class="flex flex-wrap gap-2 mb-5">
+                        <button type="button" class="period-filter-btn ${pill(true)}"  data-period="week">Неделя</button>
+                        <button type="button" class="period-filter-btn ${pill(false)}" data-period="month">Месяц</button>
+                        <button type="button" class="period-filter-btn ${pill(false)}" data-period="year">Год</button>
+                        <button type="button" class="period-filter-btn ${pill(false)}" data-period="all">Все время</button>
                     </div>
-                    <div class="bg-white border border-gray-200 rounded-lg p-4 mb-4">
-                        <div class="flex justify-between items-center mb-2"><span class="font-medium text-gray-700">Средний процент выполнения задач</span><span class="font-bold ${getCompletionRateColor(data.completion_rate)}">${data.completion_rate}%</span></div>
-                        <div class="w-full bg-gray-200 rounded-full h-3"><div class="h-3 rounded-full transition-all duration-500 ${getCompletionRateColor(data.completion_rate).replace('text-', 'bg-')}" style="width: ${Math.min(data.completion_rate, 100)}%"></div></div>
-                        <div class="flex justify-between text-xs text-gray-500 mt-1"><span>0%</span><span>50%</span><span>100%</span></div>
+
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+                        ${statCard(stats.total_tasks, 'Всего задач', 'text-blue-600')}
+                        ${statCard(stats.completed_tasks, 'Выполнено', 'text-emerald-600')}
+                        ${statCard(`${data.completion_rate}%`, 'Средний % выполнения', rateColor)}
+                        ${statCard(stats.overdue_tasks, 'Просрочено', stats.overdue_tasks > 0 ? 'text-rose-600' : 'text-emerald-600')}
+                    </div>
+
+                    <div class="bg-slate-50/50 border border-slate-100 rounded-xl p-4">
+                        <div class="flex justify-between items-center mb-2.5">
+                            <span class="text-[13px] font-medium text-slate-600">Средний процент выполнения</span>
+                            <span class="text-[13px] font-semibold ${rateColor}">${data.completion_rate}%</span>
+                        </div>
+                        <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                            <div class="h-2.5 rounded-full transition-all duration-500 ${rateBg}" style="width: ${Math.min(data.completion_rate, 100)}%"></div>
+                        </div>
+                        <div class="flex justify-between text-[11px] text-slate-400 mt-1.5"><span>0%</span><span>50%</span><span>100%</span></div>
                     </div>
                 </div>
-                <div class="flex space-x-2 mb-6 max-[365px]:grid max-[365px]:grid-cols-2 max-[365px]:space-x-0 max-[365px]:gap-2">
-                   <a href="{{ route('team.export-table', array_merge(request()->query(), ['format' => 'excel'])) }}" class="flex-1 md:flex-none text-white px-3 py-2 md:px-4 md:py-2 rounded-lg flex items-center justify-center space-x-2 text-sm md:text-base max-[500px]:basis-1/2 bg-gradient-to-br from-emerald-500 to-emerald-600 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(16,185,129,0.35)] active:translate-y-0 active:shadow-none"><i class="fas fa-file-excel"></i><span>Excel</span></a>
-                    <a href="/team/user/${user.id}/export?type=pdf&period=all"class="flex-1 md:flex-none text-white px-3 py-2 md:px-4 md:py-2 rounded-lg flex items-center justify-center space-x-2 text-sm md:text-base max-[500px]:basis-1/2 bg-gradient-to-br from-red-500 to-red-600 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(239,68,68,0.35)] active:translate-y-0 active:shadow-none"><i class="fas fa-file-pdf"></i><span>PDF</span></a>
-                   <a href="/team/user/${user.id}/print" target="_blank"class="flex-1 md:flex-none text-white px-3 py-2 md:px-4 md:py-2 rounded-lg flex items-center justify-center space-x-2 text-sm md:text-base max-[500px]:basis-1/2 bg-gradient-to-br from-blue-500 to-blue-600 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(59,130,246,0.35)] active:translate-y-0 active:shadow-none"><i class="fas fa-print"></i><span>Печать</span></a>
+
+                <!-- Экспорт -->
+                <div class="flex flex-wrap gap-2 max-[365px]:grid max-[365px]:grid-cols-2">
+                    <a href="{{ route('team.export-table', array_merge(request()->query(), ['format' => 'excel'])) }}"
+                       class="${EXPORT_BASE} bg-emerald-500 hover:bg-emerald-600 text-white focus:ring-emerald-500/20 shadow-sm hover:shadow-md">
+                        <i class="fas fa-file-excel text-[12px]"></i><span>Excel</span>
+                    </a>
+                    <a href="/team/user/${user.id}/export?type=pdf&period=all"
+                       class="${EXPORT_BASE} bg-rose-500 hover:bg-rose-600 text-white focus:ring-rose-500/20 shadow-sm hover:shadow-md">
+                        <i class="fas fa-file-pdf text-[12px]"></i><span>PDF</span>
+                    </a>
+                    <a href="/team/user/${user.id}/print" target="_blank"
+                       class="${EXPORT_BASE} text-slate-600 bg-white border border-slate-200 hover:bg-slate-50 hover:border-slate-300 focus:ring-slate-200/60">
+                        <i class="fas fa-print text-[12px]"></i><span>Печать</span>
+                    </a>
                 </div>
-                <div><h4 class="text-lg font-semibold mb-4">Задачи</h4><div id="userTasksList"><div class="flex justify-center items-center py-4"><div class="animate-spin rounded-full h-6 w-6 border-b-2 border-blue-600"></div><span class="ml-2 text-gray-600">Загрузка задач...</span></div></div></div>
+
+                <!-- Список задач -->
+                <div class="pt-5 border-t border-slate-100">
+                    <h4 class="text-[13px] font-medium text-slate-700 mb-3">Задачи</h4>
+                    <div id="userTasksList">${loader('Загрузка задач...', 'py-4')}</div>
+                </div>
             </div>
 
-            <!-- Вкладка Посещения -->
+            <!-- Вкладка: Посещения -->
             <div id="tab-visits" class="tab-content hidden">
-                <div class="mb-4">
-                    <div class="flex flex-wrap gap-2 mb-4">
-                        <button class="visit-period-btn px-3 py-1 bg-gradient-to-br from-emerald-500 to-emerald-600 text-white rounded text-sm" data-period="today">Сегодня</button>
-                        <button class="visit-period-btn px-3 py-1 bg-gray-200 text-gray-700 rounded text-sm" data-period="yesterday">Вчера</button>
-                        <button class="visit-period-btn px-3 py-1 bg-gray-200 text-gray-700 rounded text-sm" data-period="week">Неделя</button>
-                        <button class="visit-period-btn px-3 py-1 bg-gray-200 text-gray-700 rounded text-sm" data-period="month">Месяц</button>
-                        <button class="visit-period-btn px-3 py-1 bg-gray-200 text-gray-700 rounded text-sm" data-period="custom" id="customPeriodBtn">Выбрать период</button>
-                        <a href="#" class="export-visits-btn px-3 py-1 bg-blue-600 text-white rounded text-sm flex items-center ml-auto">
-                            <i class="fas fa-download mr-1"></i> CSV
+                <div class="mb-5">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" class="visit-period-btn ${pill(true)}"  data-period="today">Сегодня</button>
+                        <button type="button" class="visit-period-btn ${pill(false)}" data-period="yesterday">Вчера</button>
+                        <button type="button" class="visit-period-btn ${pill(false)}" data-period="week">Неделя</button>
+                        <button type="button" class="visit-period-btn ${pill(false)}" data-period="month">Месяц</button>
+                        <button type="button" class="visit-period-btn ${pill(false)}" data-period="custom" id="customPeriodBtn">Выбрать период</button>
+                        <a href="#" class="export-visits-btn ${BTN_SECONDARY} ml-auto max-[500px]:ml-0">
+                            <i class="fas fa-download opacity-70"></i><span>CSV</span>
                         </a>
                     </div>
-                    <div id="customDateRange" class="hidden mb-4 flex gap-2">
-                        <input type="date" id="startDate" class="px-3 py-1 border rounded text-sm">
-                        <input type="date" id="endDate" class="px-3 py-1 border rounded text-sm">
-                        <button id="applyCustomRange" class="px-3 py-1 bg-gradient-to-br from-emerald-500 to-emerald-600 text-white rounded text-sm bg-gradient-to-br from-emerald-500 to-emerald-600 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(16,185,129,0.35)] active:translate-y-0 active:shadow-none">Применить</button>
+
+                    <div id="customDateRange" class="hidden mt-3 flex flex-wrap items-center gap-2 max-[500px]:flex-col max-[500px]:items-stretch">
+                        <input type="date" id="startDate" class="${INPUT} text-slate-700 cursor-pointer">
+                        <input type="date" id="endDate" class="${INPUT} text-slate-700 cursor-pointer">
+                        <button type="button" id="applyCustomRange" class="${BTN_PRIMARY}"><span>Применить</span></button>
                     </div>
                 </div>
-                <div id="visitStatsContent">
-                    <div class="flex justify-center items-center py-8">
-                        <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
-                        <span class="ml-2 text-gray-600">Загрузка статистики...</span>
-                    </div>
-                </div>
+
+                <div id="visitStatsContent">${loader('Загрузка статистики...')}</div>
             </div>
         </div>
     </div>`;
 
-                // Обработчики вкладок
+                // ───────── Вкладки ─────────
                 modalContent.querySelectorAll('.tab-btn').forEach(btn => {
                     btn.addEventListener('click', function () {
                         const tab = this.dataset.tab;
 
                         modalContent.querySelectorAll('.tab-btn').forEach(b => {
-                            b.classList.remove('text-green-600', 'border-b-2', 'border-green-600');
-                            b.classList.add('text-gray-500');
+                            b.classList.remove(...TAB_ON.split(' '), ...TAB_OFF.split(' '));
+                            b.classList.add(...(b === this ? TAB_ON : TAB_OFF).split(' '));
                         });
-                        this.classList.remove('text-gray-500');
-                        this.classList.add('text-green-600', 'border-b-2', 'border-green-600');
 
                         modalContent.querySelectorAll('.tab-content').forEach(content => {
                             content.classList.add('hidden');
@@ -1327,15 +1409,12 @@ ${user.departments && user.departments.length > 0 ?
                 // Загружаем задачи
                 loadUserTasks(user.id);
 
-                // Функция загрузки статистики посещений
+                // ───────── Статистика посещений ─────────
                 function loadVisitStats(userId, period, startDate = null, endDate = null) {
                     const container = document.getElementById('visitStatsContent');
                     if (!container) return;
 
-                    container.innerHTML = `<div class="flex justify-center items-center py-8">
-                <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
-                <span class="ml-2 text-gray-600">Загрузка статистики...</span>
-            </div>`;
+                    container.innerHTML = loader('Загрузка статистики...');
 
                     let url = `/team/user/${userId}/detailed-stats?period=${period}`;
                     if (startDate && endDate) {
@@ -1348,56 +1427,51 @@ ${user.departments && user.departments.length > 0 ?
                             if (result.success) {
                                 renderVisitStats(result, period);
                             } else {
-                                container.innerHTML = `<div class="text-center py-8 text-red-600">${result.error || 'Ошибка загрузки'}</div>`;
+                                container.innerHTML = `<div class="text-center py-8 text-[13px] text-rose-600">${escapeHtml(result.error || 'Ошибка загрузки')}</div>`;
                             }
                         })
                         .catch(error => {
                             console.error('Error:', error);
-                            container.innerHTML = `<div class="text-center py-8 text-red-600">Ошибка загрузки статистики</div>`;
+                            container.innerHTML = `<div class="text-center py-8 text-[13px] text-rose-600">Ошибка загрузки статистики</div>`;
                         });
                 }
 
-                // Функция рендеринга статистики посещений
                 function renderVisitStats(data, currentPeriod) {
                     const container = document.getElementById('visitStatsContent');
                     const stats = data.visit_stats;
 
                     container.innerHTML = `
-                <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
-                    <div class="bg-blue-50 rounded-lg p-4 text-center">
-                        <div class="text-2xl font-bold text-blue-600">${stats.total_visits}</div>
-                        <div class="text-sm text-gray-600">Рабочих дней</div>
-                    </div>
-                    <div class="bg-purple-50 rounded-lg p-4 text-center">
-                        <div class="text-2xl font-bold text-purple-600">${formatDurationTotal(stats.total_time_seconds)}</div>
-                        <div class="text-sm text-gray-600">Общее время работы</div>
-                    </div>
-                    <div class="bg-orange-50 rounded-lg p-4 text-center">
-                        <div class="text-2xl font-bold text-orange-600">${formatDurationTotal(stats.average_time_per_visit)}</div>
-                        <div class="text-sm text-gray-600">Среднее в день</div>
-                    </div>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-3 mb-5">
+                    ${statCard(stats.total_visits, 'Рабочих дней', 'text-blue-600')}
+                    ${statCard(formatDurationTotal(stats.total_time_seconds), 'Общее время работы', 'text-purple-600')}
+                    ${statCard(formatDurationTotal(stats.average_time_per_visit), 'Среднее в день', 'text-orange-600')}
                 </div>
 
-                <div class="bg-white border border-gray-200 rounded-lg p-4">
-                    <h5 class="font-semibold mb-3">Время работы по дням</h5>
+                <div class="border border-slate-100 rounded-xl overflow-hidden">
+                    <div class="px-4 py-3 bg-slate-50/50 border-b border-slate-100">
+                        <h5 class="text-[13px] font-medium text-slate-700">Время работы по дням</h5>
+                    </div>
                     <div class="overflow-x-auto">
-                        <table class="min-w-full">
+                        <table class="min-w-full text-sm">
                             <thead>
-                                <tr class="border-b">
-                                    <th class="text-left py-2">Дата</th>
-                                    <th class="text-left py-2">Время работы</th>
+                                <tr class="border-b border-slate-100 text-left text-[12px] text-slate-400">
+                                    <th class="font-medium px-4 py-2.5">Дата</th>
+                                    <th class="font-medium px-4 py-2.5">Время работы</th>
                                 </tr>
                             </thead>
-                            <tbody>
+                            <tbody class="divide-y divide-slate-100">
                                 ${stats.daily_stats.map(day => `
-                                    <tr class="border-b">
-                                        <td class="py-2">${day.date}</td>
-                                        <td class="py-2 font-medium ${day.seconds > 0 ? 'text-green-600' : 'text-gray-400'}">${day.time}</td>
+                                    <tr class="hover:bg-slate-50/50 transition-colors duration-200">
+                                        <td class="px-4 py-2.5 text-slate-700">${escapeHtml(String(day.date))}</td>
+                                        <td class="px-4 py-2.5 font-medium ${day.seconds > 0 ? 'text-emerald-600' : 'text-slate-400'}">${escapeHtml(String(day.time))}</td>
                                     </tr>
                                 `).join('')}
                                 ${stats.daily_stats.length === 0 ? `
                                     <tr>
-                                        <td colspan="2" class="text-center py-4 text-gray-500">Нет данных</td>
+                                        <td colspan="2" class="text-center py-8">
+                                            <i class="fas fa-calendar-xmark text-2xl text-slate-300 mb-2"></i>
+                                            <p class="text-[13px] text-slate-400">Нет данных за выбранный период</p>
+                                        </td>
                                     </tr>
                                 ` : ''}
                             </tbody>
@@ -1423,20 +1497,13 @@ ${user.departments && user.departments.length > 0 ?
                     return `${minutes} мин.`;
                 }
 
-                // Обработчики кнопок периода посещений
+                // ───────── Кнопки периода посещений ─────────
                 const customDateRange = document.getElementById('customDateRange');
-                const customPeriodBtn = document.getElementById('customPeriodBtn');
 
                 modalContent.querySelectorAll('.visit-period-btn').forEach(btn => {
                     btn.addEventListener('click', function () {
                         const period = this.dataset.period;
-
-                        modalContent.querySelectorAll('.visit-period-btn').forEach(b => {
-                            b.classList.remove('bg-gradient-to-br', 'from-emerald-500', 'to-emerald-600', 'text-white');
-                            b.classList.add('bg-gray-200', 'text-gray-700');
-                        });
-                        this.classList.remove('bg-gray-200', 'text-gray-700');
-                        this.classList.add('bg-gradient-to-br', 'from-emerald-500', 'to-emerald-600', 'text-white');
+                        setPillActive('.visit-period-btn', this);
 
                         if (period === 'custom') {
                             customDateRange.classList.remove('hidden');
@@ -1455,25 +1522,20 @@ ${user.departments && user.departments.length > 0 ?
                         if (startDate && endDate) {
                             loadVisitStats(user.id, 'custom', startDate, endDate);
                         } else {
-                            showNotification('Выберите обе даты','error');
+                            showNotification('Выберите обе даты', 'error');
                         }
                     });
                 }
 
-                // Обработчики кнопок периода задач
+                // ───────── Кнопки периода задач ─────────
                 modalContent.querySelectorAll('.period-filter-btn').forEach(btn => {
                     btn.addEventListener('click', function () {
-                        modalContent.querySelectorAll('.period-filter-btn').forEach(b => {
-                            b.classList.remove('bg-gradient-to-br', 'from-emerald-500', 'to-emerald-600', 'text-white');
-                            b.classList.add('bg-gray-200', 'text-gray-700');
-                        });
-                        this.classList.remove('bg-gray-200', 'text-gray-700');
-                        this.classList.add('bg-gradient-to-br', 'from-emerald-500', 'to-emerald-600', 'text-white');
+                        setPillActive('.period-filter-btn', this);
                         loadUserTasks(user.id, this.dataset.period);
                     });
                 });
 
-                // Редактирование отделов
+                // ───────── Редактирование отделов ─────────
                 const editBtn = document.getElementById('editDepartmentsBtn');
                 const departmentsList = document.getElementById('departmentsList');
                 const editForm = document.getElementById('departmentsEditForm');
@@ -1505,10 +1567,10 @@ ${user.departments && user.departments.length > 0 ?
                             body: JSON.stringify({department_ids: selectedIds})
                         }).then(res => res.json()).then(data => {
                             if (data.success) {
-                                showNotification('Отделы обновлены','success');
+                                showNotification('Отделы обновлены', 'success');
                                 loadUserDetails(user.id);
                             } else {
-                                showNotification(data.error || 'Ошибка при обновлении','error');
+                                showNotification(data.error || 'Ошибка при обновлении', 'error');
                             }
                         });
                     });

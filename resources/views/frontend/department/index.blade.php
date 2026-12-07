@@ -51,7 +51,7 @@
                 @endif
                 @if(auth()->user()->isLeader())
                         <x-ui.button
-                class="flex-1 px-3 py-2 md:px-6 md:py-2 text-[16px]"
+                class="flex-1 px-3 py-2 md:px-6 md:py-2 text-sm md:text-base"
                 variant="action"
                  onclick="openDepartmentModal()"
             >
@@ -421,7 +421,6 @@ function sortDepartments(criteria) {
             break;
     }
 
-    // Отрисовываем новый порядок
     cards.forEach(card => container.appendChild(card));
 }
 

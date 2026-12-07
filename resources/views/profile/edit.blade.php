@@ -9,7 +9,7 @@
                 <div class="lg:col-span-3 xl:col-span-3 space-y-2">
                     @php
                     $securityOpen = $errors->updatePassword->isNotEmpty() || session('status') === 'password-updated';
-                    $profileOpen = !$securityOpen;
+                    $profileOpen = false;
                 @endphp
                         <!-- Информация профиля -->
                         <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
