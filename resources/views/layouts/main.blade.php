@@ -277,7 +277,6 @@
                 <ul class="mt-3 space-y-2 text-sm text-gray-400">
                     <li><a href="/posts" class="hover:text-[#10b981] transition">Новости</a></li>
                     <li><a href="{{ route('licence') }}" class="hover:text-[#10b981] transition">Документы</a></li>
-                    <li><a href="/#pricing" class="hover:text-[#10b981] transition">Тарифы</a></li>
                 </ul>
             </div>
             <div>
