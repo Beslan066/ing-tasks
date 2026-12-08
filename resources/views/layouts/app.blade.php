@@ -496,6 +496,52 @@ media-src https://meet.jit.si https:;
         .replies-container div:first-child {
             background-color: gray;
         }
+
+        /* Кастомизация Quill под дизайн формы */
+        #editorWrapper .ql-toolbar.ql-snow {
+            border: none;
+            border-bottom: 1px solid #e2e8f0; /* slate-200 */
+            background-color: #f8fafc; /* slate-50 */
+            padding: 8px 12px;
+            font-family: inherit;
+        }
+
+        #editorWrapper .ql-container.ql-snow {
+            border: none;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        #editorWrapper .ql-editor {
+            min-height: 130px;
+            padding: 12px 16px;
+            color: #334155; /* slate-700 */
+        }
+
+        #editorWrapper .ql-editor.ql-blank::before {
+            color: #94a3b8; /* slate-400 */
+            font-style: normal;
+            left: 16px;
+        }
+
+        /* Подсветка активных кнопок в emerald-500 */
+        #editorWrapper .ql-snow.ql-toolbar button:hover,
+        #editorWrapper .ql-snow.ql-toolbar button.ql-active,
+        #editorWrapper .ql-snow.ql-toolbar .ql-picker-label:hover,
+        #editorWrapper .ql-snow.ql-toolbar .ql-picker-label.ql-active {
+            color: #10b981; /* emerald-500 */
+        }
+
+        #editorWrapper .ql-snow.ql-toolbar button:hover .ql-stroke,
+        #editorWrapper .ql-snow.ql-toolbar button.ql-active .ql-stroke,
+        #editorWrapper .ql-snow.ql-toolbar .ql-picker-label:hover .ql-stroke {
+            stroke: #10b981;
+        }
+
+        #editorWrapper .ql-snow.ql-toolbar button:hover .ql-fill,
+        #editorWrapper .ql-snow.ql-toolbar button.ql-active .ql-fill {
+            fill: #10b981;
+        }
     </style>
 </head>
 
@@ -3177,6 +3223,37 @@ media-src https://meet.jit.si https:;
          openTaskViewModal(window.currentTaskId);
      }
 </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const editorContainer = document.getElementById('taskDescriptionEditor');
+            const descriptionInput = document.getElementById('descriptionInput');
+
+            if (editorContainer && !editorContainer.classList.contains('ql-container')) {
+                const quill = new Quill('#taskDescriptionEditor', {
+                    theme: 'snow',
+                    placeholder: 'Добавьте подробное описание задачи, чек-лист или ссылки...',
+                    modules: {
+                        toolbar: [
+                            ['bold', 'italic', 'underline', 'strike'],
+                            [{ 'list': 'ordered'}, { 'list': 'bullet' }],
+                            ['link', 'code-block'],
+                            ['clean']
+                        ]
+                    }
+                });
+
+                // Синхронизация HTML-контента со скрытым полем при каждом изменении
+                quill.on('text-change', function () {
+                    const html = quill.getSemanticHTML();
+                    // Если редактор пустой, записываем пустую строку вместо <p></p>
+                    descriptionInput.value = quill.getText().trim().length === 0 ? '' : html;
+                });
+
+                // Сохраняем инстанс глобально, чтобы можно было очищать при закрытии/открытии модалки
+                window.taskQuillEditor = quill;
+            }
+        });
+    </script>
 
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">

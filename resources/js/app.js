@@ -7,6 +7,9 @@ import { showNotification } from "./functions/show-notification";
 import { getCsrfToken } from "./helpers/getCsrfToken";
 import { openTaskViewModal } from "./functions/openTaskViewModal";
 import { copyCurrentUrl } from "./helpers/helpers";
+import Quill from 'quill';
+import 'quill/dist/quill.snow.css';
+
 window.copyCurrentUrl=copyCurrentUrl;
 window.Alpine = Alpine;
 window.addTaskToCol = addTaskToColumn;
@@ -26,3 +29,4 @@ function downloadTaskFile(fileId) {
 }
 
 window.downloadTaskFile = downloadTaskFile;
+window.Quill = Quill;

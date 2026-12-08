@@ -43,12 +43,19 @@
             </div>
 
             <!-- Описание -->
-            <x-form.textarea
-                name="description"
-                label="Описание"
-                placeholder="Добавьте подробное описание..."
-                :rows="3"
-            />
+            <div class="space-y-1.5">
+                <label class="block text-slate-600 text-[13px] font-medium max-[500px]:text-[12px]">
+                    Описание
+                </label>
+                
+                <!-- Скрытое поле для отправки данных в форме -->
+                <input type="hidden" name="description" id="descriptionInput">
+                
+                <!-- Контейнер редактора -->
+                <div id="editorWrapper" class="bg-slate-50/50 border border-slate-200 rounded-xl overflow-hidden transition-all duration-200 hover:border-slate-300 focus-within:bg-white focus-within:border-emerald-500 focus-within:ring-4 focus-within:ring-emerald-500/10">
+                    <div id="taskDescriptionEditor" class="min-h-[140px] text-slate-700 text-sm"></div>
+                </div>
+            </div>
             <!-- Отдел и категория -->
            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
                 <x-form.input-select

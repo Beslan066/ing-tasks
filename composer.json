@@ -17,6 +17,7 @@
         "laravel/socialite": "^5.24",
         "laravel/tinker": "^2.10.1",
         "maatwebsite/excel": "^1.1",
+        "mews/purifier": "^3.4",
         "pusher/pusher-php-server": "^7.2",
         "robokassa/sdk-php": "^1.0",
         "socialiteproviders/yandex": "^4.1",

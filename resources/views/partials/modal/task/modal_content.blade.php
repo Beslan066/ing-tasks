@@ -46,10 +46,24 @@
             {{-- Описание --}}
             <div class="mb-6">
                 <h3 class="text-[11px] font-bold text-slate-500 mb-2 uppercase tracking-widest">Описание</h3>
-                <div class="text-slate-700 text-[13px] leading-relaxed whitespace-pre-wrap bg-slate-50 border border-slate-200 p-3.5 rounded-xl">
-                    {{ $task->description ?: 'Нет описания' }}
+                <div class="text-slate-700 text-[13px] leading-relaxed bg-slate-50 border border-slate-200 p-4 rounded-xl max-w-3xl break-words
+                            [&_p]:mb-2 [&_p:last-child]:mb-0
+                            [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:mb-2
+                            [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:mb-2
+                            [&_li]:mb-1
+                            [&_a]:text-emerald-600 [&_a]:underline [&_a]:font-medium hover:[&_a]:text-emerald-700
+                            [&_strong]:font-semibold [&_strong]:text-slate-900
+                            [&_em]:italic
+                            [&_pre]:bg-slate-800 [&_pre]:text-slate-100 [&_pre]:p-3 [&_pre]:rounded-lg [&_pre]:my-2 [&_pre]:overflow-x-auto [&_pre]:text-xs">
+                    @if(filled(strip_tags($task->description)))
+                        {!! clean($task->description) !!}
+                    @else
+                        <span class="text-slate-400">Нет описания</span>
+                    @endif
                 </div>
             </div>
+
+
 
             {{-- Информационные блоки --}}
             <div class="space-y-4 bg-white border border-slate-200 p-4 rounded-xl shadow-sm">

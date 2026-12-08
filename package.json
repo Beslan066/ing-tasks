@@ -24,6 +24,7 @@
     },
     "dependencies": {
         "highcharts": "^12.4.0",
+        "quill": "^2.0.3",
         "swiper": "^12.2.0"
     }
 }

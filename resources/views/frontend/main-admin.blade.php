@@ -696,10 +696,7 @@ $sortKey = request('sort', 'created_at') . '_' . request('order', 'desc');
                                                     class="fas fa-trash mr-1"></i>Удалена</span>
                                             @endif
                                         </div>
-                                        <div
-                                            class="text-sm text-gray-600 mb-2 line-clamp-2 max-[500px]:!hidden">
-                                            {{ $task->description }}
-                                        </div>
+                                       
                                     </div>
                                     <div
                                         class="relative action-buttons-mobile">
@@ -1012,10 +1009,7 @@ $sortKey = request('sort', 'created_at') . '_' . request('order', 'desc');
                                                                 class="fas fa-trash mr-1"></i>Удалена</span>
                                                         @endif
                                                     </div>
-                                                    <div
-                                                        class="text-xs text-gray-500 truncate max-w-[200px] mt-1">
-                                                        {{ $task->description }}
-                                                    </div>
+                                                   
                                                     <div
                                                         class="flex flex-wrap gap-1 mt-2">
                                                         @if ($task->category)
@@ -1264,10 +1258,7 @@ $sortKey = request('sort', 'created_at') . '_' . request('order', 'desc');
                                                     class="fas fa-trash mr-1"></i>Удалена</span>
                                             @endif
                                         </div>
-                                        <div
-                                            class="text-sm text-gray-600 mb-2 line-clamp-2 max-[500px]:hidden">
-                                            {{ $task->description }}
-                                        </div>
+
                                     </div>
                                     <div
                                         class="relative action-buttons-mobile">
