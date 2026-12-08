@@ -71,16 +71,21 @@
                     @endif
                 </div>
             @endif
-             <a href="/profile" class="w-10 h-10 rounded-lg overflow-hidden bg-gradient-to-br
-                                    from-primary-500 to-primary-700 flex items-center justify-center
-                                    text-white font-bold shadow-lg">
-                 <img class="rounded" src="{{asset('storage/' . auth()->user()->avatar)}}" alt="{{auth()->user()->name}}">
-             </a>
-             <!-- <button type="button" class="w-10 h-10 rounded-lg overflow-hidden bg-gradient-to-br
-                                    from-primary-500 to-primary-700 flex items-center justify-center
-                                    text-white font-bold shadow-lg" onclick="userProfileModal()">
-                 <img class="rounded" src="{{asset('storage/' . auth()->user()->avatar)}}" alt="{{auth()->user()->name}}">
-             </button> -->
+                <a href="/profile" class="w-10 h-10 rounded-lg overflow-hidden bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center text-white font-bold shadow-lg">
+                    @if(auth()->user()->avatar)
+                        <img class="w-full h-full object-cover"
+                            src="{{ asset('storage/' . auth()->user()->avatar) }}"
+                            alt="{{ auth()->user()->name }}">
+                    @else
+                        <span>
+                        {{ collect(explode(' ', trim(auth()->user()->name)))
+                            ->filter()
+                            ->take(2)
+                            ->map(fn($part) => mb_strtoupper(mb_substr($part, 0, 1)))
+                            ->implode('') }}
+                    </span>
+                    @endif
+                </a>
         </div>
     </div>
 </div>
