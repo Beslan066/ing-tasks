@@ -6,7 +6,7 @@
         <div class="sticky top-0 z-10 bg-white/80 backdrop-blur-md border-b border-slate-100">
             <div class="flex justify-between items-center px-8 py-6 max-[500px]:px-5 max-[500px]:py-4">
                 <div>
-                    <h3 class="text-[22px] font-semibold text-slate-800 tracking-tight max-[500px]:text-xl">Редактирование задачи11</h3>
+                    <h3 class="text-[22px] font-semibold text-slate-800 tracking-tight max-[500px]:text-xl">Редактирование задачи</h3>
                     <p class="text-[13px] text-slate-400 mt-0.5 max-[500px]:text-[12px]">Измените информацию о задаче</p>
                 </div>
                 <button type="button" onclick="window.closeEditModal()" class="text-slate-400 hover:text-slate-700 bg-slate-50 hover:bg-slate-100 transition-all duration-200 p-2.5 rounded-full focus:outline-none focus:ring-2 focus:ring-slate-200">
