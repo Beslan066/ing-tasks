@@ -696,7 +696,7 @@ $sortKey = request('sort', 'created_at') . '_' . request('order', 'desc');
                                                     class="fas fa-trash mr-1"></i>Удалена</span>
                                             @endif
                                         </div>
-                                       
+
                                     </div>
                                     <div
                                         class="relative action-buttons-mobile">
@@ -1009,7 +1009,7 @@ $sortKey = request('sort', 'created_at') . '_' . request('order', 'desc');
                                                                 class="fas fa-trash mr-1"></i>Удалена</span>
                                                         @endif
                                                     </div>
-                                                   
+
                                                     <div
                                                         class="flex flex-wrap gap-1 mt-2">
                                                         @if ($task->category)
@@ -2412,8 +2412,16 @@ $sortKey = request('sort', 'created_at') . '_' . request('order', 'desc');
             if (data.success) {
                 const task = data.task;
                 document.getElementById('editTaskName').value = task.name;
-                document.getElementById('editTaskDescription').value = task.description || '';
+                // document.getElementById('editTaskDescription').value = task.description || '';
+                    const html = task.description || '';
 
+                    if (window.taskQuillEditorEdit) {
+                        if (html) {
+                            window.taskQuillEditorEdit.clipboard.dangerouslyPasteHTML(html);
+                        } else {
+                            window.taskQuillEditorEdit.setText('');
+                        }
+                    }
                 const departmentSelect = document.getElementById('editTaskDepartment');
                 if (departmentSelect) {
                     departmentSelect.innerHTML = '<option value="">Выберите отдел</option>';
@@ -2463,11 +2471,11 @@ $sortKey = request('sort', 'created_at') . '_' . request('order', 'desc');
                 document.getElementById('editTaskModal').classList.remove('hidden');
                 document.body.classList.add('overflow-y-hidden')
             } else {
-                showNotification(data.message || 'Ошибка при загрузке данных задачи', 'error');
+                showNotification(data.message || 'Ошибка при загрузке данных задачи1', 'error');
             }
         } catch (error) {
             console.error('Ошибка:', error);
-            showNotification('Ошибка при загрузке данных задачи', 'error');
+            showNotification('Ошибка при загрузке данных задачи2', 'error');
         }
     }
 
