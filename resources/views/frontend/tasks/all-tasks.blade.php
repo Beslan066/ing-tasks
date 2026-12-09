@@ -1009,7 +1009,7 @@
                 }
             } catch (error) {
                 console.error('Ошибка:', error);
-                showNotification('Ошибка при загрузке данных задачи','error');
+                showNotification('Ошибка при загрузке данных задачи3','error');
             }
         }
 
