@@ -3254,7 +3254,6 @@ media-src https://meet.jit.si https:;
             }
         });
     </script>
-
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
     (function(m,e,t,r,i,k,a){

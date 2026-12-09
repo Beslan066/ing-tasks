@@ -60,12 +60,12 @@
                                     </div>
                                 </div>
 
-                                <a href="{{ route('invitation.accept', $invitation->token) }}"
-                                class="w-full text-white py-3 px-4 rounded-lg font-medium flex items-center justify-center bg-gradient-to-br from-emerald-500 to-emerald-600 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(16,185,129,0.35)] active:translate-y-0 active:shadow-none">
-                                    Присоединиться
+                                <a  href="{{ route('invitation.accept', $invitation->token) }}"
+                                    class="w-full transition-all duration-200 focus:outline-none max-[500px]:w-full flex items-center justify-center disabled:opacity-60 disabled:cursor-not-allowed px-5 py-2.5 rounded-xl text-[14px] font-medium bg-emerald-500 hover:bg-emerald-600 text-white focus:ring-4 focus:ring-emerald-500/20 shadow-sm hover:shadow-md">
+                                Присоединиться
                                     <svg class="w-4 h-4 ml-2 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                                    </svg>
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                                                </svg>
                                 </a>
                             </div>
                         @endforeach
@@ -157,7 +157,7 @@
                     </div>
 
                     <a href="{{ route('companies.create') }}"
-                        class="w-full bg-gradient-to-br from-emerald-500 to-emerald-600 duration-300 text-white py-3 px-4 rounded-lg hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(16,185,129,0.35)] active:translate-y-0 active:shadow-none transition-all font-medium flex items-center justify-center shadow-lg">
+                        class="w-full transition-all duration-200 focus:outline-none max-[500px]:w-full flex items-center justify-center disabled:opacity-60 disabled:cursor-not-allowed px-5 py-2.5 rounded-xl text-[14px] font-medium bg-emerald-500 hover:bg-emerald-600 text-white focus:ring-4 focus:ring-emerald-500/20 shadow-sm hover:shadow-md">
                         Создать компанию
                         <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
