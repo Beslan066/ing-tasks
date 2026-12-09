@@ -375,7 +375,7 @@
                                                 {{ $task->name }}
                                             </a>
                                         </div>
-                                        <div class="text-sm text-gray-500">{{ Str::limit($task->description, 60) }}</div>
+                                        <div class="text-sm text-gray-500"> {{ Str::limit(trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags(str_replace('<', ' <', $task->description))))), 60) }}</div>
                                     </td>
                                     <td class="px-6 py-4 max-[500px]:hidden">
                                         <span
