@@ -1377,8 +1377,17 @@
 
                     document.getElementById("editTaskId").value = task.id;
                     document.getElementById("editTaskName").value = task.name;
-                    document.getElementById("editTaskDescription").value =
-                        task.description || "";
+                    const html = task.description || '';
+
+                    if (window.taskQuillEditorEdit) {
+                        if (html) {
+                            window.taskQuillEditorEdit.clipboard.dangerouslyPasteHTML(html);
+                        } else {
+                            window.taskQuillEditorEdit.setText('');
+                        }
+                    }
+
+                    document.getElementById('descriptionInputEdit').value = html;
                     document.getElementById("editTaskDepartment").value =
                         task.department_id || "";
                     document.getElementById("editTaskCategory").value =

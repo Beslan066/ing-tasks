@@ -55,14 +55,27 @@
                 :required="true"
             />
 
-            <x-form.textarea
+            <!-- <x-form.textarea
                 name="description"
                 id="editTaskDescription"
                 label="Описание"
                 placeholder="Добавьте подробное описание..."
                 :rows="3"
-            />
+            /> -->
+     <!-- Описание -->
+            <div class="space-y-1.5">
+                <label class="block text-slate-600 text-[13px] font-medium max-[500px]:text-[12px]">
+                    Описание
+                </label>
 
+                <!-- Скрытое поле для отправки данных в форме -->
+                <input type="hidden" name="description" id="descriptionInputEdit">
+
+                <!-- Контейнер редактора -->
+                <div id="editorWrapper" class="bg-slate-50/50 border border-slate-200 rounded-xl overflow-hidden transition-all duration-200 hover:border-slate-300 focus-within:bg-white focus-within:border-emerald-500 focus-within:ring-4 focus-within:ring-emerald-500/10">
+                    <div id="taskDescriptionEditorEdit" class="min-h-[140px] text-slate-700 text-sm"></div>
+                </div>
+            </div>
             @php
                 $editStatusOptions = collect(\App\Models\Task::getStatuses())
                     ->mapWithKeys(fn ($status) => [$status => \Illuminate\Support\Str::ucfirst($status)])
@@ -358,3 +371,31 @@
         </form>
     </div>
 </div>
+<script>
+        document.addEventListener('DOMContentLoaded', function () {
+            console.log('edit-task-modal.blade.php loaded');
+            const editorContainer = document.getElementById('taskDescriptionEditorEdit');
+            const descriptionInput = document.getElementById('descriptionInputEdit');
+
+            if (editorContainer && !editorContainer.classList.contains('ql-container')) {
+               window.taskQuillEditorEdit =  new Quill('#taskDescriptionEditorEdit', {
+                    theme: 'snow',
+                    placeholder: 'Добавьте подробное описание задачи, чек-лист или ссылки...',
+                    modules: {
+                        toolbar: [
+                            ['bold', 'italic', 'underline', 'strike'],
+                            [{ 'list': 'ordered'}, { 'list': 'bullet' }],
+                            ['link', 'code-block'],
+                            ['clean']
+                        ]
+                    }
+                });
+
+                window.taskQuillEditorEdit.on('text-change', function () {
+                    const html = window.taskQuillEditorEdit.getSemanticHTML();
+                    descriptionInput.value = window.taskQuillEditorEdit.getText().trim().length === 0 ? '' : html;
+                });
+                window.taskQuillEditor = window.taskQuillEditorEdit;
+            }
+        });
+    </script>

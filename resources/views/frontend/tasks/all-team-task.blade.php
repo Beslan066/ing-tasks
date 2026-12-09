@@ -365,7 +365,9 @@
                                             {{ $task->name }}
                                         </a>
                                     </div>
-                                    <div class="text-sm text-gray-500">{{ Str::limit($task->description, 60) }}</div>
+                                   <div class="text-sm text-gray-500">
+                                        {{ Str::limit(trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags(str_replace('<', ' <', $task->description))))), 60) }}
+                                    </div>
                                 </td>
                                 <td class="px-6 py-4 max-[500px]:hidden">
                                         <span
@@ -916,7 +918,18 @@
 
                     document.getElementById('editTaskId').value = task.id;
                     document.getElementById('editTaskName').value = task.name;
-                    document.getElementById('editTaskDescription').value = task.description || '';
+                    // document.getElementById('editTaskDescription').value = task.description || '';
+                      const html = task.description || '';
+
+                    if (window.taskQuillEditorEdit) {
+                        if (html) {
+                            window.taskQuillEditorEdit.clipboard.dangerouslyPasteHTML(html);
+                        } else {
+                            window.taskQuillEditorEdit.setText('');
+                        }
+                    }
+
+                    document.getElementById('descriptionInputEdit').value = html;
                     document.getElementById('editTaskDepartment').value = task.department_id || '';
                     document.getElementById('editTaskCategory').value = task.category_id || '';
                     document.getElementById('editTaskUser').value = task.user_id || '';
