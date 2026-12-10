@@ -221,7 +221,7 @@
         input::placeholder, textarea::placeholder {
             color: #94a3b8;
         }
-        @keyframes marquee-scroll {
+         @keyframes marquee-scroll {
         0% {
             transform: translateX(0);
         }
@@ -233,18 +233,16 @@
     .animate-marquee {
         display: flex;
         width: max-content;
-        animation: marquee-scroll 28s linear infinite;
+        animation: marquee-scroll 30s linear infinite;
     }
 
-    /* Останавливаем прокрутку при наведении курсора */
     .marquee-wrapper:hover .animate-marquee {
         animation-play-state: paused;
     }
 
-    /* Плавное растворение краёв слева и справа */
     .marquee-mask {
-        mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-        -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+        mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+        -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
     }
     </style>
 </head>
