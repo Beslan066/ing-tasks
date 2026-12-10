@@ -7,6 +7,8 @@ use App\Models\Email;
 use App\Observers\TaskObserver;
 use App\Observers\EmailObserver;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Facades\Storage;
+
 
 class AppServiceProvider extends ServiceProvider
 {
