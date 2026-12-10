@@ -1620,7 +1620,9 @@
                                     <h5 class="font-semibold text-gray-900">${escapeHtml(task.name)}</h5>
                                     <span class="px-2 py-1 ${statusColors[task.status] || 'bg-gray-100'} rounded-full text-xs">${task.status}</span>
                                 </div>
-                                <div class="text-sm text-gray-600 mb-2">${task.description ? escapeHtml(task.description.substring(0, 100)) + '...' : 'Описание отсутствует'}</div>
+                                <div class="text-sm text-gray-600 mb-2">
+                                    {{ Str::words(strip_tags($task->description), 8, '...') ?: 'Описание отсутствует' }}
+                                </div>
                                 <div class="flex justify-between text-xs text-gray-500">
                                     <span>Создана: ${new Date(task.created_at).toLocaleDateString('ru-RU')}</span>
                                     ${task.deadline ? `<span>Дедлайн: ${new Date(task.deadline).toLocaleDateString('ru-RU')}</span>` : ''}
