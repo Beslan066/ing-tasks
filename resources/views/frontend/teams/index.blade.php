@@ -382,7 +382,7 @@
                                             <td class="px-3 py-4">
                                                 <div class="flex items-center space-x-3 border-1 border-gray-800">
                                                     @if($user->avatar)
-                                                        <img src="{{asset('storage/' . auth()->user()->avatar)}}"
+                                                        <img src="{{ $user->avatar_url }}"
                                                              alt="{{auth()->user()->name}}"
                                                              alt="{{ $user->name }}"
                                                              class="w-8 h-8 rounded-full object-cover"
@@ -504,7 +504,7 @@
                             <div class="flex justify-between items-start mb-3">
                                 <div class="flex items-center space-x-3">
                                     @if($user->avatar)
-                                        <img src="{{asset('storage/' . auth()->user()->avatar)}}"
+                                        <img src="{{ $user->avatar_url }}"
                                              alt="{{auth()->user()->name}}" alt="{{ $user->name }}"
                                              class="w-10 h-10 rounded-full">
                                     @else
@@ -727,7 +727,7 @@
                                             <td class="px-3 py-4">
                                                 <div class="flex items-center space-x-3">
                                                     @if($user->avatar)
-                                                        <img src="{{asset('storage/' . auth()->user()->avatar)}}"
+                                                        <img src="{{ $user->avatar_url }}"
                                                              alt="{{auth()->user()->name}}"
                                                              class="w-8 h-8 rounded-full object-cover"
                                                              style="width:40px; height: 40px;">
@@ -849,7 +849,7 @@
                             <div class="flex justify-between items-start mb-3">
                                 <div class="flex items-center space-x-3">
                                     @if($user->avatar)
-                                        <img src="{{asset('storage/' . auth()->user()->avatar)}}"
+                                        <img src="{{ $user->avatar_url }}"
                                              alt="{{auth()->user()->name}}"
                                              class="w-10 h-10 rounded-full">
                                     @else
@@ -1229,10 +1229,11 @@
         <div class="min-[800px]:col-span-1">
             <div class="bg-slate-50/50 border border-slate-100 rounded-2xl p-6 max-[500px]:p-5">
                 <div class="text-center">
-                    ${user.avatar
-                        ? `<img src="/storage/${user.avatar}" alt="${escapeHtml(userName)}" class="w-24 h-24 rounded-full mx-auto mb-4 object-cover ring-4 ring-white shadow-sm">`
+                    ${user.avatar_url
+                        ? `<img src="${escapeHtml(user.avatar_url)}" alt="${escapeHtml(userName)}" class="w-24 h-24 rounded-full mx-auto mb-4 object-cover ring-4 ring-white shadow-sm">`
                         : `<div class="w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-4 bg-emerald-500 ring-4 ring-white shadow-sm"><span class="text-white text-3xl font-semibold">${escapeHtml(userName.charAt(0))}</span></div>`}
-                    <h4 class="text-[18px] font-semibold text-slate-800 tracking-tight break-words">${escapeHtml(userName)}</h4>
+                    <h4 class="text-[18px] font-semibold text-slate-800 tracking-tight break-words">${escapeHtml(userName)}
+                    </h4>
                     <p class="text-[13px] text-slate-400 mt-0.5 break-all">${escapeHtml(user.email)}</p>
 
                     <div class="mt-3 flex flex-wrap items-center justify-center gap-2">
