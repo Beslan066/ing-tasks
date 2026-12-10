@@ -38,9 +38,10 @@ class RegisteredUserController extends Controller
         if ($request->hasFile('avatar')) {
             $avatar = $request->file('avatar');
             $avatarName = time() . '_' . uniqid() . '.' . $avatar->getClientOriginalExtension();
-            $avatarPath = $avatar->storeAs('avatars', $avatarName, 'public');
+            $avatarPath = $avatar->storeAs('avatars', $avatarName, 's3');
             $this->createThumbnail($avatar, $avatarName);
         }
+
 
         $user = User::create([
             'name' => $request->name,
@@ -103,70 +104,54 @@ class RegisteredUserController extends Controller
     }
 
     private function createThumbnail($avatar, $avatarName): void
-    {
-        $originalPath = $avatar->getRealPath();
-        $thumbnailPath = storage_path('app/public/avatars/thumbnails/' . $avatarName);
-
-        if (!file_exists(dirname($thumbnailPath))) {
-            mkdir(dirname($thumbnailPath), 0755, true);
-        }
-
-        $imageInfo = getimagesize($originalPath);
-        if (!$imageInfo) {
-            return;
-        }
-
-        $width = $imageInfo[0];
-        $height = $imageInfo[1];
-        $mime = $imageInfo['mime'];
-
-        switch ($mime) {
-            case 'image/jpeg':
-                $sourceImage = imagecreatefromjpeg($originalPath);
-                break;
-            case 'image/png':
-                $sourceImage = imagecreatefrompng($originalPath);
-                break;
-            case 'image/gif':
-                $sourceImage = imagecreatefromgif($originalPath);
-                break;
-            case 'image/webp':
-                $sourceImage = imagecreatefromwebp($originalPath);
-                break;
-            default:
-                return;
-        }
-
-        $thumbWidth = 100;
-        $thumbHeight = 100;
-        $thumbnail = imagecreatetruecolor($thumbWidth, $thumbHeight);
-
-        if ($mime == 'image/png' || $mime == 'image/gif' || $mime == 'image/webp') {
-            imagealphablending($thumbnail, false);
-            imagesavealpha($thumbnail, true);
-            $transparent = imagecolorallocatealpha($thumbnail, 255, 255, 255, 127);
-            imagefilledrectangle($thumbnail, 0, 0, $thumbWidth, $thumbHeight, $transparent);
-        }
-
-        imagecopyresampled($thumbnail, $sourceImage, 0, 0, 0, 0,
-            $thumbWidth, $thumbHeight, $width, $height);
-
-        switch ($mime) {
-            case 'image/jpeg':
-                imagejpeg($thumbnail, $thumbnailPath, 90);
-                break;
-            case 'image/png':
-                imagepng($thumbnail, $thumbnailPath, 9);
-                break;
-            case 'image/gif':
-                imagegif($thumbnail, $thumbnailPath);
-                break;
-            case 'image/webp':
-                imagewebp($thumbnail, $thumbnailPath, 90);
-                break;
-        }
-
-        imagedestroy($sourceImage);
-        imagedestroy($thumbnail);
+{
+    $originalPath = $avatar->getRealPath();
+    $imageInfo = getimagesize($originalPath);
+    if (!$imageInfo) {
+        return;
     }
+
+    [$width, $height] = $imageInfo;
+    $mime = $imageInfo['mime'];
+
+    $sourceImage = match ($mime) {
+        'image/jpeg' => imagecreatefromjpeg($originalPath),
+        'image/png'  => imagecreatefrompng($originalPath),
+        'image/gif'  => imagecreatefromgif($originalPath),
+        'image/webp' => imagecreatefromwebp($originalPath),
+        default      => null,
+    };
+
+    if (!$sourceImage) {
+        return;
+    }
+
+    $thumbWidth = 100;
+    $thumbHeight = 100;
+    $thumbnail = imagecreatetruecolor($thumbWidth, $thumbHeight);
+
+    if (in_array($mime, ['image/png', 'image/gif', 'image/webp'])) {
+        imagealphablending($thumbnail, false);
+        imagesavealpha($thumbnail, true);
+        $transparent = imagecolorallocatealpha($thumbnail, 255, 255, 255, 127);
+        imagefilledrectangle($thumbnail, 0, 0, $thumbWidth, $thumbHeight, $transparent);
+    }
+
+    imagecopyresampled($thumbnail, $sourceImage, 0, 0, 0, 0, $thumbWidth, $thumbHeight, $width, $height);
+
+    ob_start();
+    match ($mime) {
+        'image/jpeg' => imagejpeg($thumbnail, null, 90),
+        'image/png'  => imagepng($thumbnail, null, 9),
+        'image/gif'  => imagegif($thumbnail),
+        'image/webp' => imagewebp($thumbnail, null, 90),
+    };
+    $blob = ob_get_clean();
+
+    Storage::disk('s3')->put('avatars/thumbnails/' . $avatarName, $blob);
+
+    imagedestroy($sourceImage);
+    imagedestroy($thumbnail);
+}
+
 }

@@ -31,24 +31,40 @@ private function attachFiles(Task $task, Request $request, $user): void
         ->pluck('id');
     $task->files()->syncWithoutDetaching($ids);
 
-    foreach ($request->file('new_files', []) as $file) {
-        $path = $file->store("tasks/{$task->id}", 'public');
-        $record = File::create([
-            'name' => $file->getClientOriginalName(),
-            'path' => $path, 'file_path' => $path,
-            'size' => $file->getSize(),
-            'mime_type' => $file->getMimeType(),
-            'extension' => $file->getClientOriginalExtension(),
-            'uploaded_by' => $user->id,
-            'company_id' => $user->company_id,
-            'department_id' => $task->department_id,
-            'disk' => 'public',
-            'folder' => 'tasks',
-            'is_public' => false,
-        ]);
-        $task->files()->attach($record->id);
+    $disk = 's3';
+    $uploadedPaths = [];
+
+    try {
+        foreach ($request->file('new_files', []) as $file) {
+            $path = $file->store("companies/{$user->company_id}/tasks/{$task->id}", $disk);
+            $uploadedPaths[] = $path;
+
+            $record = File::create([
+                'name' => $file->getClientOriginalName(),
+                'path' => $path,
+                'file_path' => $path,
+                'size' => $file->getSize(),
+                'file_size' => $file->getSize(),
+                'mime_type' => $file->getMimeType(),
+                'extension' => $file->getClientOriginalExtension(),
+                'uploaded_by' => $user->id,
+                'company_id' => $user->company_id,
+                'department_id' => $task->department_id,
+                'disk' => $disk,
+                'folder' => 'tasks',
+                'is_public' => false,
+            ]);
+
+            $task->files()->attach($record->id);
+        }
+    } catch (\Throwable $e) {
+        if (!empty($uploadedPaths)) {
+            Storage::disk($disk)->delete($uploadedPaths);
+        }
+        throw $e;
     }
 }
+
 
     /**
      * Display a listing of the resource.
@@ -107,68 +123,69 @@ private function attachFiles(Task $task, Request $request, $user): void
      * Store a newly created resource in storage.
      */
     public function store(Request $request)
-    {
-        $user = Auth::user();
-        \Log::info('User:', [
-            'id' => $user->id,
-            'name' => $user->name,
-            'company_id' => $user->company_id,
-            'canViewAllCompanyTasks' => $user->canViewAllCompanyTasks()
-        ]);
+{
+    $user = Auth::user();
+    \Log::info('User:', [
+        'id' => $user->id,
+        'name' => $user->name,
+        'company_id' => $user->company_id,
+        'canViewAllCompanyTasks' => $user->canViewAllCompanyTasks()
+    ]);
 
-        if (!$user->canViewAllCompanyTasks()) {
-            \Log::warning('User does not have permission to create tasks');
+    if (!$user->canViewAllCompanyTasks()) {
+        \Log::warning('User does not have permission to create tasks');
+        return response()->json([
+            'success' => false,
+            'message' => 'У вас нет прав для создания задач'
+        ], 403);
+    }
+
+    $validator = \Validator::make($request->all(), [
+        'name' => 'required|string|max:255',
+        'description' => 'nullable|string',
+        'department_id' => 'nullable|exists:departments,id',
+        'category_id' => 'nullable|exists:categories,id',
+        'user_id' => 'nullable|exists:users,id',
+        'priority' => 'required|in:низкий,средний,высокий,критический',
+        'status' => 'required|in:назначена,не назначена,в работе,просрочена,на проверке,выполнена',
+        'deadline' => 'nullable|date',
+        'estimated_hours' => 'nullable|numeric|min:0',
+        'selected_file_ids' => 'nullable|array',
+        'selected_file_ids.*' => 'exists:files,id',
+        'new_files.*' => 'nullable|file|max:10240',
+    ]);
+
+    if ($validator->fails()) {
+        \Log::error('Validation failed:', $validator->errors()->toArray());
+        return response()->json([
+            'success' => false,
+            'message' => 'Ошибки валидации',
+            'errors' => $validator->errors()
+        ], 422);
+    }
+
+    try {
+        $department = Department::find($request->department_id);
+        if (!$department || $department->company_id !== $user->company_id) {
             return response()->json([
                 'success' => false,
-                'message' => 'У вас нет прав для создания задач'
-            ], 403);
-        }
-
-        $validator = \Validator::make($request->all(), [
-            'name' => 'required|string|max:255',
-            'description' => 'nullable|string',
-            'department_id' => 'nullable|exists:departments,id',
-            'category_id' => 'nullable|exists:categories,id',
-            'user_id' => 'nullable|exists:users,id',
-            'priority' => 'required|in:низкий,средний,высокий,критический',
-            'status' => 'required|in:назначена,не назначена,в работе,просрочена,на проверке,выполнена',
-            'deadline' => 'nullable|date',
-            'estimated_hours' => 'nullable|numeric|min:0',
-            'selected_file_ids' => 'nullable|array',
-            'selected_file_ids.*' => 'exists:files,id',
-            'new_files.*' => 'nullable|file|max:10240',
-        ]);
-
-        if ($validator->fails()) {
-            \Log::error('Validation failed:', $validator->errors()->toArray());
-            return response()->json([
-                'success' => false,
-                'message' => 'Ошибки валидации',
-                'errors' => $validator->errors()
+                'message' => 'Выбранный отдел не принадлежит вашей компании'
             ], 422);
         }
 
-        try {
-            $department = Department::find($request->department_id);
-            if (!$department || $department->company_id !== $user->company_id) {
+        $assignedUser = null;
+        if ($request->user_id) {
+            $assignedUser = User::find($request->user_id);
+            if (!$assignedUser || $assignedUser->company_id !== $user->company_id) {
                 return response()->json([
                     'success' => false,
-                    'message' => 'Выбранный отдел не принадлежит вашей компании'
+                    'message' => 'Выбранный исполнитель не работает в вашей компании'
                 ], 422);
             }
+        }
 
-            $assignedUser = null;
-            if ($request->user_id) {
-                $assignedUser = User::find($request->user_id);
-                if (!$assignedUser || $assignedUser->company_id !== $user->company_id) {
-                    return response()->json([
-                        'success' => false,
-                        'message' => 'Выбранный исполнитель не работает в вашей компании'
-                    ], 422);
-                }
-            }
-
-            $taskData = [
+        $task = DB::transaction(function () use ($request, $user, $assignedUser) {
+            $task = Task::create([
                 'name' => $request->name,
                 'description' => $request->description,
                 'department_id' => $request->department_id,
@@ -180,73 +197,44 @@ private function attachFiles(Task $task, Request $request, $user): void
                 'estimated_hours' => $request->estimated_hours,
                 'company_id' => $user->company_id,
                 'author_id' => $user->id,
-            ];
+            ]);
 
-            $task = Task::create($taskData);
-
-            if ($request->has('selected_file_ids')) {
-                $selectedFiles = File::whereIn('id', $request->selected_file_ids)
-                    ->where('company_id', $user->company_id)
-                    ->get();
-                foreach ($selectedFiles as $file) {
-                    if (method_exists($task, 'files')) {
-                        $task->files()->attach($file->id);
-                    }
-                }
-            }
-
-            if ($request->hasFile('new_files')) {
-                foreach ($request->file('new_files') as $file) {
-                    $path = $file->store("tasks/{$task->id}", 'public');
-                    $fileRecord = File::create([
-                        'name' => $file->getClientOriginalName(),
-                        'path' => $path,
-                        'file_path' => $path,
-                        'size' => $file->getSize(),
-                        'mime_type' => $file->getMimeType(),
-                        'extension' => $file->getClientOriginalExtension(),
-                        'uploaded_by' => $user->id,
-                        'company_id' => $user->company_id,
-                        'department_id' => $task->department_id,
-                        'disk' => 'public',
-                        'folder' => 'tasks',
-                        'is_public' => false,
-                    ]);
-                    if (method_exists($task, 'files')) {
-                        $task->files()->attach($fileRecord->id);
-                    }
-                }
-            }
+            // Загружаем новые файлы в S3 и прикрепляем существующие
+            $this->attachFiles($task, $request, $user);
 
             ActivityLogger::taskCreated($task, $user);
 
-            if ($request->user_id && $request->user_id != $user->id) {
-                $assignedUser = User::find($request->user_id);
+            if ($assignedUser && $assignedUser->id != $user->id) {
                 ActivityLogger::taskAssigned($task, $assignedUser, $user);
             }
 
-            if ($assignedUser && $task->user_id) {
-                try {
-                    $assignedUser->notify(new TaskAssignedNotification($task));
-                } catch (\Exception $e) {
-                    \Log::error('Notification error: ' . $e->getMessage());
-                }
+            return $task;
+        });
+
+        // Уведомление отправляем только после успешного сохранения задачи и файлов
+        if ($assignedUser && $task->user_id) {
+            try {
+                $assignedUser->notify(new TaskAssignedNotification($task));
+            } catch (\Throwable $e) {
+                \Log::error('Notification error: ' . $e->getMessage());
             }
-
-            return response()->json([
-                'success' => true,
-                'message' => 'Задача успешно создана',
-                'task' => $task->load(['department', 'category', 'user', 'author', 'files'])
-            ]);
-
-        } catch (\Exception $e) {
-            \Log::error('Error in task store: ' . $e->getMessage());
-            return response()->json([
-                'success' => false,
-                'message' => 'Ошибка при создании задачи: ' . $e->getMessage()
-            ], 500);
         }
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Задача успешно создана',
+            'task' => $task->load(['department', 'category', 'user', 'author', 'files'])
+        ]);
+
+    } catch (\Throwable $e) {
+        \Log::error('Error in task store: ' . $e->getMessage());
+        return response()->json([
+            'success' => false,
+            'message' => 'Ошибка при создании задачи: ' . $e->getMessage()
+        ], 500);
     }
+}
+
 
     /**
      * Отображение задачи с комментариями для модального окна
@@ -514,56 +502,72 @@ private function attachFiles(Task $task, Request $request, $user): void
     }
 
     public function attachFile(Request $request, Task $task)
-    {
-        $user = Auth::user();
+{
+    $user = Auth::user();
 
-        try {
-            if ($task->user_id !== $user->id && !$user->canViewAllCompanyTasks()) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'У вас нет доступа к этой задаче'
-                ], 403);
-            }
+    try {
+        if ($task->user_id !== $user->id && !$user->canViewAllCompanyTasks()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'У вас нет доступа к этой задаче'
+            ], 403);
+        }
 
-            $request->validate([
-                'file' => 'required|file|max:10240',
-            ]);
+        $request->validate([
+            'file' => 'required|file|max:10240',
+        ]);
 
-            if ($request->hasFile('file')) {
-                $file = $request->file('file');
-                $path = $file->store('tasks/' . $task->id, 'public');
+        if ($request->hasFile('file')) {
+            $disk = 's3';
+            $file = $request->file('file');
+            $path = $file->store("companies/{$user->company_id}/tasks/{$task->id}", $disk);
 
+            try {
                 $fileRecord = File::create([
                     'name' => $file->getClientOriginalName(),
-                    'file' => $path,
+                    'path' => $path,
                     'file_path' => $path,
+                    'size' => $file->getSize(),
                     'file_size' => $file->getSize(),
                     'mime_type' => $file->getMimeType(),
+                    'extension' => $file->getClientOriginalExtension(),
                     'task_id' => $task->id,
-                    'user_id' => $user->id,
+                    'uploaded_by' => $user->id,
+                    'company_id' => $user->company_id,
                     'department_id' => $task->department_id,
+                    'disk' => $disk,
+                    'folder' => 'tasks',
+                    'is_public' => false,
                 ]);
 
-                return response()->json([
-                    'success' => true,
-                    'message' => 'Файл успешно прикреплен',
-                    'file' => $fileRecord
-                ]);
+                if (method_exists($task, 'files')) {
+                    $task->files()->syncWithoutDetaching([$fileRecord->id]);
+                }
+            } catch (\Throwable $e) {
+                Storage::disk($disk)->delete($path);
+                throw $e;
             }
 
             return response()->json([
-                'success' => false,
-                'message' => 'Файл не был загружен'
-            ], 422);
-
-        } catch (\Exception $e) {
-            \Log::error('Ошибка при прикреплении файла: ' . $e->getMessage());
-            return response()->json([
-                'success' => false,
-                'message' => 'Ошибка при прикреплении файла'
-            ], 500);
+                'success' => true,
+                'message' => 'Файл успешно прикреплен',
+                'file' => $fileRecord
+            ]);
         }
+
+        return response()->json([
+            'success' => false,
+            'message' => 'Файл не был загружен'
+        ], 422);
+
+    } catch (\Exception $e) {
+        \Log::error('Ошибка при прикреплении файла: ' . $e->getMessage());
+        return response()->json([
+            'success' => false,
+            'message' => 'Ошибка при прикреплении файла'
+        ], 500);
     }
+}
 
 
     public function edit(Task $task)
@@ -595,251 +599,17 @@ private function attachFiles(Task $task, Request $request, $user): void
         ]);
     }
 
-    /**
-     * Update task
-     */
-    // old
-    // public function update(Request $request, Task $task)
-    // {
-    //     $user = Auth::user();
-    //     $oldUserId = $task->user_id;
-    //     $oldStatus = $task->status;
-    //     $oldDepartmentId = $task->department_id;
-    //     $oldPriority = $task->priority;
-    //     $oldDeadline = $task->deadline;
-    //     $oldEstimatedHours = $task->estimated_hours;
-    //     $oldActualHours = $task->actual_hours;
-    //     $oldName = $task->name;
-    //     $oldDescription = $task->description;
-    //     $oldCategoryId = $task->category_id;
-
-    //     if (!$user->canViewAllCompanyTasks()) {
-    //         return response()->json([
-    //             'success' => false,
-    //             'message' => 'У вас нет прав для редактирования задач'
-    //         ], 403);
-    //     }
-
-    //     if ($task->company_id !== $user->company_id) {
-    //         return response()->json([
-    //             'success' => false,
-    //             'message' => 'Задача не принадлежит вашей компании'
-    //         ], 403);
-    //     }
-
-    //     $validator = \Validator::make($request->all(), [
-    //         'name' => 'required|string|max:255',
-    //         'description' => 'nullable|string',
-    //         'department_id' => 'required|exists:departments,id',
-    //         'category_id' => 'nullable|exists:categories,id',
-    //         'user_id' => 'nullable|exists:users,id',
-    //         'priority' => 'required|in:низкий,средний,высокий,критический',
-    //         'status' => 'required|in:назначена,не назначена,в работе,просрочена,на проверке,выполнена',
-    //         'deadline' => 'nullable|date',
-    //         'estimated_hours' => 'nullable|numeric|min:0',
-    //         'actual_hours' => 'nullable|numeric|min:0',
-    //         'new_files' => 'nullable|array|max:10',
-    //         'new_files.*' => 'file|max:10240|mimes:pdf,doc,docx,xls,xlsx,png,jpg,jpeg,gif,zip',
-    //     ]);
-
-    //     if ($validator->fails()) {
-    //         return response()->json([
-    //             'success' => false,
-    //             'message' => 'Ошибки валидации',
-    //             'errors' => $validator->errors()
-    //         ], 422);
-    //     }
-
-    //     try {
-    //         DB::beginTransaction();
-
-    //         $department = Department::find($request->department_id);
-    //         if (!$department || $department->company_id !== $user->company_id) {
-    //             return response()->json([
-    //                 'success' => false,
-    //                 'message' => 'Выбранный отдел не принадлежит вашей компании'
-    //             ], 422);
-    //         }
-
-    //         $newAssignedUser = null;
-
-    //         if ($request->user_id) {
-    //             $newAssignedUser = User::find($request->user_id);
-    //             if (!$newAssignedUser || $newAssignedUser->company_id !== $user->company_id) {
-    //                 return response()->json([
-    //                     'success' => false,
-    //                     'message' => 'Выбранный исполнитель не работает в вашей компании'
-    //                 ], 422);
-    //             }
-    //         }
-
-    //         $updateData = [
-    //             'name' => $request->name,
-    //             'description' => $request->description,
-    //             'department_id' => $request->department_id,
-    //             'category_id' => $request->category_id,
-    //             'user_id' => $request->user_id,
-    //             'priority' => $request->priority,
-    //             'status' => $request->status,
-    //             'deadline' => $request->deadline,
-    //             'estimated_hours' => $request->estimated_hours,
-    //             'actual_hours' => $request->actual_hours,
-    //         ];
-
-    //         if ($request->status === 'выполнена' && $task->status !== 'выполнена') {
-    //             $updateData['completed_at'] = now();
-    //         }
-
-    //         if ($request->status !== 'выполнена' && $task->status === 'выполнена') {
-    //             $updateData['completed_at'] = null;
-    //         }
-
-    //         $task->update($updateData);
-
-    //         $selectedFileIds = [];
-    //         $selectedFilesInput = $request->input('selected_files');
-
-    //         if (is_string($selectedFilesInput)) {
-    //             $decoded = json_decode($selectedFilesInput, true);
-    //             if (is_array($decoded)) {
-    //                 $selectedFileIds = $decoded;
-    //             }
-    //         } elseif (is_array($selectedFilesInput)) {
-    //             $selectedFileIds = $selectedFilesInput;
-    //         }
-
-    //         $selectedFileIds = array_values(array_unique(array_map('intval', array_filter($selectedFileIds))));
-
-    //                         // Оставляем только файлы своей компании: id приходят от клиента и их можно подделать
-    //             $selectedFileIds = File::whereIn('id', $selectedFileIds)
-    //                 ->where('company_id', $user->company_id)
-    //                 ->pluck('id')
-    //                 ->all();
-
-    //             // Новые файлы: сохраняем и добавляем их id в общий список ДО sync
-    //             if ($request->hasFile('new_files')) {
-    //                 foreach ($request->file('new_files') as $file) {
-    //                     $path = $file->store("tasks/{$task->id}", 'public');
-
-    //                     $fileRecord = File::create([
-    //                         'name' => $file->getClientOriginalName(),
-    //                         'file_path' => $path,
-    //                         'path' => $path,
-    //                         'file_size' => $file->getSize(),
-    //                         'size' => $file->getSize(),
-    //                         'mime_type' => $file->getMimeType(),
-    //                         'extension' => $file->getClientOriginalExtension(),
-    //                         'uploaded_by' => $user->id,
-    //                         'company_id' => $user->company_id,
-    //                         'department_id' => $task->department_id,
-    //                         'disk' => 'public',
-    //                         'folder' => 'tasks',
-    //                         'is_public' => false,
-    //                     ]);
-
-    //                     $selectedFileIds[] = $fileRecord->id;
-    //                 }
-    //             }
-
-    //             // sync([]) сам отвяжет всё, if/else с detach() больше не нужен
-    //             $task->files()->sync($selectedFileIds);
-
-    //         if (!empty($selectedFileIds)) {
-    //             $task->files()->sync($selectedFileIds);
-    //         } else {
-    //             $task->files()->detach();
-    //         }
-
-    //         if ($newAssignedUser && $oldUserId !== $newAssignedUser->id) {
-    //             try {
-    //                 $newAssignedUser->notify(new TaskAssignedNotification($task));
-    //             } catch (\Exception $e) {
-    //                 \Log::error('Notification error: ' . $e->getMessage());
-    //             }
-    //         }
-
-    //         $changes = [];
-
-    //         if ($oldName != $request->name) {
-    //             $changes[] = "название: '{$oldName}' → '{$request->name}'";
-    //         }
-    //         if ($oldStatus != $request->status) {
-    //             $changes[] = "статус: '{$oldStatus}' → '{$request->status}'";
-    //         }
-    //         if ($oldUserId != $request->user_id) {
-    //             $oldUserName = $oldUserId ? User::find($oldUserId)?->name : 'не назначен';
-    //             $newUserName = $request->user_id ? User::find($request->user_id)?->name : 'не назначен';
-    //             $changes[] = "исполнитель: '{$oldUserName}' → '{$newUserName}'";
-    //         }
-    //         if ($oldDepartmentId != $request->department_id) {
-    //             $oldDeptName = Department::find($oldDepartmentId)?->name ?? 'не указан';
-    //             $newDeptName = Department::find($request->department_id)?->name ?? 'не указан';
-    //             $changes[] = "отдел: '{$oldDeptName}' → '{$newDeptName}'";
-    //         }
-    //         if ($oldCategoryId != $request->category_id) {
-    //             $oldCatName = Category::find($oldCategoryId)?->name ?? 'не указана';
-    //             $newCatName = Category::find($request->category_id)?->name ?? 'не указана';
-    //             $changes[] = "категория: '{$oldCatName}' → '{$newCatName}'";
-    //         }
-    //         if ($oldPriority != $request->priority) {
-    //             $changes[] = "приоритет: '{$oldPriority}' → '{$request->priority}'";
-    //         }
-    //         if ($oldDeadline != $request->deadline) {
-    //             $oldDeadlineStr = $oldDeadline ? date('d.m.Y H:i', strtotime($oldDeadline)) : 'не указан';
-    //             $newDeadlineStr = $request->deadline ? date('d.m.Y H:i', strtotime($request->deadline)) : 'не указан';
-    //             $changes[] = "дедлайн: '{$oldDeadlineStr}' → '{$newDeadlineStr}'";
-    //         }
-    //         if ($oldEstimatedHours != $request->estimated_hours) {
-    //             $changes[] = "планируемые часы: '{$oldEstimatedHours}' → '{$request->estimated_hours}'";
-    //         }
-    //         if ($oldActualHours != $request->actual_hours) {
-    //             $changes[] = "фактические часы: '{$oldActualHours}' → '{$request->actual_hours}'";
-    //         }
-
-    //         if (!empty($changes)) {
-    //             $changesText = implode(', ', $changes);
-    //             ActivityLogger::taskUpdated($task, $user, $changesText);
-    //         }
-
-    //         if ($oldUserId != $request->user_id && $request->user_id) {
-    //             $newUser = User::find($request->user_id);
-    //             ActivityLogger::taskAssigned($task, $newUser, $user);
-    //         }
-
-    //         if ($oldStatus != $request->status) {
-    //             ActivityLogger::taskStatusChanged($task, $oldStatus, $request->status, $user);
-    //         }
-
-    //         DB::commit();
-
-    //         $task->load(['department', 'category', 'user', 'author', 'files']);
-
-    //         return response()->json([
-    //             'success' => true,
-    //             'message' => 'Задача успешно обновлена',
-    //             'task' => $task
-    //         ]);
-
-    //     } catch (\Exception $e) {
-    //         DB::rollBack();
-    //         \Log::error('Error updating task: ' . $e->getMessage());
-    //         return response()->json([
-    //             'success' => false,
-    //             'message' => 'Ошибка при обновлении задачи: ' . $e->getMessage()
-    //         ], 500);
-    //     }
-    // }
-    // new:
+    
 public function update(Request $request, Task $task)
 {
     $user = Auth::user();
 
-            if (!$user->canViewAllCompanyTasks()) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'У вас нет прав для редактирования задач'
-                ], 403);
-            }
+    if (!$user->canViewAllCompanyTasks()) {
+        return response()->json([
+            'success' => false,
+            'message' => 'У вас нет прав для редактирования задач'
+        ], 403);
+    }
 
     if ((int) $task->company_id !== (int) $user->company_id) {
         return response()->json([
@@ -865,13 +635,13 @@ public function update(Request $request, Task $task)
         'new_files.*' => 'file|max:10240|mimes:pdf,doc,docx,xls,xlsx,png,jpg,jpeg,gif,zip,txt',
     ]);
 
-            if ($validator->fails()) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'Ошибки валидации',
-                    'errors' => $validator->errors()
-                ], 422);
-            }
+    if ($validator->fails()) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Ошибки валидации',
+            'errors' => $validator->errors()
+        ], 422);
+    }
 
     // Определяем исполнителя
     if ($isPersonal) {
@@ -913,24 +683,26 @@ public function update(Request $request, Task $task)
         'priority', 'deadline', 'estimated_hours', 'actual_hours',
     ]);
 
+    $disk = 's3';
     $storedPaths = [];
     $shouldNotifyAssignee = false;
-    $newDepartmentId=$request->department_id;
+    $newDepartmentId = $request->department_id;
+
     try {
         DB::beginTransaction();
 
-                $updateData = [
-                    'name' => $request->name,
-                    'description' => $request->description,
-                    'department_id' => $newDepartmentId,
-                    'category_id' => $request->category_id,
-                    'user_id' => $newUserId,
-                    'priority' => $request->priority,
-                    'status' => $request->status,
-                    'deadline' => $request->deadline,
-                    'estimated_hours' => $request->estimated_hours,
-                    'actual_hours' => $request->actual_hours,
-                ];
+        $updateData = [
+            'name' => $request->name,
+            'description' => $request->description,
+            'department_id' => $newDepartmentId,
+            'category_id' => $request->category_id,
+            'user_id' => $newUserId,
+            'priority' => $request->priority,
+            'status' => $request->status,
+            'deadline' => $request->deadline,
+            'estimated_hours' => $request->estimated_hours,
+            'actual_hours' => $request->actual_hours,
+        ];
 
         if ($request->status === 'выполнена' && $old['status'] !== 'выполнена') {
             $updateData['completed_at'] = now();
@@ -938,63 +710,61 @@ public function update(Request $request, Task $task)
             $updateData['completed_at'] = null;
         }
 
-                $task->update($updateData);
+        $task->update($updateData);
 
         // ---- Файлы ----
         $selectedFilesInput = $request->input('selected_files');
         $selectedFileIds = [];
 
-                if (is_string($selectedFilesInput)) {
-                    $decoded = json_decode($selectedFilesInput, true);
-                    if (is_array($decoded)) {
-                        $selectedFileIds = $decoded;
-                    }
-                } elseif (is_array($selectedFilesInput)) {
-                    $selectedFileIds = $selectedFilesInput;
-                }
+        if (is_string($selectedFilesInput)) {
+            $decoded = json_decode($selectedFilesInput, true);
+            if (is_array($decoded)) {
+                $selectedFileIds = $decoded;
+            }
+        } elseif (is_array($selectedFilesInput)) {
+            $selectedFileIds = $selectedFilesInput;
+        }
 
         $selectedFileIds = array_values(array_unique(array_map(
             'intval',
             array_filter($selectedFileIds, 'is_numeric')
         )));
 
-                $selectedFileIds = File::whereIn('id', $selectedFileIds)
-                    ->where('company_id', $user->company_id)
-                    ->pluck('id')
-                    ->all();
+        $selectedFileIds = File::whereIn('id', $selectedFileIds)
+            ->where('company_id', $user->company_id)
+            ->pluck('id')
+            ->all();
 
         $newFileIds = [];
 
         if ($request->hasFile('new_files')) {
             foreach ($request->file('new_files') as $file) {
-                $path = $file->store("tasks/{$task->id}", 'public');
+                $path = $file->store("companies/{$user->company_id}/tasks/{$task->id}", $disk);
                 $storedPaths[] = $path;
 
-                        $fileRecord = File::create([
-                            'name' => $file->getClientOriginalName(),
-                            'file_path' => $path,
-                            'path' => $path,
-                            'file_size' => $file->getSize(),
-                            'size' => $file->getSize(),
-                            'mime_type' => $file->getMimeType(),
-                            'extension' => $file->getClientOriginalExtension(),
-                            'uploaded_by' => $user->id,
-                            'company_id' => $user->company_id,
-                            'department_id' => $task->department_id, // null для персональных задач
-                            'disk' => 'public',
-                            'folder' => 'tasks',
-                            'is_public' => false,
-                        ]);
+                $fileRecord = File::create([
+                    'name' => $file->getClientOriginalName(),
+                    'file_path' => $path,
+                    'path' => $path,
+                    'file_size' => $file->getSize(),
+                    'size' => $file->getSize(),
+                    'mime_type' => $file->getMimeType(),
+                    'extension' => $file->getClientOriginalExtension(),
+                    'uploaded_by' => $user->id,
+                    'company_id' => $user->company_id,
+                    'department_id' => $task->department_id,
+                    'disk' => $disk,
+                    'folder' => 'tasks',
+                    'is_public' => false,
+                ]);
 
                 $newFileIds[] = $fileRecord->id;
             }
         }
 
         if ($request->has('selected_files')) {
-            // Фронт явно прислал список — синхронизируем полностью
             $task->files()->sync(array_merge($selectedFileIds, $newFileIds));
         } elseif (!empty($newFileIds)) {
-            // Список не прислан — существующие файлы не трогаем
             $task->files()->syncWithoutDetaching($newFileIds);
         }
 
@@ -1004,7 +774,7 @@ public function update(Request $request, Task $task)
         $ts = fn ($d) => $d ? Carbon::parse($d)->timestamp : null;
         $fmt = fn ($d) => $d ? Carbon::parse($d)->format('d.m.Y H:i') : 'не указан';
 
-                $changes = [];
+        $changes = [];
 
         if ($task->wasChanged('name')) {
             $changes[] = "название: '{$old['name']}' → '{$task->name}'";
@@ -1053,13 +823,13 @@ public function update(Request $request, Task $task)
             ActivityLogger::taskStatusChanged($task, $old['status'], $task->status, $user);
         }
 
-                DB::commit();
+        DB::commit();
 
     } catch (\Throwable $e) {
         DB::rollBack();
 
         if (!empty($storedPaths)) {
-            Storage::disk('public')->delete($storedPaths);
+            Storage::disk($disk)->delete($storedPaths);
         }
 
         \Log::error('Error updating task: ' . $e->getMessage(), ['task_id' => $task->id]);
@@ -1087,37 +857,43 @@ public function update(Request $request, Task $task)
         'task' => $task
     ]);
 }
+
     /**
      * Add files to task
      */
-    public function addFiles(Request $request, Task $task)
-    {
-        $user = Auth::user();
+    ppublic function addFiles(Request $request, Task $task)
+{
+    $user = Auth::user();
 
-        if (!$user->canViewAllCompanyTasks()) {
-            return response()->json([
-                'success' => false,
-                'message' => 'У вас нет прав для добавления файлов'
-            ], 403);
-        }
+    if (!$user->canViewAllCompanyTasks()) {
+        return response()->json([
+            'success' => false,
+            'message' => 'У вас нет прав для добавления файлов'
+        ], 403);
+    }
 
-        if ($task->company_id !== $user->company_id) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Задача не принадлежит вашей компании'
-            ], 403);
-        }
+    if ($task->company_id !== $user->company_id) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Задача не принадлежит вашей компании'
+        ], 403);
+    }
 
-        $request->validate([
-            'files.*' => 'required|file|max:10240',
-        ]);
+    $request->validate([
+        'files.*' => 'required|file|max:10240',
+    ]);
 
-        try {
-            $uploadedFiles = [];
+    $disk = 's3';
+    $uploadedPaths = [];
+
+    try {
+        $uploadedFiles = DB::transaction(function () use ($request, $task, $user, $disk, &$uploadedPaths) {
+            $records = [];
 
             if ($request->hasFile('files')) {
                 foreach ($request->file('files') as $file) {
-                    $path = $file->store("tasks/{$task->id}", 'public');
+                    $path = $file->store("companies/{$user->company_id}/tasks/{$task->id}", $disk);
+                    $uploadedPaths[] = $path;
 
                     $fileRecord = File::create([
                         'name' => $file->getClientOriginalName(),
@@ -1130,69 +906,84 @@ public function update(Request $request, Task $task)
                         'uploaded_by' => $user->id,
                         'company_id' => $user->company_id,
                         'department_id' => $task->department_id,
-                        'disk' => 'public',
+                        'disk' => $disk,
                         'folder' => 'tasks',
                         'is_public' => false,
                     ]);
 
                     $task->files()->attach($fileRecord->id);
-                    $uploadedFiles[] = $fileRecord;
+                    $records[] = $fileRecord;
                 }
             }
 
-            return response()->json([
-                'success' => true,
-                'message' => 'Файлы успешно добавлены',
-                'files' => $uploadedFiles
-            ]);
+            return $records;
+        });
 
-        } catch (\Exception $e) {
-            \Log::error('Ошибка при добавлении файлов: ' . $e->getMessage());
-            return response()->json([
-                'success' => false,
-                'message' => 'Ошибка при добавлении файлов: ' . $e->getMessage()
-            ], 500);
+        return response()->json([
+            'success' => true,
+            'message' => 'Файлы успешно добавлены',
+            'files' => $uploadedFiles
+        ]);
+
+    } catch (\Throwable $e) {
+        if (!empty($uploadedPaths)) {
+            Storage::disk($disk)->delete($uploadedPaths);
         }
+
+        \Log::error('Ошибка при добавлении файлов: ' . $e->getMessage());
+        return response()->json([
+            'success' => false,
+            'message' => 'Ошибка при добавлении файлов: ' . $e->getMessage()
+        ], 500);
     }
+}
+
 
     /**
      * Delete file from task
      */
     public function deleteFile($fileId)
-    {
-        $user = Auth::user();
+{
+    $user = Auth::user();
 
-        try {
-            $file = File::findOrFail($fileId);
-            $task = $file->tasks()->first();
-            if ($task && !$user->canViewAllCompanyTasks()) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'У вас нет прав для удаления этого файла'
-                ], 403);
-            }
+    try {
+        $file = File::where('company_id', $user->company_id)->findOrFail($fileId);
+        $task = $file->tasks()->first();
 
-            if ($task) {
-                $task->files()->detach($fileId);
-            }
-
-            if (Storage::disk('public')->exists($file->file_path)) {
-                Storage::disk('public')->delete($file->file_path);
-            }
-
-            return response()->json([
-                'success' => true,
-                'message' => 'Файл успешно удален'
-            ]);
-
-        } catch (\Exception $e) {
-            \Log::error('Ошибка при удалении файла: ' . $e->getMessage());
+        if ($task && !$user->canViewAllCompanyTasks() && $file->uploaded_by !== $user->id) {
             return response()->json([
                 'success' => false,
-                'message' => 'Ошибка при удалении файла'
-            ], 500);
+                'message' => 'У вас нет прав для удаления этого файла'
+            ], 403);
         }
+
+        if ($task) {
+            $task->files()->detach($fileId);
+        }
+
+        $disk = $file->disk ?? 'public';
+        $filePath = $file->path ?? $file->file_path;
+
+        if ($filePath && Storage::disk($disk)->exists($filePath)) {
+            Storage::disk($disk)->delete($filePath);
+        }
+
+        $file->delete();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Файл успешно удален'
+        ]);
+
+    } catch (\Exception $e) {
+        \Log::error('Ошибка при удалении файла: ' . $e->getMessage());
+        return response()->json([
+            'success' => false,
+            'message' => 'Ошибка при удалении файла'
+        ], 500);
     }
+}
+
 
     /**
      * Return task to work (for admin)
@@ -1428,40 +1219,43 @@ public function update(Request $request, Task $task)
      * Полностью удалить задачу (из архива)
      */
     public function forceDelete($taskId)
-    {
-        try {
-            $task = Task::onlyTrashed()->findOrFail($taskId);
+{
+    try {
+        $task = Task::onlyTrashed()->findOrFail($taskId);
 
-            // Проверяем права
-            if ($task->author_id !== Auth::id() && !Auth::user()->isLeader()) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'У вас нет прав на удаление этой задачи'
-                ], 403);
-            }
-
-            // Удаляем связанные файлы (опционально)
-            foreach ($task->files as $file) {
-                // Удаляем физический файл
-                if (file_exists(public_path('storage/' . $file->path))) {
-                    unlink(public_path('storage/' . $file->path));
-                }
-                $file->delete();
-            }
-
-            $task->forceDelete();
-
-            return response()->json([
-                'success' => true,
-                'message' => 'Задача полностью удалена'
-            ]);
-        } catch (\Exception $e) {
+        // Проверяем права
+        if ($task->author_id !== Auth::id() && !Auth::user()->isLeader()) {
             return response()->json([
                 'success' => false,
-                'message' => 'Ошибка при удалении: ' . $e->getMessage()
-            ], 500);
+                'message' => 'У вас нет прав на удаление этой задачи'
+            ], 403);
         }
+
+        // Удаляем связанные файлы с нужного диска (s3 или public)
+        foreach ($task->files as $file) {
+            $disk = $file->disk ?? 'public';
+            $filePath = $file->path ?? $file->file_path;
+
+            if ($filePath && Storage::disk($disk)->exists($filePath)) {
+                Storage::disk($disk)->delete($filePath);
+            }
+            $file->delete();
+        }
+
+        $task->forceDelete();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Задача полностью удалена'
+        ]);
+    } catch (\Exception $e) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Ошибка при удалении: ' . $e->getMessage()
+        ], 500);
     }
+}
+
 
     public function getFiles(Request $request)
     {
