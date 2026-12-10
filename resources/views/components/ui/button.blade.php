@@ -1,4 +1,4 @@
-{{-- resources/views/components/form/button.blade.php --}}
+{{-- resources/views/components/ui/button.blade.php --}}
 @props([
     'type'    => 'button',
     'variant' => 'primary',

@@ -7,6 +7,8 @@
     'placeholder' => null,
     'emptyText'   => 'Список пуст',
     'ariaLabel'   => null,
+    'required'    => false,
+     'label'       => null,
     'variant'     => 'glass',
     'teleport'    => false,
 ])
@@ -28,14 +30,18 @@
 
     $styles = [
         'glass' => [
-            'button'      => 'bg-white/10 border-white/20 text-white backdrop-blur-md focus:border-emerald-400 focus:ring-4 focus:ring-emerald-400/20 disabled:bg-white/5',
-            'idle'        => 'hover:bg-white/15 hover:border-white/30',
-            'open'        => 'bg-white/20 border-emerald-400 ring-4 ring-emerald-400/20',
-            'text'        => 'text-white',
-            'placeholder' => 'text-white/60',
-            'chevron'     => 'text-white/60',
-        ],
-        'light' => [
+         'label'        => 'text-white/80',
+         'star'         => 'text-rose-400',
+         'button'      => 'bg-white/10 border-white/20 text-white backdrop-blur-md focus:border-emerald-400 focus:ring-4 focus:ring-emerald-400/20 disabled:bg-white/5',
+         'idle'        => 'hover:bg-white/15 hover:border-white/30',
+         'open'        => 'bg-white/20 border-emerald-400 ring-4 ring-emerald-400/20',
+         'text'        => 'text-white',
+         'placeholder' => 'text-white/60',
+         'chevron'     => 'text-white/60',
+         ],
+         'light' => [
+         'label'        => 'text-slate-600',
+         'star'         => 'text-rose-500',
             'button'      => 'bg-slate-50/50 border-slate-200 focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 disabled:bg-slate-100/50',
             'idle'        => 'hover:border-slate-300',
             'open'        => 'bg-white border-emerald-500 ring-4 ring-emerald-500/10',
@@ -146,8 +152,16 @@
         @scroll.window.capture="open && $event.target !== $refs.list && place()"
     @endif
     @keydown.escape="if (open) { $event.stopPropagation(); close(); $refs.button.focus() }"
-    {{ $attributes->merge(['class' => 'relative']) }}
+    {{ $attributes->merge(['class' => 'relative space-y-1.5']) }}
 >
+ @if ($label)
+        <label for="{{ $id }}-button" class="block {{ $s['label'] }} text-[13px] font-medium max-[500px]:text-[12px]">
+            {{ $label }}
+            @if ($required)
+                <span class="{{ $s['star'] }}">*</span>
+            @endif
+        </label>
+    @endif
     <input
         type="hidden"
         id="{{ $id }}"
@@ -163,6 +177,7 @@
         x-ref="button"
         aria-haspopup="listbox"
         aria-controls="{{ $id }}-listbox"
+         aria-required="{{ $required ? 'true' : 'false' }}"
         @if ($ariaLabel) aria-label="{{ $ariaLabel }}" @endif
         :aria-expanded="open"
         :aria-activedescendant="open ? '{{ $id }}-option-' + active : null"

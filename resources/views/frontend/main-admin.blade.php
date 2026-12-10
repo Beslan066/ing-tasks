@@ -163,17 +163,13 @@ $sortKey = request('sort', 'created_at') . '_' . request('order', 'desc');
                 <div
                     class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
                     <!-- Поиск -->
-                    <div class="sm:col-span-2 lg:col-span-1">
-                        <label
-                            class="block text-sm font-medium text-white mb-1">Поиск</label>
-                        <input
-                            type="text"
-                            name="search"
-                            value="{{ request('search') }}"
-                            class="w-full border border-gray-800 rounded-lg px-3 py-2 text-sm text-white focus:outline-none backdrop-blur-md bg-transparent/10"
-                            placeholder="Название или описание..." />
-                    </div>
-
+                    <x-form.input
+                name="search"
+                label="Поиск"
+                placeholder="Название или описание..."
+                :required="false"
+                variant="dark"
+            />
                     <!-- Статус -->
                     <x-form.input-select
                         variant="dark"
@@ -221,22 +217,19 @@ $sortKey = request('sort', 'created_at') . '_' . request('order', 'desc');
                     <!-- Кнопки фильтра -->
                     <div
                         class="sm:col-span-2 lg:col-span-4 flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-4">
-                        <button
-                            type="button"
-                            onclick="
-                                        window.mainPageFilters.updateViewModeBeforeSubmit()
-                                    "
-                            class="text-white px-4 py-2 rounded-lg bg-gradient-to-br from-emerald-500 to-emerald-600 text-sm md:text-base transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(16,185,129,0.35)] active:translate-y-0 active:shadow-none">
+                       <x-ui.button
+                            variant="primary"
+                            onclick="window.mainPageFilters.updateViewModeBeforeSubmit()"
+                        >
                             Применить фильтры
-                        </button>
-                        <button
-                            type="button"
-                            onclick="
-                                        window.mainPageFilters.resetWithCurrentMode()
-                                    "
-                            class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition text-center text-sm md:text-base">
+                        </x-ui.button>
+
+                        <x-ui.button
+                            variant="outline"
+                            onclick="window.mainPageFilters.resetWithCurrentMode()"
+                        >
                             Сбросить
-                        </button>
+                        </x-ui.button>
                     </div>
                 </div>
             </form>
@@ -257,17 +250,12 @@ $sortKey = request('sort', 'created_at') . '_' . request('order', 'desc');
                 <div
                     class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
                     <!-- Поиск -->
-                    <div class="sm:col-span-2 lg:col-span-1">
-                        <label
-                            class="block text-sm font-medium text-gray-700 mb-1">Поиск</label>
-                        <input
-                            type="text"
-                            name="search"
-                            value="{{ request('search') }}"
-                            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm md:text-base focus:outline-none focus:ring-1 focus:ring-green-600 bg-white"
-                            placeholder="Название или описание..." />
-                    </div>
-
+        <x-form.input
+                name="search"
+                label="Поиск"
+                placeholder="Название или описание..."
+                :required="false"
+            />
                     <!-- Статус -->
                   <x-form.input-select
                         theme="light"
@@ -696,7 +684,7 @@ $sortKey = request('sort', 'created_at') . '_' . request('order', 'desc');
                                                     class="fas fa-trash mr-1"></i>Удалена</span>
                                             @endif
                                         </div>
-                                       
+
                                     </div>
                                     <div
                                         class="relative action-buttons-mobile">
@@ -1009,7 +997,7 @@ $sortKey = request('sort', 'created_at') . '_' . request('order', 'desc');
                                                                 class="fas fa-trash mr-1"></i>Удалена</span>
                                                         @endif
                                                     </div>
-                                                   
+
                                                     <div
                                                         class="flex flex-wrap gap-1 mt-2">
                                                         @if ($task->category)
