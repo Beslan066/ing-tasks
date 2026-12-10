@@ -28,5 +28,9 @@ class AppServiceProvider extends ServiceProvider
     {
         Task::observe(TaskObserver::class);
         Email::observe(EmailObserver::class);
+
+        Storage::disk('s3')->buildTemporaryUrlsUsing(function ($path, $expiration, $options) {
+            return Storage::disk('s3')->temporaryUrl($path, $expiration, $options);
+        });
     }
 }
