@@ -221,7 +221,7 @@
         input::placeholder, textarea::placeholder {
             color: #94a3b8;
         }
-         @keyframes marquee-scroll {
+        @keyframes marquee-scroll {
         0% {
             transform: translateX(0);
         }

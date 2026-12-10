@@ -52,7 +52,7 @@
         </div>
     </section>
 
-    <!-- ===== КЛИЕНТЫ (Чистая типографика как на референсе) ===== -->
+    <!-- ===== КЛИЕНТЫ (Единый стиль МИЛЛЕНИУМ) ===== -->
     <section class="border-y border-gray-100 bg-white overflow-hidden">
         <div class="container-wide py-12">
             <p class="text-center text-xs font-semibold text-gray-400 uppercase tracking-widest mb-8">
@@ -63,55 +63,43 @@
                 <div class="animate-marquee items-center">
                     
                     <!-- ===== ПЕРВЫЙ НАБОР ===== -->
-                    <div class="flex items-center gap-16 md:gap-20 pr-16 md:pr-20 shrink-0 text-gray-400">
+                    <div class="flex items-center gap-16 md:gap-24 pr-16 md:pr-24 shrink-0 text-gray-400">
                         
-                        <!-- ИД «Сердало» (строгая газетная антиква) -->
-                        <div class="flex items-baseline gap-2 hover:text-gray-800 transition-colors duration-300 cursor-default select-none">
-                            <span class="text-xs font-semibold uppercase tracking-widest text-gray-300">ИД</span>
-                            <span class="font-serif text-2xl md:text-3xl font-bold tracking-tight">СЕРДАЛО</span>
+                        <div class="text-xl md:text-2xl font-extrabold tracking-widest uppercase hover:text-gray-800 transition-colors duration-300 cursor-default select-none whitespace-nowrap">
+                            ИД «СЕРДАЛО»
                         </div>
 
-                        <!-- ООО «Миллениум» (крупный корпоративный гротеск) -->
-                        <div class="flex items-center gap-2 hover:text-gray-800 transition-colors duration-300 cursor-default select-none">
-                            <span class="text-xl md:text-2xl font-extrabold tracking-widest uppercase">МИЛЛЕНИУМ</span>
+                        <div class="text-xl md:text-2xl font-extrabold tracking-widest uppercase hover:text-gray-800 transition-colors duration-300 cursor-default select-none whitespace-nowrap">
+                            МИЛЛЕНИУМ
                         </div>
 
-                        <!-- ООО «ИНГТЕХ» (технологичный геометрический стиль) -->
-                        <a href="https://ingtech.pro" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 hover:text-gray-800 transition-colors duration-300">
-                            <span class="text-xl md:text-2xl font-black tracking-tight">ИНГ<span class="font-normal">ТЕХ</span></span>
+                        <a href="https://ingtech.pro" target="_blank" rel="noopener noreferrer" class="text-xl md:text-2xl font-extrabold tracking-widest uppercase hover:text-gray-800 transition-colors duration-300 whitespace-nowrap">
+                            ИНГТЕХ
                         </a>
 
-                        <!-- НТРК «Магас» (медийный бренд-формат как на скриншоте) -->
-                        <a href="https://magas.tv" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 hover:text-gray-800 transition-colors duration-300">
-                            <span class="px-2 py-0.5 rounded bg-gray-100 text-xs font-bold tracking-wider uppercase text-gray-500">ТВ</span>
-                            <span class="text-xl md:text-2xl font-bold tracking-tight">МАГАС<span class="font-light">.TV</span></span>
+                        <a href="https://magas.tv" target="_blank" rel="noopener noreferrer" class="text-xl md:text-2xl font-extrabold tracking-widest uppercase hover:text-gray-800 transition-colors duration-300 whitespace-nowrap">
+                            НТРК «МАГАС»
                         </a>
 
                     </div>
 
                     <!-- ===== ДУБЛИКАТ НАБОРА (для бесшовной прокрутки) ===== -->
-                    <div class="flex items-center gap-16 md:gap-20 pr-16 md:pr-20 shrink-0 text-gray-400" aria-hidden="true">
+                    <div class="flex items-center gap-16 md:gap-24 pr-16 md:pr-24 shrink-0 text-gray-400" aria-hidden="true">
                         
-                        <!-- ИД «Сердало» -->
-                        <div class="flex items-baseline gap-2 hover:text-gray-800 transition-colors duration-300 cursor-default select-none">
-                            <span class="text-xs font-semibold uppercase tracking-widest text-gray-300">ИД</span>
-                            <span class="font-serif text-2xl md:text-3xl font-bold tracking-tight">СЕРДАЛО</span>
+                        <div class="text-xl md:text-2xl font-extrabold tracking-widest uppercase hover:text-gray-800 transition-colors duration-300 cursor-default select-none whitespace-nowrap">
+                            ИД «СЕРДАЛО»
                         </div>
 
-                        <!-- ООО «Миллениум» -->
-                        <div class="flex items-center gap-2 hover:text-gray-800 transition-colors duration-300 cursor-default select-none">
-                            <span class="text-xl md:text-2xl font-extrabold tracking-widest uppercase">МИЛЛЕНИУМ</span>
+                        <div class="text-xl md:text-2xl font-extrabold tracking-widest uppercase hover:text-gray-800 transition-colors duration-300 cursor-default select-none whitespace-nowrap">
+                            МИЛЛЕНИУМ
                         </div>
 
-                        <!-- ООО «ИНГТЕХ» -->
-                        <a href="https://ingtech.pro" target="_blank" rel="noopener noreferrer" tabindex="-1" class="flex items-center gap-1.5 hover:text-gray-800 transition-colors duration-300">
-                            <span class="text-xl md:text-2xl font-black tracking-tight">ИНГ<span class="font-normal">ТЕХ</span></span>
+                        <a href="https://ingtech.pro" target="_blank" rel="noopener noreferrer" tabindex="-1" class="text-xl md:text-2xl font-extrabold tracking-widest uppercase hover:text-gray-800 transition-colors duration-300 whitespace-nowrap">
+                            ИНГТЕХ
                         </a>
 
-                        <!-- НТРК «Магас» -->
-                        <a href="https://magas.tv" target="_blank" rel="noopener noreferrer" tabindex="-1" class="flex items-center gap-2.5 hover:text-gray-800 transition-colors duration-300">
-                            <span class="px-2 py-0.5 rounded bg-gray-100 text-xs font-bold tracking-wider uppercase text-gray-500">ТВ</span>
-                            <span class="text-xl md:text-2xl font-bold tracking-tight">МАГАС<span class="font-light">.TV</span></span>
+                        <a href="https://magas.tv" target="_blank" rel="noopener noreferrer" tabindex="-1" class="text-xl md:text-2xl font-extrabold tracking-widest uppercase hover:text-gray-800 transition-colors duration-300 whitespace-nowrap">
+                            НТРК «МАГАС»
                         </a>
 
                     </div>
