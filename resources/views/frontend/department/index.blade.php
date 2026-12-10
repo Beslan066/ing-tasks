@@ -65,15 +65,14 @@
          @if($backgroundEnabled && $backgroundImage)
         <div id="filtersPanel" class="backdrop-blur-md bg-transparent/10 rounded-xl shadow mb-6 p-4 hidden relative z-[3]">
             <div class="flex flex-col md:flex-row md:items-center">
-                <div class="pt-5">
-                    <div class="relative">
-                        <input type="text"
-                               placeholder="Поиск отделов..."
-                               class="w-full min-w-[200px] pl-10 pr-4 py-2 border-none rounded-lg  outline-none bg-transparent/20 placeholder:text-white text-white"
-                               id="departmentSearch">
-                        <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
-                    </div>
-                </div>
+                    <!-- Поиск -->
+                    <x-form.input
+                name="departmentSearch"
+                label="Поиск"
+                placeholder="Поиск отделов..."
+                :required="false"
+                variant="dark"
+            />
                 <div class="ml-4 flex space-x-4 max-[500px]:flex-col max-[500px]:space-y-3 max-[500px]:space-x-0 mt-4 md:mt-0 max-[765px]:ml-0 max-[500px]:w-full">
                     <!-- Фильтр отделов (Заменен на input-select) -->
                     <x-form.input-select
@@ -110,15 +109,15 @@
         @else
         <div id="filtersPanel" class="bg-white rounded-xl shadow border border-gray-100 mb-6 p-4 hidden relative z-[3]">
             <div class="flex flex-col md:flex-row md:items-center">
-                <div class="pt-5">
-                    <div class="relative">
-                        <input type="text"
-                               placeholder="Поиск отделов..."
-                               class="w-full min-w-[200px] pl-10 pr-4 py-2 border-2 bg-white placeholder:text-gray-300 border-gray-300 rounded-lg px-4 focus:ring-1 focus:ring-green-500 outline-none"
-                               id="departmentSearch">
-                        <i class="fas fa-search absolute left-3 top-3 text-gray-300"></i>
-                    </div>
-                </div>
+
+                     <!-- Поиск -->
+                    <x-form.input
+                name="departmentSearch"
+                label="Поиск"
+                placeholder="Поиск отделов..."
+                :required="false"
+                variant="light"
+            />
                 <div class="ml-4 flex space-x-4 max-[500px]:flex-col max-[500px]:space-y-3 max-[500px]:space-x-0 mt-4 md:mt-0 max-[500px]:w-full max-[765px]:ml-0">
                     <!-- Фильтр отделов (Заменен на input-select) -->
                     <x-form.input-select
