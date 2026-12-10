@@ -52,250 +52,135 @@
         </div>
     </section>
 
-    <!-- ===== КЛИЕНТЫ (Бегущая строка) ===== -->
-<section class="border-y border-gray-100 bg-gradient-to-b from-gray-50/50 to-white overflow-hidden">
-    <div class="container-wide py-12">
-        <p class="text-center text-xs font-semibold text-gray-400 uppercase tracking-widest mb-8">
-            Нам доверяют
-        </p>
-
-        <!-- Контейнер с маской затухания по краям -->
-        <div class="marquee-wrapper marquee-mask relative w-full overflow-hidden py-2">
-            <div class="animate-marquee gap-6">
-                
-                <!-- ===== ПЕРВЫЙ НАБОР КОМПАНИЙ ===== -->
-                <div class="flex items-center gap-6 shrink-0">
-                    <!-- ИД «Сердало» -->
-                    <div class="group flex items-center gap-3 px-6 py-3.5 rounded-2xl bg-white border border-gray-100 shadow-sm hover:border-[#10b981]/30 hover:shadow-md hover:shadow-[#10b981]/5 transition-all duration-300">
-                        <div class="w-8 h-8 rounded-lg bg-gray-50 group-hover:bg-[#10b981]/10 flex items-center justify-center text-gray-400 group-hover:text-[#10b981] transition-colors">
-                            <i data-lucide="newspaper" class="w-4 h-4"></i>
-                        </div>
-                        <span class="font-bold text-gray-600 group-hover:text-gray-900 tracking-tight transition-colors whitespace-nowrap">
-                            ИД «Сердало»
-                        </span>
-                    </div>
-
-                    <!-- ООО «Миллениум» -->
-                    <div class="group flex items-center gap-3 px-6 py-3.5 rounded-2xl bg-white border border-gray-100 shadow-sm hover:border-[#10b981]/30 hover:shadow-md hover:shadow-[#10b981]/5 transition-all duration-300">
-                        <div class="w-8 h-8 rounded-lg bg-gray-50 group-hover:bg-[#10b981]/10 flex items-center justify-center text-gray-400 group-hover:text-[#10b981] transition-colors">
-                            <i data-lucide="building-2" class="w-4 h-4"></i>
-                        </div>
-                        <span class="font-bold text-gray-600 group-hover:text-gray-900 tracking-tight transition-colors whitespace-nowrap">
-                            ООО «Миллениум»
-                        </span>
-                    </div>
-
-                    <!-- ООО «ИНГТЕХ» -->
-                    <a href="https://ingtech.pro" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-3 px-6 py-3.5 rounded-2xl bg-white border border-gray-100 shadow-sm hover:border-[#10b981]/30 hover:shadow-md hover:shadow-[#10b981]/5 transition-all duration-300">
-                        <div class="w-8 h-8 rounded-lg bg-gray-50 group-hover:bg-[#10b981]/10 flex items-center justify-center text-gray-400 group-hover:text-[#10b981] transition-colors">
-                            <i data-lucide="cpu" class="w-4 h-4"></i>
-                        </div>
-                        <span class="font-bold text-gray-600 group-hover:text-gray-900 tracking-tight transition-colors whitespace-nowrap">
-                            ООО «ИНГТЕХ»
-                        </span>
-                    </a>
-
-                    <!-- НТРК «Магас» -->
-                    <a href="https://magas.tv" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-3 px-6 py-3.5 rounded-2xl bg-white border border-gray-100 shadow-sm hover:border-[#10b981]/30 hover:shadow-md hover:shadow-[#10b981]/5 transition-all duration-300">
-                        <div class="w-8 h-8 rounded-lg bg-gray-50 group-hover:bg-[#10b981]/10 flex items-center justify-center text-gray-400 group-hover:text-[#10b981] transition-colors">
-                            <i data-lucide="tv" class="w-4 h-4"></i>
-                        </div>
-                        <div class="flex flex-col text-left">
-                            <span class="font-bold text-gray-600 group-hover:text-gray-900 leading-none tracking-tight transition-colors whitespace-nowrap">
-                                НТРК «Магас»
-                            </span>
-                            <span class="text-[11px] font-medium text-gray-400 group-hover:text-[#10b981] mt-1 transition-colors">
-                                magas.tv
-                            </span>
-                        </div>
-                    </a>
-                </div>
-
-                <!-- ===== ДУБЛИКАТ НАБОРА (для бесшовного зацикливания) ===== -->
-                <div class="flex items-center gap-6 shrink-0" aria-hidden="true">
-                    <!-- ИД «Сердало» -->
-                    <div class="group flex items-center gap-3 px-6 py-3.5 rounded-2xl bg-white border border-gray-100 shadow-sm hover:border-[#10b981]/30 hover:shadow-md hover:shadow-[#10b981]/5 transition-all duration-300">
-                        <div class="w-8 h-8 rounded-lg bg-gray-50 group-hover:bg-[#10b981]/10 flex items-center justify-center text-gray-400 group-hover:text-[#10b981] transition-colors">
-                            <i data-lucide="newspaper" class="w-4 h-4"></i>
-                        </div>
-                        <span class="font-bold text-gray-600 group-hover:text-gray-900 tracking-tight transition-colors whitespace-nowrap">
-                            ИД «Сердало»
-                        </span>
-                    </div>
-
-                    <!-- ООО «Миллениум» -->
-                    <div class="group flex items-center gap-3 px-6 py-3.5 rounded-2xl bg-white border border-gray-100 shadow-sm hover:border-[#10b981]/30 hover:shadow-md hover:shadow-[#10b981]/5 transition-all duration-300">
-                        <div class="w-8 h-8 rounded-lg bg-gray-50 group-hover:bg-[#10b981]/10 flex items-center justify-center text-gray-400 group-hover:text-[#10b981] transition-colors">
-                            <i data-lucide="building-2" class="w-4 h-4"></i>
-                        </div>
-                        <span class="font-bold text-gray-600 group-hover:text-gray-900 tracking-tight transition-colors whitespace-nowrap">
-                            ООО «Миллениум»
-                        </span>
-                    </div>
-
-                    <!-- ООО «ИНГТЕХ» -->
-                    <a href="https://ingtech.pro" target="_blank" rel="noopener noreferrer" tabindex="-1" class="group flex items-center gap-3 px-6 py-3.5 rounded-2xl bg-white border border-gray-100 shadow-sm hover:border-[#10b981]/30 hover:shadow-md hover:shadow-[#10b981]/5 transition-all duration-300">
-                        <div class="w-8 h-8 rounded-lg bg-gray-50 group-hover:bg-[#10b981]/10 flex items-center justify-center text-gray-400 group-hover:text-[#10b981] transition-colors">
-                            <i data-lucide="cpu" class="w-4 h-4"></i>
-                        </div>
-                        <span class="font-bold text-gray-600 group-hover:text-gray-900 tracking-tight transition-colors whitespace-nowrap">
-                            ООО «ИНГТЕХ»
-                        </span>
-                    </a>
-
-                    <!-- НТРК «Магас» -->
-                    <a href="https://magas.tv" target="_blank" rel="noopener noreferrer" tabindex="-1" class="group flex items-center gap-3 px-6 py-3.5 rounded-2xl bg-white border border-gray-100 shadow-sm hover:border-[#10b981]/30 hover:shadow-md hover:shadow-[#10b981]/5 transition-all duration-300">
-                        <div class="w-8 h-8 rounded-lg bg-gray-50 group-hover:bg-[#10b981]/10 flex items-center justify-center text-gray-400 group-hover:text-[#10b981] transition-colors">
-                            <i data-lucide="tv" class="w-4 h-4"></i>
-                        </div>
-                        <div class="flex flex-col text-left">
-                            <span class="font-bold text-gray-600 group-hover:text-gray-900 leading-none tracking-tight transition-colors whitespace-nowrap">
-                                НТРК «Магас»
-                            </span>
-                            <span class="text-[11px] font-medium text-gray-400 group-hover:text-[#10b981] mt-1 transition-colors">
-                                magas.tv
-                            </span>
-                        </div>
-                    </a>
-                </div>
-
-            </div>
-        </div>
-    </div>
-</section>
-
-    <!-- ===== БЛОК С ФИЧАМИ ===== -->
-<section class="py-20 bg-white border-t border-gray-100/80">
-    <div class="container-wide max-w-6xl mx-auto">
-        
-        <!-- Заголовок секции -->
-        <div class="max-w-2xl mb-12">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#10b981]/10 text-[#059669] text-xs font-semibold mb-4">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#10b981]"></span>
-                Возможности платформы
-            </div>
-            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 tracking-tight leading-tight">
-                Всё для управления командой — <span class="text-[#10b981]">в одном окне</span>
-            </h2>
-            <p class="mt-4 text-base text-gray-500 leading-relaxed">
-                Замените разрозненные мессенджеры, таблицы и диски единой системой, где задачи, переписка и файлы связаны между собой.
+    <!-- ===== КЛИЕНТЫ (Единый стиль МИЛЛЕНИУМ) ===== -->
+    <section class="border-y border-gray-100 bg-white overflow-hidden">
+        <div class="container-wide py-12">
+            <p class="text-center text-xs font-semibold text-gray-400 uppercase tracking-widest mb-8">
+                Нам доверяют
             </p>
+
+            <div class="marquee-wrapper marquee-mask relative w-full overflow-hidden py-2">
+                <div class="animate-marquee items-center">
+                    
+                    <!-- ===== ПЕРВЫЙ НАБОР ===== -->
+                    <div class="flex items-center gap-16 md:gap-24 pr-16 md:pr-24 shrink-0 text-gray-400">
+                        
+                        <div class="text-xl md:text-2xl font-extrabold tracking-widest uppercase hover:text-gray-800 transition-colors duration-300 cursor-default select-none whitespace-nowrap">
+                            ИД «СЕРДАЛО»
+                        </div>
+
+                        <div class="text-xl md:text-2xl font-extrabold tracking-widest uppercase hover:text-gray-800 transition-colors duration-300 cursor-default select-none whitespace-nowrap">
+                            МИЛЛЕНИУМ
+                        </div>
+
+                        <a href="https://ingtech.pro" target="_blank" rel="noopener noreferrer" class="text-xl md:text-2xl font-extrabold tracking-widest uppercase hover:text-gray-800 transition-colors duration-300 whitespace-nowrap">
+                            ИНГТЕХ
+                        </a>
+
+                        <a href="https://magas.tv" target="_blank" rel="noopener noreferrer" class="text-xl md:text-2xl font-extrabold tracking-widest uppercase hover:text-gray-800 transition-colors duration-300 whitespace-nowrap">
+                            НТРК «МАГАС»
+                        </a>
+
+                    </div>
+
+                    <!-- ===== ДУБЛИКАТ НАБОРА (для бесшовной прокрутки) ===== -->
+                    <div class="flex items-center gap-16 md:gap-24 pr-16 md:pr-24 shrink-0 text-gray-400" aria-hidden="true">
+                        
+                        <div class="text-xl md:text-2xl font-extrabold tracking-widest uppercase hover:text-gray-800 transition-colors duration-300 cursor-default select-none whitespace-nowrap">
+                            ИД «СЕРДАЛО»
+                        </div>
+
+                        <div class="text-xl md:text-2xl font-extrabold tracking-widest uppercase hover:text-gray-800 transition-colors duration-300 cursor-default select-none whitespace-nowrap">
+                            МИЛЛЕНИУМ
+                        </div>
+
+                        <a href="https://ingtech.pro" target="_blank" rel="noopener noreferrer" tabindex="-1" class="text-xl md:text-2xl font-extrabold tracking-widest uppercase hover:text-gray-800 transition-colors duration-300 whitespace-nowrap">
+                            ИНГТЕХ
+                        </a>
+
+                        <a href="https://magas.tv" target="_blank" rel="noopener noreferrer" tabindex="-1" class="text-xl md:text-2xl font-extrabold tracking-widest uppercase hover:text-gray-800 transition-colors duration-300 whitespace-nowrap">
+                            НТРК «МАГАС»
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
         </div>
+    </section>
 
-        <!-- Асимметричная Bento-сетка (6 карточек) -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-
-            <!-- 1. Задачи и проекты (Широкая главная карточка на 2 колонки) -->
-            <div class="lg:col-span-2 group relative overflow-hidden rounded-3xl bg-gray-50/80 hover:bg-white border border-gray-200/70 hover:border-[#10b981]/40 p-7 transition-all duration-300 hover:shadow-xl hover:shadow-gray-200/40 flex flex-col justify-between">
-                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-6">
-                    <div class="max-w-md">
-                        <div class="w-11 h-11 rounded-2xl bg-[#10b981] text-white flex items-center justify-center shadow-sm shadow-[#10b981]/30 mb-5">
-                            <i data-lucide="clipboard-list" class="w-5 h-5"></i>
-                        </div>
-                        <h3 class="text-xl font-bold text-gray-900">Задачи и проекты</h3>
-                        <p class="mt-2 text-sm text-gray-500 leading-relaxed">
-                            Канбан-доски, списки, дедлайны и чек-листы. Управляйте задачами и проектами в одном месте без бесконечных созвонов и таблиц.
-                        </p>
+    <!-- ===== БЛОК С ФИЧАМИ (как на скриншоте — иконка слева, текст справа) ===== -->
+    <section class="py-16 bg-white">
+        <div class="container-wide">
+            <div class="grid md:grid-cols-2 gap-4 max-w-4xl mx-auto">
+                <!-- Задачи и проекты -->
+                <div class="feature-row">
+                    <div class="icon">
+                        <i data-lucide="clipboard-list"></i>
                     </div>
-
-                    <!-- Декоративный мини-виджет задач -->
-                    <div class="hidden sm:flex flex-col gap-2 bg-white p-3.5 rounded-2xl border border-gray-100 shadow-sm w-56 shrink-0 group-hover:border-[#10b981]/20 transition-colors">
-                        <div class="flex items-center justify-between text-[11px] font-medium text-gray-400">
-                            <span>Текущий спринт</span>
-                            <span class="px-1.5 py-0.5 rounded bg-emerald-50 text-[#059669]">В работе</span>
-                        </div>
-                        <div class="p-2 rounded-xl bg-gray-50 border border-gray-100 text-xs font-medium text-gray-700 flex items-center gap-2">
-                            <span class="w-2 h-2 rounded-full bg-[#10b981]"></span>
-                            Подготовка релиза
-                        </div>
-                        <div class="p-2 rounded-xl bg-gray-50 border border-gray-100 text-xs font-medium text-gray-700 flex items-center gap-2">
-                            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-                            Проверка отчётов
-                        </div>
+                    <div class="info">
+                        <div class="title">Задачи и проекты</div>
+                        <div class="desc">Управляйте задачами и проектами в одном месте</div>
                     </div>
                 </div>
 
-                <div class="mt-6 pt-4 border-t border-gray-200/60 flex flex-wrap gap-2">
-                    <span class="text-xs font-medium text-gray-500 bg-white px-2.5 py-1 rounded-lg border border-gray-100">Канбан и списки</span>
-                    <span class="text-xs font-medium text-gray-500 bg-white px-2.5 py-1 rounded-lg border border-gray-100">Чек-листы</span>
-                    <span class="text-xs font-medium text-gray-500 bg-white px-2.5 py-1 rounded-lg border border-gray-100">Контроль сроков</span>
+                <!-- Совместная работа -->
+                <div class="feature-row">
+                    <div class="icon">
+                        <i data-lucide="users"></i>
+                    </div>
+                    <div class="info">
+                        <div class="title">Совместная работа</div>
+                        <div class="desc">Работайте вместе над общими проектами</div>
+                    </div>
+                </div>
+
+                <!-- Мессенджер -->
+                <div class="feature-row">
+                    <div class="icon">
+                        <i data-lucide="message-square"></i>
+                    </div>
+                    <div class="info">
+                        <div class="title">Мессенджер</div>
+                        <div class="desc">Общайтесь в корпоративном чате</div>
+                    </div>
+                </div>
+
+                <!-- Аналитика -->
+                <div class="feature-row">
+                    <div class="icon">
+                        <i data-lucide="bar-chart-3"></i>
+                    </div>
+                    <div class="info">
+                        <div class="title">Аналитика</div>
+                        <div class="desc">Отслеживайте прогресс и эффективность</div>
+                    </div>
+                </div>
+
+                <!-- Инструменты -->
+                <div class="feature-row">
+                    <div class="icon">
+                        <i data-lucide="tool"></i>
+                    </div>
+                    <div class="info">
+                        <div class="title">Инструменты</div>
+                        <div class="desc">Полный набор для продуктивной работы</div>
+                    </div>
+                </div>
+
+                <!-- Хранилище -->
+                <div class="feature-row">
+                    <div class="icon">
+                        <i data-lucide="hard-drive"></i>
+                    </div>
+                    <div class="info">
+                        <div class="title">Хранилище</div>
+                        <div class="desc">Все файлы под рукой в облаке</div>
+                    </div>
                 </div>
             </div>
-
-            <!-- 2. Совместная работа -->
-            <div class="group rounded-3xl bg-gray-50/80 hover:bg-white border border-gray-200/70 hover:border-[#10b981]/40 p-7 transition-all duration-300 hover:shadow-xl hover:shadow-gray-200/40 flex flex-col justify-between">
-                <div>
-                    <div class="w-11 h-11 rounded-2xl bg-white border border-gray-200/80 group-hover:bg-[#10b981] group-hover:border-[#10b981] text-gray-700 group-hover:text-white flex items-center justify-center transition-colors mb-5">
-                        <i data-lucide="users" class="w-5 h-5"></i>
-                    </div>
-                    <h3 class="text-lg font-bold text-gray-900">Совместная работа</h3>
-                    <p class="mt-2 text-sm text-gray-500 leading-relaxed">
-                        Работайте вместе над общими проектами: распределяйте роли, назначайте ответственных и наблюдателей в один клик.
-                    </p>
-                </div>
-                <div class="mt-6 text-xs font-medium text-gray-400 group-hover:text-[#059669] transition-colors">
-                    Гибкие права доступа →
-                </div>
-            </div>
-
-            <!-- 3. Мессенджер -->
-            <div class="group rounded-3xl bg-gray-50/80 hover:bg-white border border-gray-200/70 hover:border-[#10b981]/40 p-7 transition-all duration-300 hover:shadow-xl hover:shadow-gray-200/40 flex flex-col justify-between">
-                <div>
-                    <div class="w-11 h-11 rounded-2xl bg-white border border-gray-200/80 group-hover:bg-[#10b981] group-hover:border-[#10b981] text-gray-700 group-hover:text-white flex items-center justify-center transition-colors mb-5">
-                        <i data-lucide="message-square" class="w-5 h-5"></i>
-                    </div>
-                    <h3 class="text-lg font-bold text-gray-900">Мессенджер</h3>
-                    <p class="mt-2 text-sm text-gray-500 leading-relaxed">
-                        Общайтесь в корпоративном чате и обсуждайте детали прямо внутри задач — рабочие вопросы не теряются в личных переписках.
-                    </p>
-                </div>
-                <div class="mt-6 text-xs font-medium text-gray-400 group-hover:text-[#059669] transition-colors">
-                    Личные и групповые чаты →
-                </div>
-            </div>
-
-            <!-- 4. Аналитика -->
-            <div class="group rounded-3xl bg-gray-50/80 hover:bg-white border border-gray-200/70 hover:border-[#10b981]/40 p-7 transition-all duration-300 hover:shadow-xl hover:shadow-gray-200/40 flex flex-col justify-between">
-                <div>
-                    <div class="w-11 h-11 rounded-2xl bg-white border border-gray-200/80 group-hover:bg-[#10b981] group-hover:border-[#10b981] text-gray-700 group-hover:text-white flex items-center justify-center transition-colors mb-5">
-                        <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
-                    </div>
-                    <h3 class="text-lg font-bold text-gray-900">Аналитика</h3>
-                    <p class="mt-2 text-sm text-gray-500 leading-relaxed">
-                        Отслеживайте прогресс и эффективность команды на наглядных графиках: закрытые задачи, соблюдение сроков и загрузка.
-                    </p>
-                </div>
-                <div class="mt-6 text-xs font-medium text-gray-400 group-hover:text-[#059669] transition-colors">
-                    Отчёты по отделам и проектам →
-                </div>
-            </div>
-
-            <!-- 5. Инструменты (Исправлена иконка: wrench вместо несуществующей tool) -->
-            <div class="group rounded-3xl bg-gray-50/80 hover:bg-white border border-gray-200/70 hover:border-[#10b981]/40 p-7 transition-all duration-300 hover:shadow-xl hover:shadow-gray-200/40 flex flex-col justify-between">
-                <div>
-                    <div class="w-11 h-11 rounded-2xl bg-white border border-gray-200/80 group-hover:bg-[#10b981] group-hover:border-[#10b981] text-gray-700 group-hover:text-white flex items-center justify-center transition-colors mb-5">
-                        <i data-lucide="wrench" class="w-5 h-5"></i>
-                    </div>
-                    <h3 class="text-lg font-bold text-gray-900">Инструменты</h3>
-                    <p class="mt-2 text-sm text-gray-500 leading-relaxed">
-                        Полный набор для продуктивной работы: шаблоны задач, быстрые фильтры, теги и автоматизация рутинных действий.
-                    </p>
-                </div>
-                <div class="mt-6 text-xs font-medium text-gray-400 group-hover:text-[#059669] transition-colors">
-                    Всё под рукой без лишних настроек →
-                </div>
-            </div>
-
-            <!-- 6. Хранилище (Широкая завершающая карточка на 3 колонки на десктопе, чтобы сетка 2+1+3 закрылась ровно) -->
-            <div class="md:col-span-2 lg:col-span-3 group rounded-3xl bg-gradient-to-r from-gray-50/90 via-gray-50/60 to-emerald-50/30 hover:from-white hover:to-emerald-50/40 border border-gray-200/70 hover:border-[#10b981]/40 p-7 transition-all duration-300 hover:shadow-xl hover:shadow-gray-200/40 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-                <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5">
-                    <div class="w-12 h-12 rounded-2xl bg-white border border-gray-200/80 group-hover:bg-[#10b981] group-hover:border-[#10b981] text-gray-700 group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
-                        <i data-lucide="hard-drive" class="w-5 h-5"></i>
-                    </div>
-                    <div>
-                        <div class="flex items-center gap-2.5">
-                            <h3 class="text-lg font-bold text-gray-900">Облачное хранилище</h3>
-
+        </div>
+    </section>
 
     <!-- ===== БЛОК "СОЗДАВАЙТЕ КОМАНДЫ" ===== -->
     <section class="py-20 bg-gray-50/50">
