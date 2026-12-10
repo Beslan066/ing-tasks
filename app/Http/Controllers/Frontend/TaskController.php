@@ -861,7 +861,7 @@ public function update(Request $request, Task $task)
     /**
      * Add files to task
      */
-    ppublic function addFiles(Request $request, Task $task)
+    public function addFiles(Request $request, Task $task)
 {
     $user = Auth::user();
 
