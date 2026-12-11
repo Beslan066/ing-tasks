@@ -52,4 +52,21 @@ class File extends Model
     {
         return $this->hasMany(EmailFile::class);
     }
+
+    public function getTemporaryUrl(int $minutes = 30): ?string
+    {
+        if (!$this->path) {
+            return null;
+        }
+
+        if ($this->disk === 's3') {
+            return \Illuminate\Support\Facades\Storage::disk('s3')->temporaryUrl(
+                $this->path,
+                now()->addMinutes($minutes)
+            );
+        }
+
+        return \Illuminate\Support\Facades\Storage::disk($this->disk ?? 'public')->url($this->path);
+    }
+
 }

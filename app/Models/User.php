@@ -601,23 +601,32 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->getAssignableUsers();
     }
     public function getAvatarUrlAttribute(): ?string
-    {
-        // Проверяем, есть ли своя аватарка
-        if ($this->avatar && !empty($this->avatar)) {
-            // Проверяем, существует ли файл
-            if (Storage::exists($this->avatar)) {
-                return Storage::url($this->avatar);
-            }
+{
+    if (!empty($this->avatar)) {
+        // Определяем диск: если в конфиге по умолчанию s3, берем его,
+        // но оставляем поддержку старых файлов, если они еще на public
+        $disk = config('filesystems.default') === 's3' ? 's3' : 'public';
+
+        if ($disk === 's3') {
+            // Округляем время жизни ссылки до конца следующего часа:
+            // ссылка одинакова в течение часа, браузер отлично кэширует картинку,
+            // и не делается лишний запрос exists() в S3!
+            return Storage::disk('s3')->temporaryUrl(
+                $this->avatar,
+                now()->addHour()->startOfHour()
+            );
         }
 
-        // Если есть аватар из соц. сети
-        if ($this->provider_avatar && !empty($this->provider_avatar)) {
-            return $this->provider_avatar;
-        }
-
-        // Если нет аватарки - возвращаем null
-        return null;
+        return Storage::disk('public')->url($this->avatar);
     }
+
+    if (!empty($this->provider_avatar)) {
+        return $this->provider_avatar;
+    }
+
+    return null;
+}
+
 
     private function defaultAvatarUrl(): string
     {

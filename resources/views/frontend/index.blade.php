@@ -52,17 +52,59 @@
         </div>
     </section>
 
-    <!-- ===== КЛИЕНТЫ ===== -->
-    <section class="border-t border-gray-100/80 bg-white/50">
-        <div class="container-wide py-10">
-            <p class="text-center text-xs font-semibold text-gray-400 uppercase tracking-widest mb-6">Доверяют ведущие компании</p>
-            <div class="grid grid-cols-3 md:grid-cols-6 gap-8 items-center justify-items-center opacity-40 grayscale hover:grayscale-0 transition-all duration-500">
-                <div class="text-gray-400 font-bold text-xl">Company 1</div>
-                <div class="text-gray-400 font-bold text-xl">Company 2</div>
-                <div class="text-gray-400 font-bold text-xl">Company 3</div>
-                <div class="text-gray-400 font-bold text-xl">Company 4</div>
-                <div class="text-gray-400 font-bold text-xl">Company 5</div>
-                <div class="text-gray-400 font-bold text-xl">Company 6</div>
+    <!-- ===== КЛИЕНТЫ (Единый стиль МИЛЛЕНИУМ) ===== -->
+    <section class="border-y border-gray-100 bg-white overflow-hidden">
+        <div class="container-wide py-12">
+            <p class="text-center text-xs font-semibold text-gray-400 uppercase tracking-widest mb-8">
+                Нам доверяют
+            </p>
+
+            <div class="marquee-wrapper marquee-mask relative w-full overflow-hidden py-2">
+                <div class="animate-marquee items-center">
+                    
+                    <!-- ===== ПЕРВЫЙ НАБОР ===== -->
+                    <div class="flex items-center gap-16 md:gap-24 pr-16 md:pr-24 shrink-0 text-gray-400">
+                        
+                        <div class="text-xl md:text-2xl font-extrabold tracking-widest uppercase hover:text-gray-800 transition-colors duration-300 cursor-default select-none whitespace-nowrap">
+                            ИД «СЕРДАЛО»
+                        </div>
+
+                        <div class="text-xl md:text-2xl font-extrabold tracking-widest uppercase hover:text-gray-800 transition-colors duration-300 cursor-default select-none whitespace-nowrap">
+                            МИЛЛЕНИУМ
+                        </div>
+
+                        <a href="https://ingtech.pro" target="_blank" rel="noopener noreferrer" class="text-xl md:text-2xl font-extrabold tracking-widest uppercase hover:text-gray-800 transition-colors duration-300 whitespace-nowrap">
+                            ИНГТЕХ
+                        </a>
+
+                        <a href="https://magas.tv" target="_blank" rel="noopener noreferrer" class="text-xl md:text-2xl font-extrabold tracking-widest uppercase hover:text-gray-800 transition-colors duration-300 whitespace-nowrap">
+                            НТРК «МАГАС»
+                        </a>
+
+                    </div>
+
+                    <!-- ===== ДУБЛИКАТ НАБОРА (для бесшовной прокрутки) ===== -->
+                    <div class="flex items-center gap-16 md:gap-24 pr-16 md:pr-24 shrink-0 text-gray-400" aria-hidden="true">
+                        
+                        <div class="text-xl md:text-2xl font-extrabold tracking-widest uppercase hover:text-gray-800 transition-colors duration-300 cursor-default select-none whitespace-nowrap">
+                            ИД «СЕРДАЛО»
+                        </div>
+
+                        <div class="text-xl md:text-2xl font-extrabold tracking-widest uppercase hover:text-gray-800 transition-colors duration-300 cursor-default select-none whitespace-nowrap">
+                            МИЛЛЕНИУМ
+                        </div>
+
+                        <a href="https://ingtech.pro" target="_blank" rel="noopener noreferrer" tabindex="-1" class="text-xl md:text-2xl font-extrabold tracking-widest uppercase hover:text-gray-800 transition-colors duration-300 whitespace-nowrap">
+                            ИНГТЕХ
+                        </a>
+
+                        <a href="https://magas.tv" target="_blank" rel="noopener noreferrer" tabindex="-1" class="text-xl md:text-2xl font-extrabold tracking-widest uppercase hover:text-gray-800 transition-colors duration-300 whitespace-nowrap">
+                            НТРК «МАГАС»
+                        </a>
+
+                    </div>
+
+                </div>
             </div>
         </div>
     </section>

@@ -7,20 +7,42 @@
     'id'          => null,
     'placeholder' => null,
     'value'       => null,
+    'variant'     => 'light', // light | dark
 ])
 
 @php
     $id = $id ?? $name;
     $current = old($name, $value);
     $hasError = $errors->has($name);
+
+    $variants = [
+        'light' => [
+            'label'       => 'text-slate-600',
+            'star'        => 'text-rose-500',
+            'base'        => 'bg-slate-50/50 focus:bg-white text-slate-700 placeholder-slate-400',
+            'border'      => 'border-slate-200 hover:border-slate-300 focus:border-emerald-500 focus:ring-emerald-500/10',
+            'borderError' => 'border-rose-400 hover:border-rose-500 focus:border-rose-500 focus:ring-rose-500/10',
+            'error'       => 'text-rose-500',
+        ],
+        'dark' => [
+            'label'       => 'text-slate-300',
+            'star'        => 'text-rose-400',
+            'base'        => 'bg-transparent/20 focus:bg-transparent text-slate-100 placeholder-slate-500 [color-scheme:dark]',
+            'border'      => 'border-slate-700 hover:border-slate-600 focus:border-emerald-500 focus:ring-emerald-500/20',
+            'borderError' => 'border-rose-500 hover:border-rose-400 focus:border-rose-400 focus:ring-rose-500/20',
+            'error'       => 'text-rose-400',
+        ],
+    ];
+
+    $t = $variants[$variant] ?? $variants['light'];
 @endphp
 
 <div id="{{ $id }}-field" {{ $attributes->merge(['class' => 'space-y-1.5']) }}>
     @if ($label)
-        <label for="{{ $id }}" class="block text-slate-600 text-[13px] font-medium max-[500px]:text-[12px] cursor-pointer">
+        <label for="{{ $id }}" class="block {{ $t['label'] }} text-[13px] font-medium max-[500px]:text-[12px] cursor-pointer">
             {{ $label }}
             @if ($required)
-                <span class="text-rose-500">*</span>
+                <span class="{{ $t['star'] }}">*</span>
             @endif
         </label>
     @endif
@@ -33,11 +55,11 @@
             placeholder="{{ $placeholder }}"
             value="{{ $current }}"
             {{ $required ? 'required' : '' }}
-            class="w-full px-4 py-2.5 bg-slate-50/50 border {{ $hasError ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-500/10' : 'border-slate-200 focus:border-emerald-500 focus:ring-emerald-500/10' }} rounded-xl focus:bg-white focus:outline-none focus:ring-4 transition-all duration-200 text-slate-700 placeholder-slate-400 text-sm hover:border-slate-300"
+            class="w-full px-4 py-2.5 border rounded-xl focus:outline-none focus:ring-4 transition-all duration-200 text-sm {{ $t['base'] }} {{ $hasError ? $t['borderError'] : $t['border'] }}"
         >
     </div>
 
     @error($name)
-        <p class="text-rose-500 text-xs mt-1">{{ $message }}</p>
+        <p class="{{ $t['error'] }} text-xs mt-1">{{ $message }}</p>
     @enderror
 </div>

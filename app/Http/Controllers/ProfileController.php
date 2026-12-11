@@ -81,33 +81,37 @@ class ProfileController extends Controller
     public function updateAvatar(Request $request): RedirectResponse
     {
         $request->validate([
-            'avatar' => ['required', 'image', 'mimes:jpeg,png,jpg,gif', 'max:2048'], // 2MB max
+            'avatar' => ['required', 'image', 'mimes:jpeg,png,jpg,gif,webp', 'max:2048'],
         ]);
 
         $user = $request->user();
+        $disk = 's3';
 
-        // Удаляем старый аватар, если он существует
+        // Удаляем старый аватар и миниатюру, если они существуют
         if ($user->avatar) {
-            Storage::disk('public')->delete($user->avatar);
+            $thumbPath = 'avatars/thumbnails/' . basename($user->avatar);
+            Storage::disk($disk)->delete([$user->avatar, $thumbPath]);
+            // На случай если старый аватар ещё лежал на локальном диске public:
+            Storage::disk('public')->delete([$user->avatar, $thumbPath]);
         }
 
-        // Сохраняем новый аватар
-        $path = $request->file('avatar')->store('avatars', 'public');
+        // Сохраняем новый аватар в S3
+        $path = $request->file('avatar')->store('avatars', $disk);
         $user->avatar = $path;
         $user->save();
 
         return Redirect::route('profile.edit')->with('avatar-status', 'Аватар успешно обновлен!');
     }
 
-    /**
-     * Delete the user's avatar.
-     */
     public function deleteAvatar(Request $request): RedirectResponse
     {
         $user = $request->user();
 
         if ($user->avatar) {
-            Storage::disk('public')->delete($user->avatar);
+            $thumbPath = 'avatars/thumbnails/' . basename($user->avatar);
+            Storage::disk('s3')->delete([$user->avatar, $thumbPath]);
+            Storage::disk('public')->delete([$user->avatar, $thumbPath]);
+
             $user->avatar = null;
             $user->save();
 

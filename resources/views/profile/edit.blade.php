@@ -96,7 +96,7 @@
                                     <div
                                         class="w-32 h-32 rounded-full border-4 border-white shadow-lg overflow-hidden bg-white mx-auto">
                                         @if(Auth::user()->avatar)
-                                            <img src="{{ Storage::url(Auth::user()->avatar) }}"
+                                            <img src="{{ Auth::user()->avatar_url }}"
                                                  alt="Avatar"
                                                  class="w-full h-full object-cover">
                                         @else

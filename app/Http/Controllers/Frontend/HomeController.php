@@ -603,9 +603,9 @@ class HomeController extends Controller
 
             // Удаляем связанные файлы (опционально)
             foreach ($task->files as $file) {
-                // Удаляем физический файл
-                if (file_exists(public_path('storage/' . $file->path))) {
-                    unlink(public_path('storage/' . $file->path));
+                $disk = $file->disk ?? 'public';
+                if (Storage::disk($disk)->exists($file->path)) {
+                    Storage::disk($disk)->delete($file->path);
                 }
                 $file->delete();
             }

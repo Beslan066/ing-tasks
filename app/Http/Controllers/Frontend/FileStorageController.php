@@ -75,24 +75,20 @@ class FileStorageController extends Controller
         $user = Auth::user();
         $company = $user->company;
 
-        // Получаем максимальный размер файла для текущей подписки
         $maxFileSize = $this->getMaxFileSizeByLicense($company->license_type);
-        $maxFileSizeMB = $maxFileSize / 1048576;
+        $maxFileSizeKB = (int) ($maxFileSize / 1024);
 
-        // Валидация с динамическим максимальным размером
         $request->validate([
-            'file' => 'required|file|max:' . $maxFileSize,
+            'file' => 'required|file|max:' . $maxFileSizeKB,
             'folder' => 'nullable|string|max:255'
         ], [
             'file.max' => 'Максимальный размер файла для вашего тарифа (' . $company->getLicenseTypeName() . ') составляет ' . $this->formatBytes($maxFileSize) . '. Ваш файл превышает этот лимит.'
         ]);
 
-        // Проверяем лицензию и права доступа
         if (!$this->checkUploadPermission($user)) {
             return back()->with('error', 'У вас нет прав для загрузки файлов');
         }
 
-        // Получаем информацию о хранилище
         $storageUsage = StorageUsage::firstOrCreate(
             ['company_id' => $company->id],
             [
@@ -106,23 +102,20 @@ class FileStorageController extends Controller
         $file = $request->file('file');
         $fileSize = $file->getSize();
 
-        // Проверяем, не превышен ли лимит хранилища
         if (!$storageUsage->canUploadFile($fileSize)) {
             $freeSpace = $storageUsage->getFormattedFreeStorage();
             return back()->with('error', "Превышен лимит хранилища. Свободно: {$freeSpace}");
         }
 
-        // Генерируем уникальное имя файла
         $originalName = $file->getClientOriginalName();
         $extension = $file->getClientOriginalExtension();
         $fileName = pathinfo($originalName, PATHINFO_FILENAME);
         $uniqueName = $fileName . '_' . Str::random(10) . '.' . $extension;
 
-        // Определяем папку для сохранения
+        $disk = 's3';
         $folder = $request->input('folder', 'uploads');
-        $path = $file->storeAs("companies/{$company->id}/{$folder}", $uniqueName, 'public');
+        $path = $file->storeAs("companies/{$company->id}/{$folder}", $uniqueName, $disk);
 
-        // Создаем запись в базе данных
         $fileRecord = File::create([
             'name' => $originalName,
             'path' => $path,
@@ -132,22 +125,19 @@ class FileStorageController extends Controller
             'uploaded_by' => $user->id,
             'company_id' => $company->id,
             'department_id' => $user->department_id,
-            'disk' => 'public',
+            'disk' => $disk,
             'folder' => $folder,
             'is_public' => false,
         ]);
 
-        // Логируем загрузку файла
         ActivityLogger::fileUploaded($fileRecord, $user);
 
-        // Обновляем статистику использования хранилища
         $storageUsage->increment('used_storage', $fileSize);
         $storageUsage->increment('file_count');
 
         return back()->with('success', 'Файл "' . $originalName . '" успешно загружен');
     }
-
-    /**
+/**
      * Загрузка файла через AJAX
      */
     public function uploadAjax(Request $request)
@@ -156,23 +146,20 @@ class FileStorageController extends Controller
             $user = Auth::user();
             $company = $user->company;
 
-            // Получаем максимальный размер файла для текущей подписки
             $maxFileSize = $this->getMaxFileSizeByLicense($company->license_type);
+            $maxFileSizeKB = (int) ($maxFileSize / 1024);
 
-            // Валидация с динамическим максимальным размером
             $request->validate([
-                'file' => 'required|file|max:' . $maxFileSize,
+                'file' => 'required|file|max:' . $maxFileSizeKB,
                 'folder' => 'nullable|string|max:255'
             ], [
                 'file.max' => 'Максимальный размер файла для вашего тарифа (' . $company->getLicenseTypeName() . ') составляет ' . $this->formatBytes($maxFileSize)
             ]);
 
-            // Проверяем права
             if (!$this->checkUploadPermission($user)) {
                 return response()->json(['error' => 'У вас нет прав для загрузки файлов'], 403);
             }
 
-            // Получаем информацию о хранилище
             $storageUsage = StorageUsage::firstOrCreate(
                 ['company_id' => $company->id],
                 [
@@ -186,23 +173,20 @@ class FileStorageController extends Controller
             $file = $request->file('file');
             $fileSize = $file->getSize();
 
-            // Проверяем лимит хранилища
             if (!$storageUsage->canUploadFile($fileSize)) {
                 $freeSpace = $storageUsage->getFormattedFreeStorage();
                 return response()->json(['error' => "Превышен лимит хранилища. Свободно: {$freeSpace}"], 400);
             }
 
-            // Генерируем уникальное имя файла
             $originalName = $file->getClientOriginalName();
             $extension = $file->getClientOriginalExtension();
             $fileName = pathinfo($originalName, PATHINFO_FILENAME);
             $uniqueName = $fileName . '_' . Str::random(10) . '.' . $extension;
 
-            // Определяем папку для сохранения
+            $disk = 's3';
             $folder = $request->input('folder', 'uploads');
-            $path = $file->storeAs("companies/{$company->id}/{$folder}", $uniqueName, 'public');
+            $path = $file->storeAs("companies/{$company->id}/{$folder}", $uniqueName, $disk);
 
-            // Создаем запись в базе данных
             $fileRecord = File::create([
                 'name' => $originalName,
                 'path' => $path,
@@ -212,12 +196,11 @@ class FileStorageController extends Controller
                 'uploaded_by' => $user->id,
                 'company_id' => $company->id,
                 'department_id' => $user->department_id,
-                'disk' => 'public',
+                'disk' => $disk,
                 'folder' => $folder,
                 'is_public' => false,
             ]);
 
-            // Обновляем статистику
             $storageUsage->increment('used_storage', $fileSize);
             $storageUsage->increment('file_count');
 
@@ -288,21 +271,26 @@ class FileStorageController extends Controller
      * Просмотр файла
      */
     public function view(File $file)
-    {
-        $user = Auth::user();
+{
+    $user = Auth::user();
 
-        if (!$this->checkFileAccess($user, $file)) {
-            abort(403, 'Доступ запрещен');
-        }
-
-        if (!Storage::disk($file->disk)->exists($file->path)) {
-            abort(404, 'Файл не найден');
-        }
-
-        $filePath = Storage::disk($file->disk)->path($file->path);
-
-        return response()->file($filePath);
+    if (!$this->checkFileAccess($user, $file)) {
+        abort(403, 'Доступ запрещен');
     }
+
+    if (!Storage::disk($file->disk)->exists($file->path)) {
+        abort(404, 'Файл не найден');
+    }
+
+    // Если файл в S3 — отдаём временную ссылку или поток
+    if ($file->disk === 's3') {
+        return redirect(Storage::disk('s3')->temporaryUrl($file->path, now()->addMinutes(15)));
+    }
+
+    // Для старых локальных файлов оставляем как было
+    return response()->file(Storage::disk($file->disk)->path($file->path));
+}
+
 
     /**
      * Удаление файла

@@ -74,8 +74,8 @@
                 <a href="/profile" class="w-10 h-10 rounded-lg overflow-hidden bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center text-white font-bold shadow-lg">
                     @if(auth()->user()->avatar)
                         <img class="w-full h-full object-cover"
-                            src="{{ asset('storage/' . auth()->user()->avatar) }}"
-                            alt="{{ auth()->user()->name }}">
+                            src="{{ Auth::user()->avatar_url }}"
+                            alt="{{ Auth()->user()->name }}">
                     @else
                         <span>
                         {{ collect(explode(' ', trim(auth()->user()->name)))

@@ -4,6 +4,28 @@
     @php
         $backgroundEnabled = auth()->check() && auth()->user()->background_enabled;
         $backgroundImage = auth()->check() ? auth()->user()->background_image : null;
+    $statusOptions = [
+        ''            => 'Все статусы',
+        'назначена'   => 'Новые',
+        'в работе'    => 'В работе',
+        'на проверке' => 'На проверке',
+        'выполнена'   => 'Завершено',
+    ];
+    $statusKey = request('status', '');
+        $departmentOptions = ['' => 'Все отделы']
+        + collect($user?->company?->departments ?? [])->pluck('name', 'id')->all();
+    $departmentKey = request('department', '');
+    $sortOptions = [
+    'created_at_desc' => 'Сортировка: новые сначала',
+    'created_at_asc'  => 'Сортировка: старые сначала',
+    'deadline_asc'    => 'Сортировка: ближайшие',
+    'deadline_desc'   => 'Сортировка: дедлайн (дальние)',
+    'name_asc'        => 'Названию (А-Я)',
+    'name_desc'       => 'Названию (Я-А)',
+    'status_asc'      => 'Статус',
+    'priority_desc'   => 'Приоритет (высокие сначала)',
+];
+$sortKey = request('sort', 'created_at_desc');
     @endphp
     <!-- !!!class="w-[calc(100% - 250px)]" -->
     <div>
@@ -26,8 +48,8 @@
                                 <li class="text-sm {{ $backgroundEnabled && $backgroundImage ? 'text-white' : 'text-gray-800 dark:text-white/90' }}" x-text="pageName">Все задачи</li>
                             </ol>
                         </nav>
-<div class="max-[500px]:hidden">
-                @if($backgroundEnabled && $backgroundImage)
+            <div class="max-[500px]:hidden">
+                   @if($backgroundEnabled && $backgroundImage)
                     <h2 class="text-3xl font-bold text-white">Все задачи</h2>
                     <p class="text-white text-sm">Архив всех ваших задач</p>
                 @else
@@ -144,82 +166,110 @@
         class="backdrop-blur-md bg-transparent/20 rounded-lg shadow mb-6 p-4 hidden transition-all duration-300 relative z-20">
         <div class="flex flex-wrap gap-4">
 
-            <div class="flex-[2] min-w-[250px]">
-                <label for="searchTask" class="block text-[13px] font-medium text-white/80 mb-1.5">Поиск</label>
-                <input type="text" id="searchTask" placeholder="Поиск по названию или описанию..."
-                    class="w-full px-4 py-2.5 text-sm text-white placeholder:text-white/50 bg-white/10 border border-white/20 hover:border-white/40 rounded-xl focus:bg-white/15 focus:outline-none focus:border-white/40 focus:ring-4 focus:ring-white/10 transition-all duration-200">
-            </div>
-
-            <x-form.input-select
-                id="statusFilter"
-                variant="dark"
-                label="Статус"
-                class="flex-1 min-w-[200px]"
-                :options="$filterStatusOptions" />
-
-            <x-form.input-select
-                id="departmentFilter"
-                variant="dark"
-                label="Отдел"
-                class="flex-1 min-w-[200px]"
-                :options="$filterDepartmentOptions" />
-
-            <!-- Сортировка -->
-            <x-form.input-select
-                id="sortBy"
-                variant="dark"
-                label="Сортировка"
-                aria-label="Сортировка задач"
-                selected="created_at_desc"
-                class="w-full sm:w-72"
-                onchange="sortTasks()"
-                :options="$filterSortOptions" />
-
-            <div class="flex items-end gap-2">
-                <x-ui.button variant="primary" icon="fas fa-search" onclick="applyFilters()">Применить</x-ui.button>
-                <x-ui.button variant="outline" icon="fas fa-undo" onclick="resetFilters()">Сбросить</x-ui.button>
-            </div>
-        </div>
-    </div>
- @else
-            <div id="filtersPanel" class="bg-white rounded-lg shadow mb-6 p-4 hidden transition-all duration-300 relative z-20">
-                <div class="flex flex-wrap gap-4">
-
-                    <div class="flex-[2] min-w-[250px]">
-                        <label for="searchTask" class="block text-[13px] font-medium text-slate-600 mb-1.5">Поиск</label>
-                        <input type="text" id="searchTask" placeholder="Поиск по названию или описанию..."
-                            class="w-full px-4 py-2.5 text-sm text-slate-700 placeholder:text-slate-400 bg-slate-50/50 border border-slate-200 hover:border-slate-300 rounded-xl focus:bg-white focus:outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all duration-200">
-                    </div>
-
-                    <x-form.input-select
+                        <x-form.input
+                                name="searchTask"
+                                label="Поиск"
+                                placeholder="Поиск по названию или описанию..."
+                                :required="false"
+                                variant="dark"
+                            />
+                      <x-ui.select
                         id="statusFilter"
-                        variant="light"
-                        label="Статус"
-                        class="flex-1 min-w-[200px]"
-                        :options="$filterStatusOptions" />
-
-                    <x-form.input-select
+                         variant="glass"
+                        aria-label="Статус"
+                         label="Статус"
+                         teleport
+                        class="w-full sm:w-52"
+                        :selected="$statusKey"
+                        :options="$statusOptions" />
+                    <x-ui.select
                         id="departmentFilter"
-                        variant="light"
                         label="Отдел"
+                         variant="glass"
+                        teleport
                         class="flex-1 min-w-[200px]"
-                        :options="$filterDepartmentOptions" />
+                        :selected="$departmentKey"
+                        :options="$departmentOptions"
+                    />
+                    <x-ui.select
+                    id="sortBy"
+                    aria-label="Сортировка"
+                    label="Сортировка"
+                    variant="glass"
+                    teleport
+                    onchange="sortTasks()"
+                    class="w-full sm:w-72"
+                    :selected="$sortKey"
+                    :options="$sortOptions"
+                />
+                   <div class="flex items-end gap-2 max-[500px]:w-full max-[500px]:flex-col">
+                    <x-ui.button variant="primary" icon="fas fa-search" onclick="applyFilters()">
+                        Применить
+                    </x-ui.button>
 
-                    <!-- Сортировка -->
-                    <x-form.input-select
-                        id="sortBy"
-                        variant="light"
-                        label="Сортировка"
-                        aria-label="Сортировка задач"
-                        selected="created_at_desc"
-                        class="w-full sm:w-72"
-                        onchange="sortTasks()"
-                        :options="$filterSortOptions" />
+                    <x-ui.button
+                        variant="outline"
+                        icon="fas fa-undo"
+                        onclick="resetFilters()"
+                    >
+                        Сбросить
+                    </x-ui.button>
+                </div>
+                </div>
 
-                    <div class="flex items-end gap-2">
-                        <x-ui.button variant="primary" icon="fas fa-search" onclick="applyFilters()">Применить</x-ui.button>
-                        <x-ui.button variant="outline" icon="fas fa-undo" onclick="resetFilters()">Сбросить</x-ui.button>
-                    </div>
+            </div>
+        @else
+            <div id="filtersPanel" class="bg-white rounded-lg shadow mb-6 p-4 hidden transition-all duration-300">
+                <div class="flex flex-wrap gap-4">
+                       <x-form.input
+                name="searchTask"
+                label="Поиск"
+                placeholder="Поиск по названию или описанию..."
+                :required="false"
+                variant="light"
+            />
+                <x-ui.select
+                        id="statusFilter"
+                         variant="light"
+                        aria-label="Статус"
+                        teleport
+                         label="Статус"
+                        class="w-full sm:w-52"
+                        :selected="$statusKey"
+                        :options="$statusOptions" />
+                    <x-ui.select
+                        id="departmentFilter"
+                        label="Отдел"
+                         variant="light"
+                        teleport
+                        class="flex-1 min-w-[200px]"
+                        :selected="$departmentKey"
+                        :options="$departmentOptions"
+                    />
+                <x-ui.select
+                    id="sortBy"
+                    aria-label="Сортировка"
+                       label="Сортировка"
+                   variant="light"
+                    teleport
+                    onchange="sortTasks()"
+                    class="w-full sm:w-72"
+                    :selected="$sortKey"
+                    :options="$sortOptions"
+                />
+                     <div class="flex items-end gap-2 max-[500px]:w-full max-[500px]:flex-col">
+                    <x-ui.button variant="primary" icon="fas fa-search" onclick="applyFilters()">
+                        Применить
+                    </x-ui.button>
+
+                    <x-ui.button
+                        variant="outline"
+                        icon="fas fa-undo"
+                        onclick="resetFilters()"
+                    >
+                        Сбросить
+                    </x-ui.button>
+                </div>
                 </div>
             </div>
         @endif

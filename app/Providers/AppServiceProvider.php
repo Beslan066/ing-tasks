@@ -7,6 +7,8 @@ use App\Models\Email;
 use App\Observers\TaskObserver;
 use App\Observers\EmailObserver;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Facades\Storage;
+
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -28,5 +30,9 @@ class AppServiceProvider extends ServiceProvider
     {
         Task::observe(TaskObserver::class);
         Email::observe(EmailObserver::class);
+
+        Storage::disk('s3')->buildTemporaryUrlsUsing(function ($path, $expiration, $options) {
+            return Storage::disk('s3')->temporaryUrl($path, $expiration, $options);
+        });
     }
 }

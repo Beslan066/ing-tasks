@@ -75,14 +75,21 @@
          class="hidden backdrop-blur-md bg-black/20 rounded-lg shadow-sm md:shadow-md mb-4 md:mb-6 transition-all duration-300">
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 p-2">
-            <div>
+            <!-- <div>
                 <label for="searchInput" class="block text-sm font-medium text-white mb-1">Поиск</label>
                 <input type="text" id="searchInput"
                        placeholder="Поиск по имени или email..."
                        value="{{ request('search') }}"
                        class="w-full px-3 py-2 border-none rounded-lg text-sm md:text-base text-white placeholder:text-white/60 bg-white/10 focus:outline-none">
-            </div>
-
+            </div> -->
+    <x-form.input
+                name="searchInput"
+                label="Поиск"
+                placeholder="Поиск по имени или email..."
+                :required="false"
+                variant="dark"
+                value="{{ request('search') }}"
+            />
             <x-form.input-select
                 variant="dark"
                 id="departmentFilter"
@@ -153,7 +160,7 @@
                 <x-ui.button
                 type="button"
                 id="resetFilters"
-                variant="secondary"
+                variant="outline"
                  icon="fas fa-redo">
                     <span>Сбросить</span>
                 </x-ui.button>
@@ -161,7 +168,7 @@
                 <x-ui.button
                 type="button"
                 id="toggleAdvancedFilters"
-                variant="secondary"
+                variant="outline"
                 icon="fas fa-cog">
                     <span>Расширенные</span>
                    <i class="fas fa-chevron-down text-xs ml-1 transition-transform duration-300" id="advancedArrow"></i>
@@ -179,14 +186,21 @@
          class="hidden bg-white rounded-lg shadow-sm md:shadow-md mb-4 md:mb-6 transition-all duration-300">
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 p-2">
-            <div>
+            <!-- <div>
                 <label for="searchInput" class="block text-sm font-medium text-gray-700 mb-1">Поиск</label>
                 <input type="text" id="searchInput"
                        placeholder="Поиск по имени или email..."
                        value="{{ request('search') }}"
                        class="w-full px-3 py-2 border-2 border-gray-300 rounded-lg text-sm md:text-base focus:outline-none focus:border-green-400 focus:ring-4 focus:ring-green-100">
-            </div>
-
+            </div> -->
+ <x-form.input
+                name="searchInput"
+                label="Поиск"
+                placeholder="Поиск по имени или email..."
+                :required="false"
+                variant="light"
+                value="{{ request('search') }}"
+            />
             <x-form.input-select
                 variant="light"
                 id="departmentFilter"
@@ -382,7 +396,7 @@
                                             <td class="px-3 py-4">
                                                 <div class="flex items-center space-x-3 border-1 border-gray-800">
                                                     @if($user->avatar)
-                                                        <img src="{{asset('storage/' . auth()->user()->avatar)}}"
+                                                        <img src="{{ $user->avatar_url }}"
                                                              alt="{{auth()->user()->name}}"
                                                              alt="{{ $user->name }}"
                                                              class="w-8 h-8 rounded-full object-cover"
@@ -504,7 +518,7 @@
                             <div class="flex justify-between items-start mb-3">
                                 <div class="flex items-center space-x-3">
                                     @if($user->avatar)
-                                        <img src="{{asset('storage/' . auth()->user()->avatar)}}"
+                                        <img src="{{ $user->avatar_url }}"
                                              alt="{{auth()->user()->name}}" alt="{{ $user->name }}"
                                              class="w-10 h-10 rounded-full">
                                     @else
@@ -727,7 +741,7 @@
                                             <td class="px-3 py-4">
                                                 <div class="flex items-center space-x-3">
                                                     @if($user->avatar)
-                                                        <img src="{{asset('storage/' . auth()->user()->avatar)}}"
+                                                        <img src="{{ $user->avatar_url }}"
                                                              alt="{{auth()->user()->name}}"
                                                              class="w-8 h-8 rounded-full object-cover"
                                                              style="width:40px; height: 40px;">
@@ -849,7 +863,7 @@
                             <div class="flex justify-between items-start mb-3">
                                 <div class="flex items-center space-x-3">
                                     @if($user->avatar)
-                                        <img src="{{asset('storage/' . auth()->user()->avatar)}}"
+                                        <img src="{{ $user->avatar_url }}"
                                              alt="{{auth()->user()->name}}"
                                              class="w-10 h-10 rounded-full">
                                     @else
@@ -1229,10 +1243,11 @@
         <div class="min-[800px]:col-span-1">
             <div class="bg-slate-50/50 border border-slate-100 rounded-2xl p-6 max-[500px]:p-5">
                 <div class="text-center">
-                    ${user.avatar
-                        ? `<img src="/storage/${user.avatar}" alt="${escapeHtml(userName)}" class="w-24 h-24 rounded-full mx-auto mb-4 object-cover ring-4 ring-white shadow-sm">`
+                    ${user.avatar_url
+                        ? `<img src="${escapeHtml(user.avatar_url)}" alt="${escapeHtml(userName)}" class="w-24 h-24 rounded-full mx-auto mb-4 object-cover ring-4 ring-white shadow-sm">`
                         : `<div class="w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-4 bg-emerald-500 ring-4 ring-white shadow-sm"><span class="text-white text-3xl font-semibold">${escapeHtml(userName.charAt(0))}</span></div>`}
-                    <h4 class="text-[18px] font-semibold text-slate-800 tracking-tight break-words">${escapeHtml(userName)}</h4>
+                    <h4 class="text-[18px] font-semibold text-slate-800 tracking-tight break-words">${escapeHtml(userName)}
+                    </h4>
                     <p class="text-[13px] text-slate-400 mt-0.5 break-all">${escapeHtml(user.email)}</p>
 
                     <div class="mt-3 flex flex-wrap items-center justify-center gap-2">
@@ -1619,7 +1634,7 @@
                                     <h5 class="font-semibold text-gray-900">${escapeHtml(task.name)}</h5>
                                     <span class="px-2 py-1 ${statusColors[task.status] || 'bg-gray-100'} rounded-full text-xs">${task.status}</span>
                                 </div>
-                                <div class="text-sm text-gray-600 mb-2">${task.description ? escapeHtml(task.description.substring(0, 100)) + '...' : 'Описание отсутствует'}</div>
+
                                 <div class="flex justify-between text-xs text-gray-500">
                                     <span>Создана: ${new Date(task.created_at).toLocaleDateString('ru-RU')}</span>
                                     ${task.deadline ? `<span>Дедлайн: ${new Date(task.deadline).toLocaleDateString('ru-RU')}</span>` : ''}
