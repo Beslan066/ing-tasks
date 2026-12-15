@@ -6,16 +6,15 @@
    <section class="relative overflow-hidden">
     <div class="absolute inset-0 -z-10" style="background: radial-gradient(ellipse at 30% 20%, rgba(16, 185, 129, 0.06) 0%, transparent 60%), radial-gradient(ellipse at 70% 80%, rgba(16, 185, 129, 0.04) 0%, transparent 50%);"></div>
     <div class="container-wide pt-16 pb-12 lg:pt-24 lg:pb-16">
-        <!-- 1. Заменили grid-cols-2 на 12-колоночную сетку и уменьшили gap-12 до gap-8 -->
+
         <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
 
-            <!-- Левая колонка: занимает 5 из 12 колонок (~41% ширины) -->
+
             <div class="lg:col-span-5">
                 <div class="inline-flex items-center gap-2 bg-[#ecfdf5] text-[#10b981] text-xs font-semibold px-4 py-1.5 rounded-full border border-[#a7f3d0]/60 mb-6">
                     <span class="w-2 h-2 rounded-full" style="background: #10b981;"></span>
                     Выведите свой менеджмент на новый уровень
                 </div>
-                <!-- Немного скорректировали размер заголовка на lg, чтобы он красиво влезал в 5 колонок -->
                 <h1 class="text-4xl sm:text-5xl lg:text-[44px] xl:text-5xl font-bold tracking-tight text-gray-900 leading-[1.12]">
                     Современная система управления
                     <span class="gradient-text-primary">командами</span> и
@@ -37,7 +36,6 @@
                 </div>
             </div>
 
-            <!-- Правая колонка: занимает 7 из 12 колонок (~59% ширины) + легкий вынос вправо -->
             <div class="relative lg:col-span-7 lg:-mr-10 xl:-mr-16">
                 <div class="rounded-2xl p-1.5 bg-white border border-gray-200/80 shadow-2xl shadow-gray-200/60">
                     <div class="overflow-hidden rounded-xl">
