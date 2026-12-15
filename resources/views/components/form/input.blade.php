@@ -2,12 +2,15 @@
 @props([
     'name',
     'label'       => null,
-    'type'        => 'text',  // text, number, email, password, tel, url, date и т.д.
+    'type'        => 'text',
     'required'    => false,
     'id'          => null,
     'placeholder' => null,
     'value'       => null,
-    'variant'     => 'light', // light | dark
+    'variant'     => 'light',
+    'min'         => null,
+    'max'         => null,
+    'step'        => null,
 ])
 
 @php
@@ -49,14 +52,17 @@
 
     <div class="relative group">
         <input
-            type="{{ $type }}"
-            name="{{ $name }}"
-            id="{{ $id }}"
-            placeholder="{{ $placeholder }}"
-            value="{{ $current }}"
-            {{ $required ? 'required' : '' }}
-            class="w-full px-4 py-2.5 border rounded-xl focus:outline-none focus:ring-4 transition-all duration-200 text-sm {{ $t['base'] }} {{ $hasError ? $t['borderError'] : $t['border'] }}"
-        >
+    type="{{ $type }}"
+    name="{{ $name }}"
+    id="{{ $id }}"
+    placeholder="{{ $placeholder }}"
+    value="{{ $current }}"
+    @if (!is_null($min)) min="{{ $min }}" @endif
+    @if (!is_null($max)) max="{{ $max }}" @endif
+    @if (!is_null($step)) step="{{ $step }}" @endif
+    {{ $required ? 'required' : '' }}
+    class="w-full px-4 py-2.5 border rounded-xl focus:outline-none focus:ring-4 transition-all duration-200 text-sm {{ $t['base'] }} {{ $hasError ? $t['borderError'] : $t['border'] }}"
+>
     </div>
 
     @error($name)
