@@ -144,41 +144,90 @@
     </div>
 
     <!-- Менеджер комнаты -->
-    <div id="conferenceManager" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-xl shadow-xl w-full max-w-2xl">
-            <div class="flex justify-between items-center p-4 border-b">
-                <h2 class="text-xl font-semibold text-gray-800">Видеоконференция</h2>
-                <button onclick="closeConferenceManager()" class="text-gray-500 hover:text-gray-700">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
-                        </path>
-                    </svg>
+    <div id="conferenceManager"
+     class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center hidden z-50 p-4">
+    <div class="modal-content bg-white rounded-[24px] w-full max-w-xl max-h-[90vh] overflow-y-auto shadow-2xl shadow-slate-900/10
+                scrollbar-none [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden max-[500px]:w-[98%]">
+
+        <!-- Заголовок -->
+        <div class="sticky top-0 z-10 bg-white/80 backdrop-blur-md border-b border-slate-100">
+            <div class="flex justify-between items-center px-8 py-6 max-[500px]:px-5 max-[500px]:py-4">
+                <div>
+                    <h3 class="text-[22px] font-semibold text-slate-800 tracking-tight max-[500px]:text-xl">Видеоконференция</h3>
+                    <p class="text-[13px] text-slate-400 mt-0.5 max-[500px]:text-[12px]">Создайте комнату или присоединитесь к существующей</p>
+                </div>
+                <button type="button" onclick="closeConferenceManager()"
+                        class="text-slate-400 hover:text-slate-700 bg-slate-50 hover:bg-slate-100 transition-all duration-200 p-2.5 rounded-full focus:outline-none focus:ring-2 focus:ring-slate-200">
+                    <i class="fas fa-times text-sm"></i>
                 </button>
             </div>
+        </div>
 
-            <div class="p-6 space-y-4">
-                <!-- Создание новой комнаты -->
-                <div class="border rounded-lg p-4">
-                    <h3 class="font-semibold text-gray-800 mb-3">Создать новую комнату</h3>
-                    <button onclick="createNewRoom()"
-                            class="w-full text-white px-4 py-2 rounded-lg bg-gradient-to-br from-emerald-500 to-emerald-600 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(16,185,129,0.35)] active:translate-y-0 active:shadow-none">
-                        + Создать комнату
-                    </button>
+        <div class="px-8 py-6 space-y-5 max-[500px]:px-5 max-[500px]:py-4">
+
+            <!-- Создание новой комнаты -->
+            <div class="border border-slate-200 rounded-xl p-5 bg-slate-50/50 hover:border-slate-300 transition-all duration-200">
+                <div class="flex items-start gap-4">
+                    <div class="w-11 h-11 shrink-0 bg-white rounded-full flex items-center justify-center shadow-sm border border-slate-100">
+                        <i class="fas fa-video text-emerald-500"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <h4 class="text-[14px] font-medium text-slate-700">Создать новую комнату</h4>
+                        <p class="text-[11px] text-slate-400 mt-0.5 mb-4">Вы станете организатором, а ID комнаты можно отправить участникам</p>
+
+                        <x-ui.button
+                            type="button"
+                            variant="primary"
+                            icon="fas fa-plus"
+                            class="w-full"
+                            onclick="createNewRoom()"
+                        >
+                            Создать комнату
+                        </x-ui.button>
+                    </div>
                 </div>
+            </div>
 
-                <!-- Войти в существующую комнату -->
-                <div class="border rounded-lg p-4">
-                    <h3 class="font-semibold text-gray-800 mb-3">Войти в комнату</h3>
-                    <input type="text" id="roomIdInput" placeholder="Введите ID комнаты"
-                        class="w-full border border-gray-300 rounded-lg px-4 py-2 mb-3 focus:outline-none focus:border-green-500">
-                    <button onclick="joinRoom()"
-                        class="w-full bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
-                        Войти
-                    </button>
+            <!-- Разделитель -->
+            <div class="flex items-center gap-3">
+                <div class="flex-1 border-t border-slate-100"></div>
+                <span class="text-[11px] text-slate-400 uppercase tracking-wider">или</span>
+                <div class="flex-1 border-t border-slate-100"></div>
+            </div>
+
+            <!-- Войти в существующую комнату -->
+            <div class="border border-slate-200 rounded-xl p-5 bg-slate-50/50 hover:border-slate-300 transition-all duration-200">
+                <div class="flex items-start gap-4">
+                    <div class="w-11 h-11 shrink-0 bg-white rounded-full flex items-center justify-center shadow-sm border border-slate-100">
+                        <i class="fas fa-door-open text-emerald-500"></i>
+                    </div>
+                    <div class="flex-1 min-w-0 space-y-4">
+                        <div>
+                            <h4 class="text-[14px] font-medium text-slate-700">Войти в комнату</h4>
+                            <p class="text-[11px] text-slate-400 mt-0.5">Введите ID комнаты, который вам прислали</p>
+                        </div>
+
+                        <x-form.input
+                            name="roomId"
+                            id="roomIdInput"
+                            placeholder="Введите ID комнаты"
+                        />
+
+                        <x-ui.button
+                            type="button"
+                            variant="outline"
+                            icon="fas fa-sign-in-alt"
+                            class="w-full"
+                            onclick="joinRoom()"
+                        >
+                            Войти
+                        </x-ui.button>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
+</div>
 
     <!-- Окно конференции -->
     <div id="conferenceModal" class="fixed inset-0 bg-black bg-opacity-95 z-50 hidden flex flex-col">
