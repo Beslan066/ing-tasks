@@ -3707,14 +3707,5 @@ $sortKey = request('sort', 'created_at') . '_' . request('order', 'desc');
         }
     }
 
-    .sw-v-wrapper {
-        display: flex;
-        width: 100%;
-        height: 100%;
-        position: relative;
-        z-index: 1;
-        transition-property: transform;
-        box-sizing: content-box;
-    }
 </style>
 @endsection

@@ -386,7 +386,7 @@
     <!-- Доска с задачами -->
     <div class="sw-v overflow-hidden w-full">
         <div
-            class="sw-v-wrapper flex lg:grid lg:grid-cols-4 xl:grid-cols-4 gap-6 max-[500px]:gap-0"
+            class="sw-v-wrapper flex lg:grid lg:grid-cols-4 xl:grid-cols-4 gap-0 min-[501px]:gap-6"
         >
             <!-- Колонка "Новые" -->
             <div
@@ -452,31 +452,6 @@
                                 </div>
 
                                 <div class="grid grid-cols-2 gap-3">
-                                    <!-- <div class="relative">
-                                        <i
-                                            class="fas fa-flag absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 text-sm"
-                                        ></i>
-                                        <select
-                                            id="quickTaskPriority"
-                                            class="w-full pl-10 pr-4 py-2.5 bg-gray-50 border-0 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:bg-white transition-all duration-200 text-sm appearance-none cursor-pointer"
-                                        >
-                                            <option value="низкий">
-                                                Низкий
-                                            </option>
-                                            <option value="средний" selected>
-                                                ⚡ Средний
-                                            </option>
-                                            <option value="высокий">
-                                                Высокий
-                                            </option>
-                                            <option value="критический">
-                                                Критический
-                                            </option>
-                                        </select>
-                                        <i
-                                            class="fas fa-chevron-down absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 text-xs pointer-events-none"
-                                        ></i>
-                                    </div> -->
                                <x-ui.select
                                     id="quickTaskPriority"
                                     variant="light"

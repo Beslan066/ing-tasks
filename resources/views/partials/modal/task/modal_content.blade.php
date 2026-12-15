@@ -342,20 +342,20 @@
             @else
                 {{-- Список комментариев --}}
                 <div id="commentsList" class="flex-1 overflow-y-auto p-5 space-y-4 scrollbar-none [&::-webkit-scrollbar]:hidden">
-                    @if(isset($comments) && $comments && $comments->count() > 0)
-                        @foreach($comments as $comment)
-                            @include('partials.modal.task.comment_item', ['comment' => $comment, 'taskId' => $task->id, 'level' => 0])
-                        @endforeach
+                        @if(isset($comments) && $comments && $comments->count() > 0)
+                            @foreach($comments->getCollection()->reverse() as $comment)
+                                @include('partials.modal.task.comment_item', ['comment' => $comment, 'taskId' => $task->id, 'level' => 0])
+                            @endforeach
 
-                        @if($comments->hasMorePages())
-                            <div class="text-center py-2">
-                                <button onclick="loadMoreComments({{ $task->id }}, '{{ $comments->nextPageUrl() }}')"
-                                        class="text-[12px] text-emerald-700 hover:text-emerald-800 font-semibold bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-3 py-1.5 rounded-lg transition-all">
-                                    <i class="fas fa-chevron-down mr-1"></i> Загрузить еще
-                                </button>
-                            </div>
-                        @endif
-                    @else
+                            @if($comments->hasMorePages())
+                                <div class="text-center py-2">
+                                    <button onclick="loadMoreComments({{ $task->id }}, '{{ $comments->nextPageUrl() }}')"
+                                            class="text-[12px] text-emerald-700 hover:text-emerald-800 font-semibold bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-3 py-1.5 rounded-lg transition-all">
+                                        <i class="fas fa-chevron-down mr-1"></i> Загрузить еще
+                                    </button>
+                                </div>
+                            @endif
+                        @else
                         <div class="flex-1 flex items-center justify-center h-full">
                             <div class="text-center">
                                 <i class="fas fa-comment-dots text-5xl text-slate-300 mb-3"></i>
@@ -366,15 +366,15 @@
                 </div>
 
                 {{-- Форма добавления комментария --}}
-                @if(isset($canComment) && $canComment)
+                @if(true)
                     <div class="p-4 bg-white border-t border-slate-200">
                         <div class="relative">
                             <textarea id="commentInput"
-                                      rows="1"
-                                      class="w-full px-4 py-3 pr-12 bg-white border border-slate-300 rounded-xl focus:bg-white focus:outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all duration-200 resize-none text-[13px] text-slate-700 placeholder-slate-400 min-h-[48px] max-h-[120px] shadow-sm"
-                                      placeholder="Напишите сообщение..."></textarea>
+                                    rows="1"
+                                    class="block w-full px-4 py-3.5 pr-12 bg-white border border-slate-300 rounded-xl focus:bg-white focus:outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all duration-200 resize-none text-[13px] text-slate-700 placeholder-slate-400 min-h-[48px] max-h-[120px] shadow-sm"
+                                    placeholder="Напишите сообщение..."></textarea>
                             <button onclick="submitComment({{ $task->id }})"
-                                    class="absolute right-2 bottom-2 p-2 bg-emerald-500 text-white rounded-lg hover:bg-emerald-600 transition-all duration-200 w-8 h-8 flex items-center justify-center shadow-md shadow-emerald-500/20">
+                                    class="absolute right-2 top-1/2 -translate-y-1/2 p-2 bg-emerald-500 text-white rounded-lg hover:bg-emerald-600 transition-all duration-200 w-8 h-8 flex items-center justify-center shadow-md shadow-emerald-500/20">
                                 <i class="fas fa-paper-plane text-[11px]"></i>
                             </button>
                         </div>

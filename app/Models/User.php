@@ -215,7 +215,7 @@ class User extends Authenticatable implements MustVerifyEmail
         }
 
         $roleName = trim($this->role->name);
-        return $roleName === 'Руководитель' || $roleName === 'Администратор';
+        return $roleName === 'Руководитель' || $roleName === 'Администратор' ||$roleName === 'Админ'|| $roleName === 'Суперадмин';
     }
     /**
      * Обновленный метод - руководитель любого уровня
