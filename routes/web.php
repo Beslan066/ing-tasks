@@ -13,6 +13,8 @@ use App\Http\Controllers\Frontend\LicenceAndPaymentController;
 use App\Http\Controllers\Frontend\PersonalEmailController;
 use App\Http\Controllers\Frontend\TeamController;
 use App\Http\Controllers\Frontend\AnalyticsController;
+use App\Http\Controllers\Frontend\ReportsController;
+
 
 use App\Http\Controllers\Frontend\UserController;
 use App\Http\Controllers\InvitationController;
@@ -305,6 +307,12 @@ Route::middleware(['auth', 'verified', 'trackUserActivity', 'require.company'])-
         Route::get('/', [AnalyticsController::class, 'index'])->name('index');
         
     });
+
+    Route::prefix('reports')->name('reports.')->group(function () {
+        Route::get('/', [ReportsController::class, 'index'])->name('index');
+        
+    });
+
     Route::prefix('events')->name('events.')->group(function () {
         Route::get('/', [EventController::class, 'index'])->name('index');
         Route::post('/', [EventController::class, 'store'])->name('store');
