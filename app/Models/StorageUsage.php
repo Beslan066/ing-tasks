@@ -15,7 +15,7 @@ class StorageUsage extends Model
         'total_storage_limit', // в байтах
         'used_storage', // в байтах
         'file_count',
-        'license_type', // 'basic', 'optimal', 'premium'
+        'license_type', // 'basic', 'premium'
         'updated_at'
     ];
 

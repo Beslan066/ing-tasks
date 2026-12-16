@@ -12,13 +12,8 @@ class StorageService
     const LICENSE_TYPES = [
         'basic' => [
             'name' => 'Базовый',
-            'limit' => 1073741824, // 1GB
-            'max_file_size' => 104857600, // 100MB
-        ],
-        'optimal' => [
-            'name' => 'Оптимальный',
-            'limit' => 107374182400, // 100GB
-            'max_file_size' => 536870912, // 500MB
+            'limit' => 2147483648, // 2GB
+            'max_file_size' => 26843545600, // 25ГБ
         ],
         'premium' => [
             'name' => 'Премиум',

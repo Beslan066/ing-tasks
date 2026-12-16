@@ -12,6 +12,10 @@ use App\Http\Controllers\Frontend\EmailTemplateController;
 use App\Http\Controllers\Frontend\LicenceAndPaymentController;
 use App\Http\Controllers\Frontend\PersonalEmailController;
 use App\Http\Controllers\Frontend\TeamController;
+use App\Http\Controllers\Frontend\AnalyticsController;
+use App\Http\Controllers\Frontend\ReportsController;
+
+
 use App\Http\Controllers\Frontend\UserController;
 use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\ProfileController;
@@ -297,6 +301,16 @@ Route::middleware(['auth', 'verified', 'trackUserActivity', 'require.company'])-
         // Маршрут для удаления файлов
         Route::delete('/files/{file}', [App\Http\Controllers\Frontend\TaskController::class, 'deleteFile'])->name('files.delete');
         Route::post('/files/upload-ajax', [FileStorageController::class, 'uploadAjax'])->name('files.upload.ajax');
+    });
+
+    Route::prefix('analytics')->name('analytics.')->group(function () {
+        Route::get('/', [AnalyticsController::class, 'index'])->name('index');
+        
+    });
+
+    Route::prefix('reports')->name('reports.')->group(function () {
+        Route::get('/', [ReportsController::class, 'index'])->name('index');
+        
     });
 
     Route::prefix('events')->name('events.')->group(function () {

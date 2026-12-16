@@ -102,8 +102,7 @@ class Company extends Model
     {
         return match($this->license_type) {
             'basic' => 2147483648,      // 2GB (исправлено с 1GB)
-            'optimal' => 53687091200,   // 50GB (добавлен optimal)
-            'premium' => 1073741824000, // 1000GB (1TB)
+            'premium' => 26843545600, // 25Гб
             default => 2147483648       // 2GB по умолчанию
         };
     }
@@ -115,7 +114,6 @@ class Company extends Model
     {
         return match($this->license_type) {
             'basic' => 104857600,      // 100MB
-            'optimal' => 524288000,    // 500MB (добавлен optimal)
             'premium' => 1073741824,   // 1GB
             default => 104857600
         };

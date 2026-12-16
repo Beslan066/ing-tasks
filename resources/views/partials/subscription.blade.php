@@ -25,7 +25,6 @@
                         <span class="text-sm text-white/70">Тарифный план:</span>
                         <span class="ml-2 px-2 py-1 rounded-full text-xs font-semibold
                                         @if($company->license_type === 'premium') bg-gradient-to-r from-purple-500 to-pink-500 text-white
-                                        @elseif($company->license_type === 'optimal') bg-blue-500 text-white
                                         @else bg-gray-600 text-white @endif">
                                         {{ $company->getLicenseTypeName() }}
                                     </span>
@@ -92,7 +91,6 @@
                         <span class="text-sm text-gray-600">Тарифный план:</span>
                         <span class="ml-2 px-2 py-1 rounded-full text-xs font-semibold
                                         @if($company->license_type === 'premium') bg-gradient-to-r from-purple-500 to-pink-500 text-white
-                                        @elseif($company->license_type === 'optimal') bg-blue-500 text-white
                                         @else bg-gray-500 text-white @endif">
                                         {{ $company->getLicenseTypeName() }}
                                     </span>

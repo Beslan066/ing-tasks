@@ -173,15 +173,10 @@ class ViewServiceProvider extends ServiceProvider
                 'color' => 'text-gray-400',
                 'text' => 'Базовый (2 ГБ)'
             ],
-            'optimal' => [
-                'icon' => 'fa-circle',
-                'color' => 'text-blue-500',
-                'text' => 'Оптимальный (50 ГБ)'
-            ],
             'premium' => [
                 'icon' => 'fa-crown',
                 'color' => 'text-yellow-500',
-                'text' => 'Премиум (1 ТБ)'
+                'text' => 'Премиум (25 ГБ)'
             ]
         ];
 

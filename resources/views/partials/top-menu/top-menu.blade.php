@@ -21,7 +21,7 @@
                         </span>
                     </a>
                 </li>
-                <li><a href="#" class="top-menu__link text-white">
+                <li><a href="{{route('analytics.index')}}" class="top-menu__link text-white">
                         <span class="font-medium text-[16px]">
                             Аналитика
                         </span>
@@ -35,7 +35,7 @@
                     </a>
                 </li>
                 <li>
-                    <a href="#" class="top-menu__link text-white">
+                    <a href="{{route('reports.index')}}" class="top-menu__link text-white">
                         <span class="font-medium text-[16px]">
                             Отчеты
                         </span>
