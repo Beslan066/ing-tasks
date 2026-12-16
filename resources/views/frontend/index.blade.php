@@ -523,7 +523,7 @@
                             <input type="email" placeholder="Email" name="email" class="px-5 py-3.5 rounded-xl border border-gray-200 bg-white focus:border-[#10b981] focus:ring-2 focus:ring-[#10b981]/20 outline-none transition text-gray-800 placeholder:text-gray-400" />
                             <input type="tel" placeholder="Номер телефона" name="phone" class="px-5 py-3.5 rounded-xl border border-gray-200 bg-white focus:border-[#10b981] focus:ring-2 focus:ring-[#10b981]/20 outline-none transition text-gray-800 placeholder:text-gray-400" />
                         </div>
-                        <div class="grid sm:grid-cols-2 gap-4">
+                        <div class="">
                             <input type="text" placeholder="Тема обращения" name="subject" class="px-5 py-3.5 rounded-xl border border-gray-200 bg-white focus:border-[#10b981] focus:ring-2 focus:ring-[#10b981]/20 outline-none transition text-gray-800 placeholder:text-gray-400" />
                         </div>
                         <div>
