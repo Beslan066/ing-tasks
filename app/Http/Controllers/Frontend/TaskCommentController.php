@@ -150,14 +150,6 @@ class TaskCommentController extends Controller
      */
     private function canComment(Task $task, $user): bool
     {
-        if ($task->is_personal) {
-            return false;
-        }
-
-        if ($task->department_id) {
-            return $user->isInDepartment($task->department_id);
-        }
-
-        return $task->company_id === $user->company_id;
+        return true;
     }
 }

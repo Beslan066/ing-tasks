@@ -12,7 +12,6 @@
     <meta name="yandex-verification" content="59722ddb6c3a2d5d" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="description" content="Современное проектное управление. Agile-доски, корпоративный чат, всё в онлайн и мобильных приложениях." />
-    <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap');
@@ -245,6 +244,7 @@
         -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
     }
     </style>
+    @vite(['resources/css/app.css'])
 </head>
 <body>
 
@@ -293,7 +293,7 @@
                     <span class="text-lg font-bold text-gray-800">Менеджер<span style="background: linear-gradient(135deg, #10b981, #059669); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Плюс</span></span>
                 </a>
                 <p class="mt-4 text-sm text-gray-400 max-w-xs">Современная система управления командами и задачами.</p>
-                
+
                 <!-- Ссылка на Telegram -->
                 <div class="mt-4">
                     <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-gray-50 hover:bg-[#10b981]/10 text-gray-600 hover:text-[#10b981] text-xs font-medium transition border border-gray-100 hover:border-[#10b981]/20">
@@ -338,7 +338,7 @@
 
         <div class="border-t border-gray-100 mt-8 pt-6 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 text-xs text-gray-400">
             <span class="max-w-xl leading-relaxed">© 2026 ООО «ИНГТЕХ» (ИНН 0600025663, ОГРН 1260600002860). Все права защищены. Платформа «МенеджерПлюс» является собственным программным продуктом ООО «ИНГТЕХ».</span>
-            
+
             <div class="flex flex-wrap gap-x-5 gap-y-2 text-gray-500">
                 <a href="{{ route('licence') }}" class="hover:text-[#10b981] transition">Лицензионное соглашение / Оферта</a>
                 <a href="{{ route('privacy') }}" class="hover:text-[#10b981] transition">Политика конфиденциальности</a>

@@ -196,28 +196,27 @@
     </div>
 </div>
 
-        <!-- Быстрые категории -->
-        <div class="flex items-center justify-center py-4 flex-wrap gap-2 mb-8">
-            <button @click="setCategoryFilter('')"
-                    :class="{
-                        'bg-gradient-to-br from-emerald-500 to-emerald-600 text-white border-transparent hover:shadow-[0_8px_30px_rgba(16,185,129,0.35)] hover:-translate-y-0.5 active:translate-y-0 active:shadow-none': !filters.category,
-                        'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700': filters.category
-                    }"
-                    class="px-4 py-2 rounded-lg font-medium transition-all duration-300 border">
-                Все категории
-            </button>
+       <!-- Быстрые категории -->
+<div class="flex items-center justify-center py-4 flex-wrap gap-2 mb-8">
+    <x-ui.button
+        variant="outline"
+        @click="setCategoryFilter('')"
+        ::class="!filters.category && '!bg-emerald-500 !text-white !border-emerald-500 hover:!bg-emerald-600 hover:!border-emerald-600'"
+        class="max-[500px]:!w-auto"
+    >
+        Все категории
+    </x-ui.button>
 
-                <template x-for="category in categoriesData" :key="category.id">
-                    <button @click="setCategoryFilter(category.id)"
-                            :class="{
-                                'bg-gradient-to-br from-emerald-500 to-emerald-600 text-white border-transparent hover:shadow-[0_8px_30px_rgba(16,185,129,0.35)] hover:-translate-y-0.5 active:translate-y-0 active:shadow-none': filters.category == category.id,
-                                'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700': filters.category != category.id
-                            }"
-                            class="px-4 py-2 rounded-lg font-medium transition-all duration-300 border"
-                            x-text="category.name">
-                    </button>
-                </template>
-            </div>
+    <template x-for="category in categoriesData" :key="category.id">
+        <x-ui.button
+            variant="outline"
+            @click="setCategoryFilter(category.id)"
+            ::class="filters.category == category.id && '!bg-emerald-500 !text-white !border-emerald-500 hover:!bg-emerald-600 hover:!border-emerald-600'"
+            class="max-[500px]:!w-auto"
+            x-text="category.name"
+        />
+    </template>
+</div>
 
         <!-- Галерея фотографий -->
         <div class="relative bg-transparent/20 backdrop-blur-md rounded-lg p-4">

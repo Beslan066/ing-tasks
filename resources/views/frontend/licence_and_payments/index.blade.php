@@ -283,10 +283,9 @@
                                 <li>✓ Полный набор инструментов</li>
                                 <li>✓ СМС-оповещения для руководителей о статусе задач</li>
                             </ul>
-                            <button onclick="openUpgradeModal()"
-                                    class="mt-5 w-full text-white font-medium py-2 rounded-lg bg-gradient-to-br from-emerald-500 to-emerald-600 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(16,185,129,0.35)] active:translate-y-0 active:shadow-none">
+                            <x-ui.button variant="primary" class="mt-5 w-full" onclick="openUpgradeModal()">
                                 Выбрать Премиум
-                            </button>
+                            </x-ui.button>
                         </div>
                     </div>
                 @else
@@ -320,10 +319,9 @@
                                 <li>✓ Полный набор инструментов</li>
                                 <li>✓ СМС-оповещения для руководителей о статусе задач</li>
                             </ul>
-                           <button onclick="openUpgradeModal()"
-                                    class="mt-5 w-full text-white font-medium py-2 rounded-lg bg-gradient-to-br from-emerald-500 to-emerald-600 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(16,185,129,0.35)] active:translate-y-0 active:shadow-none">
+                           <x-ui.button variant="primary" class="mt-5 w-full" onclick="openUpgradeModal()">
                                 Выбрать Премиум
-                            </button>
+                            </x-ui.button>
                         </div>
                     </div>
                 @endif

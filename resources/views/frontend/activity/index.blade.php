@@ -27,8 +27,8 @@
                         <div class="flex items-start space-x-4">
                             <!-- Иконка -->
                             <div class="flex-shrink-0">
-                                <div class="w-8 h-8 rounded-full flex items-center justify-center text-xl {{ $activity->getColorClass() }}">
-                                    {{ $activity->getIcon() }}
+                                <div class="w-10 h-10 rounded-xl ring-1 ring-inset flex items-center justify-center {{ $activity->getColorClass(true) }}">
+                                    {!! $activity->getIcon() !!}
                                 </div>
                             </div>
 
@@ -96,8 +96,8 @@
                         <div class="flex items-start space-x-4">
                             <!-- Иконка -->
                             <div class="flex-shrink-0">
-                                <div class="w-10 h-10 rounded-full flex items-center justify-center text-xl {{ $activity->getColorClass() }}">
-                                    {{ $activity->getIcon() }}
+                                <div class="w-10 h-10 rounded-xl ring-1 ring-inset flex items-center justify-center {{ $activity->getColorClass() }}">
+                                    {!! $activity->getIcon() !!}
                                 </div>
                             </div>
 

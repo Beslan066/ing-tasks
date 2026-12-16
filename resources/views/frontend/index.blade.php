@@ -3,54 +3,54 @@
 @section('content')
 
     <!-- ===== HERO ===== -->
-    <section class="relative overflow-hidden">
-        <div class="absolute inset-0 -z-10" style="background: radial-gradient(ellipse at 30% 20%, rgba(16, 185, 129, 0.06) 0%, transparent 60%), radial-gradient(ellipse at 70% 80%, rgba(16, 185, 129, 0.04) 0%, transparent 50%);"></div>
-        <div class="container-wide pt-16 pb-12 lg:pt-24 lg:pb-16">
-            <div class="grid lg:grid-cols-2 gap-12 items-center">
-                <div>
-                    <div class="inline-flex items-center gap-2 bg-[#ecfdf5] text-[#10b981] text-xs font-semibold px-4 py-1.5 rounded-full border border-[#a7f3d0]/60 mb-6">
-                        <span class="w-2 h-2 rounded-full" style="background: #10b981;"></span>
-                        Выведите свой менеджмент на новый уровень
-                    </div>
-                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-gray-900 leading-[1.1]">
-                        Современная система управления
-                        <span class="gradient-text-primary">командами</span> и
-                        <span class="gradient-text-primary">задачами</span>
-                    </h1>
-                    <p class="mt-6 text-lg text-gray-500 max-w-lg leading-relaxed">
-                        Agile-доски, корпоративный чат, аналитика и хранилище — всё в одном месте.
-                        Безопасное коробочное решение для больших проектов и бесплатная версия для начинающих.
-                    </p>
-                    <div class="mt-8 flex flex-wrap gap-4">
-                        <a href="#" class="btn-primary text-white px-8 py-3.5 rounded-xl font-semibold shadow-lg shadow-[#10b981]/25 flex items-center gap-2">
-                            <i data-lucide="rocket" class="w-5 h-5"></i>
-                            Начать бесплатно
-                        </a>
-                        <a href="#" class="btn-outline text-gray-600 px-8 py-3.5 rounded-xl font-semibold flex items-center gap-2">
-                            <i data-lucide="play-circle" class="w-5 h-5"></i>
-                            Смотреть демо
-                        </a>
-                    </div>
+   <section class="relative overflow-hidden">
+    <div class="absolute inset-0 -z-10" style="background: radial-gradient(ellipse at 30% 20%, rgba(16, 185, 129, 0.06) 0%, transparent 60%), radial-gradient(ellipse at 70% 80%, rgba(16, 185, 129, 0.04) 0%, transparent 50%);"></div>
+    <div class="container-wide pt-16 pb-12 lg:pt-24 lg:pb-16">
 
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+
+            <div class="lg:col-span-5">
+                <div class="inline-flex items-center gap-2 bg-[#ecfdf5] text-[#10b981] text-xs font-semibold px-4 py-1.5 rounded-full border border-[#a7f3d0]/60 mb-6">
+                    <span class="w-2 h-2 rounded-full" style="background: #10b981;"></span>
+                    Выведите свой менеджмент на новый уровень
                 </div>
-                <div class="relative">
-                    <div class="rounded-2xl p-3 bg-white border border-gray-200/80 shadow-xl shadow-gray-200/50">
-                        <!-- <div class="image-placeholder" style="min-height: 360px;"> -->
-                            <!-- <div class="placeholder-content">
-                                <i data-lucide="layout-dashboard"></i>
-                                <span>Скриншот вашей доски проектов</span>
-                            </div> -->
-                            <video class="w-full h-full object-cover rounded-xl" height="auto" playsinline loop autoplay muted>
-                            <source src="/FIRSTVIDEO2.1.mp4" type="video/mp4">
-                            </video>
-                        <!-- </div> -->
-                    </div>
-                    <div class="absolute -top-4 -right-4 w-24 h-24 rounded-full blur-3xl opacity-30 -z-10" style="background: #10b981;"></div>
-                    <div class="absolute -bottom-8 -left-8 w-32 h-32 rounded-full blur-3xl opacity-20 -z-10" style="background: #10b981;"></div>
+                <h1 class="text-4xl sm:text-5xl lg:text-[44px] xl:text-5xl font-bold tracking-tight text-gray-900 leading-[1.12]">
+                    Современная система управления
+                    <span class="gradient-text-primary">командами</span> и
+                    <span class="gradient-text-primary">задачами</span>
+                </h1>
+                <p class="mt-6 text-lg text-gray-500 max-w-lg leading-relaxed">
+                    Agile-доски, корпоративный чат, аналитика и хранилище — всё в одном месте.
+                    Безопасное коробочное решение для больших проектов и бесплатная версия для начинающих.
+                </p>
+                <div class="mt-8 flex flex-wrap gap-4">
+                    <a href="#" class="btn-primary text-white px-7 py-3.5 rounded-xl font-semibold shadow-lg shadow-[#10b981]/25 flex items-center gap-2">
+                        <i data-lucide="rocket" class="w-5 h-5"></i>
+                        Начать бесплатно
+                    </a>
+                    <a href="#" class="btn-outline text-gray-600 px-7 py-3.5 rounded-xl font-semibold flex items-center gap-2">
+                        <i data-lucide="play-circle" class="w-5 h-5"></i>
+                        Смотреть демо
+                    </a>
                 </div>
             </div>
+
+            <div class="relative lg:col-span-7 lg:-mr-10 xl:-mr-16">
+                <div class="rounded-2xl p-1.5 bg-white border border-gray-200/80 shadow-2xl shadow-gray-200/60">
+                    <div class="overflow-hidden rounded-xl">
+                        <video class="w-full h-auto block -my-[3%]" playsinline loop autoplay muted>
+                            <source src="/export.q.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                </div>
+                <div class="absolute -top-4 -right-4 w-24 h-24 rounded-full blur-3xl opacity-30 -z-10" style="background: #10b981;"></div>
+                <div class="absolute -bottom-8 -left-8 w-32 h-32 rounded-full blur-3xl opacity-20 -z-10" style="background: #10b981;"></div>
+            </div>
+
         </div>
-    </section>
+    </div>
+</section>
 
     <!-- ===== КЛИЕНТЫ (Единый стиль МИЛЛЕНИУМ) ===== -->
     <section class="border-y border-gray-100 bg-white overflow-hidden">
@@ -61,10 +61,10 @@
 
             <div class="marquee-wrapper marquee-mask relative w-full overflow-hidden py-2">
                 <div class="animate-marquee items-center">
-                    
+
                     <!-- ===== ПЕРВЫЙ НАБОР ===== -->
                     <div class="flex items-center gap-16 md:gap-24 pr-16 md:pr-24 shrink-0 text-gray-400">
-                        
+
                         <div class="text-xl md:text-2xl font-extrabold tracking-widest uppercase hover:text-gray-800 transition-colors duration-300 cursor-default select-none whitespace-nowrap">
                             ИД «СЕРДАЛО»
                         </div>
@@ -85,7 +85,7 @@
 
                     <!-- ===== ДУБЛИКАТ НАБОРА (для бесшовной прокрутки) ===== -->
                     <div class="flex items-center gap-16 md:gap-24 pr-16 md:pr-24 shrink-0 text-gray-400" aria-hidden="true">
-                        
+
                         <div class="text-xl md:text-2xl font-extrabold tracking-widest uppercase hover:text-gray-800 transition-colors duration-300 cursor-default select-none whitespace-nowrap">
                             ИД «СЕРДАЛО»
                         </div>

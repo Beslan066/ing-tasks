@@ -75,14 +75,14 @@
          class="hidden backdrop-blur-md bg-black/20 rounded-lg shadow-sm md:shadow-md mb-4 md:mb-6 transition-all duration-300">
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 p-2">
-            <div>
-                <label for="searchInput" class="block text-sm font-medium text-white mb-1">Поиск</label>
-                <input type="text" id="searchInput"
-                       placeholder="Поиск по имени или email..."
-                       value="{{ request('search') }}"
-                       class="w-full px-3 py-2 border-none rounded-lg text-sm md:text-base text-white placeholder:text-white/60 bg-white/10 focus:outline-none">
-            </div>
-
+    <x-form.input
+                name="searchInput"
+                label="Поиск"
+                placeholder="Поиск по имени или email..."
+                :required="false"
+                variant="dark"
+                value="{{ request('search') }}"
+            />
             <x-form.input-select
                 variant="dark"
                 id="departmentFilter"
@@ -116,27 +116,41 @@
 
         <!-- Дополнительные фильтры -->
         <div id="advancedFilters"
-             class="hidden mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 p-2">
-            <div>
-                <label for="dateFrom" class="block text-sm font-medium text-white mb-1">Дата регистрации от</label>
-                <input type="date" id="dateFrom"
-                       class="w-full px-3 py-2 border-none rounded-lg text-sm md:text-base text-white bg-white/10 focus:outline-none">
-            </div>
-            <div>
-                <label for="dateTo" class="block text-sm font-medium text-white mb-1">Дата регистрации до</label>
-                <input type="date" id="dateTo"
-                       class="w-full px-3 py-2 border-none rounded-lg text-sm md:text-base text-white bg-white/10 focus:outline-none">
-            </div>
-            <div>
-                <label for="completionMin" class="block text-sm font-medium text-white mb-1">Мин. % выполнения</label>
-                <input type="number" id="completionMin" min="0" max="100" placeholder="0"
-                       class="w-full px-3 py-2 border-none rounded-lg text-sm md:text-base text-white placeholder:text-white/60 bg-white/10 focus:outline-none">
-            </div>
-            <div>
-                <label for="completionMax" class="block text-sm font-medium text-white mb-1">Макс. % выполнения</label>
-                <input type="number" id="completionMax" min="0" max="100" placeholder="100"
-                       class="w-full px-3 py-2 border-none rounded-lg text-sm md:text-base text-white placeholder:text-white/60 bg-white/10 focus:outline-none">
-            </div>
+            class="hidden mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 p-2">
+
+            <x-form.input
+                name="dateFrom"
+                type="date"
+                label="Дата регистрации от"
+                variant="dark"
+            />
+
+            <x-form.input
+                name="dateTo"
+                type="date"
+                label="Дата регистрации до"
+                variant="dark"
+            />
+
+            <x-form.input
+                name="completionMin"
+                type="number"
+                label="Мин. % выполнения"
+                placeholder="0"
+                min="0"
+                max="100"
+                variant="dark"
+            />
+
+            <x-form.input
+                name="completionMax"
+                type="number"
+                label="Макс. % выполнения"
+                placeholder="100"
+                min="0"
+                max="100"
+                variant="dark"
+            />
         </div>
 
         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mt-4 px-2 pb-2">
@@ -153,7 +167,7 @@
                 <x-ui.button
                 type="button"
                 id="resetFilters"
-                variant="secondary"
+                variant="outline"
                  icon="fas fa-redo">
                     <span>Сбросить</span>
                 </x-ui.button>
@@ -161,7 +175,7 @@
                 <x-ui.button
                 type="button"
                 id="toggleAdvancedFilters"
-                variant="secondary"
+                variant="outline"
                 icon="fas fa-cog">
                     <span>Расширенные</span>
                    <i class="fas fa-chevron-down text-xs ml-1 transition-transform duration-300" id="advancedArrow"></i>
@@ -179,14 +193,21 @@
          class="hidden bg-white rounded-lg shadow-sm md:shadow-md mb-4 md:mb-6 transition-all duration-300">
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 p-2">
-            <div>
+            <!-- <div>
                 <label for="searchInput" class="block text-sm font-medium text-gray-700 mb-1">Поиск</label>
                 <input type="text" id="searchInput"
                        placeholder="Поиск по имени или email..."
                        value="{{ request('search') }}"
                        class="w-full px-3 py-2 border-2 border-gray-300 rounded-lg text-sm md:text-base focus:outline-none focus:border-green-400 focus:ring-4 focus:ring-green-100">
-            </div>
-
+            </div> -->
+ <x-form.input
+                name="searchInput"
+                label="Поиск"
+                placeholder="Поиск по имени или email..."
+                :required="false"
+                variant="light"
+                value="{{ request('search') }}"
+            />
             <x-form.input-select
                 variant="light"
                 id="departmentFilter"
@@ -216,28 +237,40 @@
         </div>
 
         <!-- Дополнительные фильтры -->
-        <div id="advancedFilters"
-             class="hidden mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 p-2">
-            <div>
-                <label for="dateFrom" class="block text-sm font-medium text-gray-700 mb-1">Дата регистрации от</label>
-                <input type="date" id="dateFrom"
-                       class="w-full px-3 py-2 border-2 border-gray-300 rounded-lg text-sm md:text-base focus:outline-none focus:border-green-400 focus:ring-4 focus:ring-green-100">
-            </div>
-            <div>
-                <label for="dateTo" class="block text-sm font-medium text-gray-700 mb-1">Дата регистрации до</label>
-                <input type="date" id="dateTo"
-                       class="w-full px-3 py-2 border-2 border-gray-300 rounded-lg text-sm md:text-base focus:outline-none focus:border-green-400 focus:ring-4 focus:ring-green-100">
-            </div>
-            <div>
-                <label for="completionMin" class="block text-sm font-medium text-gray-700 mb-1">Мин. % выполнения</label>
-                <input type="number" id="completionMin" min="0" max="100" placeholder="0"
-                       class="w-full px-3 py-2 border-2 border-gray-300 rounded-lg text-sm md:text-base focus:outline-none focus:border-green-400 focus:ring-4 focus:ring-green-100">
-            </div>
-            <div>
-                <label for="completionMax" class="block text-sm font-medium text-gray-700 mb-1">Макс. % выполнения</label>
-                <input type="number" id="completionMax" min="0" max="100" placeholder="100"
-                       class="w-full px-3 py-2 border-2 border-gray-300 rounded-lg text-sm md:text-base focus:outline-none focus:border-green-400 focus:ring-4 focus:ring-green-100">
-            </div>
+        <div id="advancedFilters" class="hidden mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 p-2">
+         <x-form.input
+                name="dateFrom"
+                type="date"
+                label="Дата регистрации от"
+                variant="light"
+            />
+
+            <x-form.input
+                name="dateTo"
+                type="date"
+                label="Дата регистрации до"
+                variant="light"
+            />
+
+            <x-form.input
+                name="completionMin"
+                type="number"
+                label="Мин. % выполнения"
+                placeholder="0"
+                min="0"
+                max="100"
+                variant="light"
+            />
+
+            <x-form.input
+                name="completionMax"
+                type="number"
+                label="Макс. % выполнения"
+                placeholder="100"
+                min="0"
+                max="100"
+                variant="light"
+            />
         </div>
 
         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mt-4 px-2 pb-2">
@@ -1620,7 +1653,7 @@
                                     <h5 class="font-semibold text-gray-900">${escapeHtml(task.name)}</h5>
                                     <span class="px-2 py-1 ${statusColors[task.status] || 'bg-gray-100'} rounded-full text-xs">${task.status}</span>
                                 </div>
-                            
+
                                 <div class="flex justify-between text-xs text-gray-500">
                                     <span>Создана: ${new Date(task.created_at).toLocaleDateString('ru-RU')}</span>
                                     ${task.deadline ? `<span>Дедлайн: ${new Date(task.deadline).toLocaleDateString('ru-RU')}</span>` : ''}

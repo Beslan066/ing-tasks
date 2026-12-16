@@ -1,6 +1,6 @@
 <div id="taskModal" class="fixed inset-0 bg-slate-900/40 flex items-center justify-center hidden z-50 backdrop-blur-sm max-[500px]:p-4">
-    <div class="bg-white modal-content rounded-[24px] w-full max-w-3xl max-h-[90vh] overflow-y-auto shadow-2xl shadow-slate-900/10
-            scrollbar-none [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden max-[500px]:w-[98%] max-[500px]:max-h-[85vh] transition-all duration-300">
+   <div class="bg-white modal-content rounded-[24px] w-full max-w-3xl min-[1280px]:max-[1799px]:max-w-4xl max-h-[90vh] overflow-y-auto shadow-2xl shadow-slate-900/10
+        scrollbar-none [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden max-[500px]:w-[98%] max-[500px]:max-h-[85vh] transition-all duration-300">
 
         <!-- Заголовок -->
         <div class="sticky top-0 z-10 bg-white/80 backdrop-blur-md border-b border-slate-100">
@@ -47,10 +47,10 @@
                 <label class="block text-slate-600 text-[13px] font-medium max-[500px]:text-[12px]">
                     Описание
                 </label>
-                
+
                 <!-- Скрытое поле для отправки данных в форме -->
                 <input type="hidden" name="description" id="descriptionInput">
-                
+
                 <!-- Контейнер редактора -->
                 <div id="editorWrapper" class="bg-slate-50/50 border border-slate-200 rounded-xl overflow-hidden transition-all duration-200 hover:border-slate-300 focus-within:bg-white focus-within:border-emerald-500 focus-within:ring-4 focus-within:ring-emerald-500/10">
                     <div id="taskDescriptionEditor" class="min-h-[140px] text-slate-700 text-sm"></div>

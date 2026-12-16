@@ -9,7 +9,6 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('styles')
-    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <link rel="shortcut icon" href="{{asset('img/favicon.ico')}}" type="image/x-icon">
@@ -30,55 +29,6 @@ frame-src https://meet.jit.si;
 media-src https://meet.jit.si https:;
 "> --}} -->
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        primary: {
-                            50: '#f0fdf4',
-                            100: '#dcfce7',
-                            500: '#22c55e',
-                            600: '#16a34a',
-                            700: '#15803d'
-                        },
-                        brown: {
-                            "50": "#fdf7f2",
-                            "100": "#f9eee5",
-                            "200": "#f2d9c5",
-                            "300": "#e7bd9a",
-                            "400": "#da9c6a",
-                            "500": "#c47c45",
-                            "600": "#a66238",
-                            "700": "#854e2e",
-                            "800": "#6a3e25",
-                            "900": "#3d2416",
-                        },
-                        sidebar: {
-                            bg: '#1a1f2e',
-                            text: '#94a3b8',
-                            active: '#ffffff',
-                            hover: '#2d3447'
-                        }
-                    },
-                    animation: {
-                        'slide-in': 'slideIn 0.3s ease-out',
-                        'pulse-glow': 'pulseGlow 2s infinite'
-                    },
-                    keyframes: {
-                        slideIn: {
-                            '0%': {transform: 'translateX(-20px)', opacity: '0'},
-                            '100%': {transform: 'translateX(0)', opacity: '1'}
-                        },
-                        pulseGlow: {
-                            '0%, 100%': {opacity: '1'},
-                            '50%': {opacity: '0.7'}
-                        }
-                    }
-                }
-            }
-        }
-    </script>
 
     <style>
         * {
