@@ -18,7 +18,7 @@
                 <span class="font-semibold text-gray-800">Преимущества Премиум:</span>
             </div>
             <ul class="text-sm text-gray-700 space-y-1 ml-6">
-                <li><i class="fas fa-check-circle text-green-500 mr-2"></i> 1 ТБ хранилища</li>
+                <li><i class="fas fa-check-circle text-green-500 mr-2"></i> 25 ГБ хранилища</li>
                 <li><i class="fas fa-check-circle text-green-500 mr-2"></i> Файлы до 1 ГБ</li>
                 <li><i class="fas fa-check-circle text-green-500 mr-2"></i> Мессенджер</li>
                 <li><i class="fas fa-check-circle text-green-500 mr-2"></i> СМС-оповещение о задачах для руководителей</li>

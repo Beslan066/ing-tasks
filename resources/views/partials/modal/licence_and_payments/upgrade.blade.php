@@ -24,7 +24,7 @@
                 <!-- Что входит -->
                 <ul class="space-y-2 text-[13px] text-slate-600">
                     <li class="flex items-center gap-2.5"><i class="fas fa-check text-emerald-500 text-[11px]"></i>До 15 пользователей</li>
-                    <li class="flex items-center gap-2.5"><i class="fas fa-check text-emerald-500 text-[11px]"></i>1 ТБ хранилища</li>
+                    <li class="flex items-center gap-2.5"><i class="fas fa-check text-emerald-500 text-[11px]"></i>25 ГБ хранилища</li>
                     <li class="flex items-center gap-2.5"><i class="fas fa-check text-emerald-500 text-[11px]"></i>Все расширенные возможности</li>
                 </ul>
 
