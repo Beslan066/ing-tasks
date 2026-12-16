@@ -142,4 +142,31 @@ class Activity extends Model
 
         return $created->format('d.m.Y H:i');
     }
+
+        protected static function booted(): void
+    {
+        static::created(function (Activity $activity) {
+            try {
+                $company = $activity->company;
+
+                if (!$company || $company->license_type !== 'premium') {
+                    return;
+                }
+
+                $recipients = $company->users()
+                    ->where('is_active', true)
+                    ->where('activity_email_notifications', true)
+                    ->get()
+                    ->filter(fn (User $user) => $user->isManager());
+
+                foreach ($recipients as $recipient) {
+                    \Illuminate\Support\Facades\Mail::to($recipient->email)
+                        ->send(new \App\Mail\ActivityNotificationMail($activity, $recipient));
+                }
+            } catch (\Throwable $e) {
+                \Log::error('ActivityMail failed: ' . $e->getMessage());
+            }
+        });
+    }
+
 }

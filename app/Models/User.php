@@ -67,28 +67,7 @@ class User extends Authenticatable implements MustVerifyEmail
             'activity_email_notifications' => 'boolean'
         ];
     }
-    protected static function booted(): void
-    {
-        static::created(function (Activity $activity) {
-            $company = $activity->company;
 
-            if (!$company || $company->license_type !== 'premium') {
-                return;
-            }
-
-            $recipients = $company->users()
-                ->where('is_active', true)
-                ->where('activity_email_notifications', true)
-                ->where('id', '!=', $activity->user_id)
-                ->get()
-                ->filter(fn (User $user) => $user->isManager());
-
-            foreach ($recipients as $recipient) {
-                \Illuminate\Support\Facades\Mail::to($recipient->email)
-                    ->send(new \App\Mail\ActivityNotificationMail($activity, $recipient));
-            }
-        });
-    }
 
     // === СВЯЗИ ===
 
