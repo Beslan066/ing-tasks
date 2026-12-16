@@ -514,21 +514,25 @@
                     <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mt-3">
                         Оставьте <span class="gradient-text-primary">заявку</span>
                     </h2>
-                    <form class="mt-8 space-y-4">
+                    <form class="mt-8 space-y-4" action="{{route('support.send')}}" method="POST" >
+                        @csrf
                         <div>
-                            <input type="text" placeholder="Ваше ФИО" class="w-full px-5 py-3.5 rounded-xl border border-gray-200 bg-white focus:border-[#10b981] focus:ring-2 focus:ring-[#10b981]/20 outline-none transition text-gray-800 placeholder:text-gray-400" />
+                            <input type="text" placeholder="Ваше ФИО" name="name" required class="w-full px-5 py-3.5 rounded-xl border border-gray-200 bg-white focus:border-[#10b981] focus:ring-2 focus:ring-[#10b981]/20 outline-none transition text-gray-800 placeholder:text-gray-400" />
                         </div>
                         <div class="grid sm:grid-cols-2 gap-4">
-                            <input type="email" placeholder="Email" class="px-5 py-3.5 rounded-xl border border-gray-200 bg-white focus:border-[#10b981] focus:ring-2 focus:ring-[#10b981]/20 outline-none transition text-gray-800 placeholder:text-gray-400" />
-                            <input type="tel" placeholder="Номер телефона" class="px-5 py-3.5 rounded-xl border border-gray-200 bg-white focus:border-[#10b981] focus:ring-2 focus:ring-[#10b981]/20 outline-none transition text-gray-800 placeholder:text-gray-400" />
+                            <input type="email" placeholder="Email" name="email" class="px-5 py-3.5 rounded-xl border border-gray-200 bg-white focus:border-[#10b981] focus:ring-2 focus:ring-[#10b981]/20 outline-none transition text-gray-800 placeholder:text-gray-400" />
+                            <input type="tel" placeholder="Номер телефона" name="phone" class="px-5 py-3.5 rounded-xl border border-gray-200 bg-white focus:border-[#10b981] focus:ring-2 focus:ring-[#10b981]/20 outline-none transition text-gray-800 placeholder:text-gray-400" />
+                        </div>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <input type="text" placeholder="Тема обращения" name="subject" class="px-5 py-3.5 rounded-xl border border-gray-200 bg-white focus:border-[#10b981] focus:ring-2 focus:ring-[#10b981]/20 outline-none transition text-gray-800 placeholder:text-gray-400" />
                         </div>
                         <div>
-                            <textarea placeholder="Сообщение" rows="4" class="w-full px-5 py-3.5 rounded-xl border border-gray-200 bg-white focus:border-[#10b981] focus:ring-2 focus:ring-[#10b981]/20 outline-none transition text-gray-800 placeholder:text-gray-400 resize-none"></textarea>
+                            <textarea placeholder="Сообщение" name="message" rows="4" class="w-full px-5 py-3.5 rounded-xl border border-gray-200 bg-white focus:border-[#10b981] focus:ring-2 focus:ring-[#10b981]/20 outline-none transition text-gray-800 placeholder:text-gray-400 resize-none"></textarea>
                         </div>
                         <div class="flex flex-wrap items-center gap-4">
                             <label class="flex items-center gap-2 text-sm text-gray-500 cursor-pointer">
-                                <input type="checkbox" class="w-4 h-4 rounded border-gray-300 text-[#10b981] focus:ring-[#10b981]" checked />
-                                Согласен с условиями использования
+                                <input type="checkbox" class="w-4 h-4 rounded border-gray-300 text-[#10b981] focus:ring-[#10b981]" />
+                                Согласен с <a href="{{route('terms')}}">условиями использования</a> и <a href="{{route('privacy')}}">обработкой персональных данных</a>
                             </label>
                             <button type="submit" class="btn-primary text-white px-8 py-3.5 rounded-xl font-semibold shadow-lg shadow-[#10b981]/25 flex items-center gap-2 ml-auto">
                                 Отправить

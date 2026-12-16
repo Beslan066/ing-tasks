@@ -42,6 +42,7 @@ class SupportController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255',
+            'phone' => 'nullable',
             'subject' => 'required|string|max:255|min:3',
             'message' => 'required|string|min:10|max:5000',
             'attachment' => 'nullable|file|max:10240'
@@ -65,6 +66,7 @@ class SupportController extends Controller
         $ticket = SupportTicket::create([
             'name' => strip_tags($validated['name']),
             'email' => strip_tags($validated['email']),
+            'phone' => strip_tags($validated['phone']),
             'subject' => strip_tags($validated['subject']),
             'message' => strip_tags($validated['message']),
             'attachment_path' => $attachmentPath,
@@ -79,6 +81,7 @@ class SupportController extends Controller
         $ticketData = [
             'name' => $validated['name'],
             'email' => $validated['email'],
+            'phone' => $validated['phone'],
             'subject' => $validated['subject'],
             'message' => $validated['message'],
             'attachment_original_name' => $attachmentOriginalName,

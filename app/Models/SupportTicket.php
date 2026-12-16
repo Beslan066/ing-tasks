@@ -12,6 +12,7 @@ class SupportTicket extends Model
     protected $fillable = [
         'name',
         'email',
+        'phone',
         'subject',
         'message',
         'attachment_path',
