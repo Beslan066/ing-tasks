@@ -366,7 +366,7 @@
                 </div>
 
                 {{-- Форма добавления комментария --}}
-                @if(true)
+                @if(isset($canComment) && $canComment)
                     <div class="p-4 bg-white border-t border-slate-200">
                         <div class="relative">
                             <textarea id="commentInput"
