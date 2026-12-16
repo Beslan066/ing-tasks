@@ -75,13 +75,9 @@
                                 <p class="font-semibold text-gray-900 text-xs mb-1">Базовый (Basic)</p>
                                 <span class="text-xs text-gray-500">Диск: 2 ГБ<br>Файл до: 100 МБ</span>
                             </div>
-                            <div class="p-4 bg-gray-50 rounded-xl border border-gray-100">
-                                <p class="font-semibold text-gray-900 text-xs mb-1">Оптимальный (Optimal)</p>
-                                <span class="text-xs text-gray-500">Диск: 50 ГБ<br>Файл до: 500 МБ</span>
-                            </div>
                             <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-100">
                                 <p class="font-semibold text-emerald-900 text-xs mb-1">Премиум (Premium)</p>
-                                <span class="text-xs text-emerald-700">Диск: 1000 ГБ<br>Файл до: 1 ГБ</span>
+                                <span class="text-xs text-emerald-700">Диск: 25 ГБ<br>Файл до: 1 ГБ</span>
                             </div>
                         </div>
                         <p>3.2. При превышении установленного лимита дискового пространства возможность загрузки новых файлов автоматически приостанавливается до момента очистки хранилища либо перехода на Тариф с большим объёмом памяти.</p>

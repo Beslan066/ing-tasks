@@ -102,14 +102,12 @@
                         @csrf
                         @php
                             $maxFileSizeBytes = match($company->license_type) {
-                                'basic' => 104857600,
-                                'optimal' => 524288000,
-                                'premium' => 1073741824,
+                                'basic' => 2147483648,
+                                'premium' => 26843545600,
                                 default => 104857600
                             };
                             $maxFileSizeFormatted = match($company->license_type) {
                                 'basic' => '100 MB',
-                                'optimal' => '500 MB',
                                 'premium' => '1 GB',
                                 default => '100 MB'
                             };

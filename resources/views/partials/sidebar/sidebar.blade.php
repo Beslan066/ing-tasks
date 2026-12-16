@@ -18,13 +18,11 @@ $licenseType = $storageUsage ? $storageUsage->license_type : ($company->license_
 // Определяем иконку и цвет для типа подписки
 $licenseIcon = match($licenseType) {
 'premium' => 'fa-crown',
-'optimal' => 'fa-star',
 default => 'fa-check-circle'
 };
 
 $licenseColor = match($licenseType) {
 'premium' => 'text-yellow-500',
-'optimal' => 'text-blue-500',
 default => 'text-gray-500'
 };
 

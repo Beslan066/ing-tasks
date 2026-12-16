@@ -12,6 +12,8 @@ use App\Http\Controllers\Frontend\EmailTemplateController;
 use App\Http\Controllers\Frontend\LicenceAndPaymentController;
 use App\Http\Controllers\Frontend\PersonalEmailController;
 use App\Http\Controllers\Frontend\TeamController;
+use App\Http\Controllers\Frontend\AnalyticsController;
+
 use App\Http\Controllers\Frontend\UserController;
 use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\ProfileController;
@@ -299,6 +301,10 @@ Route::middleware(['auth', 'verified', 'trackUserActivity', 'require.company'])-
         Route::post('/files/upload-ajax', [FileStorageController::class, 'uploadAjax'])->name('files.upload.ajax');
     });
 
+    Route::prefix('analytics')->name('analytics.')->group(function () {
+        Route::get('/', [AnalyticsController::class, 'index'])->name('index');
+        
+    });
     Route::prefix('events')->name('events.')->group(function () {
         Route::get('/', [EventController::class, 'index'])->name('index');
         Route::post('/', [EventController::class, 'store'])->name('store');

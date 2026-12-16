@@ -1,203 +1,250 @@
 @extends('layouts.app')
 
 @section('content')
-    @php
-        $backgroundEnabled = auth()->check() && auth()->user()->background_enabled;
-        $backgroundImage = auth()->check() ? auth()->user()->background_image : null;
-    @endphp
-        <!-- !!!class="w-[calc(100% - 250px)]" -->
-    <div>
-        <!-- Заголовок -->
-        <div
-            class="flex justify-between items-center mb-6 max-[800px]:flex-col max-[800px]:items-baseline max-[800px]:space-y-4">
-            <div>
-                @if($backgroundEnabled && $backgroundImage)
-                    <h2 class="text-3xl font-bold text-white">Лента событий</h2>
-                @else
-                    <h2 class="text-3xl font-bold text-[#16a34a]">Лента событий</h2>
-                @endif
-            </div>
+@php
+    $hasBg = auth()->check() && auth()->user()->background_enabled && auth()->user()->background_image;
 
+    $titleClass = $hasBg ? 'text-white drop-shadow-md' : 'text-[#16a34a]';
+    $subtitleClass = $hasBg ? 'text-white/80 drop-shadow-sm' : 'text-gray-500';
+    $selectClass = $hasBg
+        ? 'bg-black/35 backdrop-blur-md border-white/20 text-white focus:border-white/50 shadow-sm'
+        : 'bg-white border-gray-200 text-gray-700 focus:border-[#16a34a]';
+
+    $actionLabels = [
+        'task_created'   => ['label' => 'Создание',    'light' => 'bg-emerald-50 text-emerald-700 border-emerald-200/70', 'dark' => 'bg-emerald-500/25 text-emerald-200 border-emerald-400/30'],
+        'status_changed' => ['label' => 'Статус',      'light' => 'bg-blue-50 text-blue-700 border-blue-200/70',         'dark' => 'bg-blue-500/25 text-blue-200 border-blue-400/30'],
+        'task_assigned'  => ['label' => 'Назначение',  'light' => 'bg-violet-50 text-violet-700 border-violet-200/70',   'dark' => 'bg-violet-500/25 text-violet-200 border-violet-400/30'],
+        'task_deleted'   => ['label' => 'Удаление',    'light' => 'bg-red-50 text-red-700 border-red-200/70',            'dark' => 'bg-red-500/25 text-red-200 border-red-400/30'],
+        'task_rejected'  => ['label' => 'Отклонено',   'light' => 'bg-amber-50 text-amber-700 border-amber-200/70',      'dark' => 'bg-amber-500/25 text-amber-200 border-amber-400/30'],
+        'file_uploaded'  => ['label' => 'Файл',        'light' => 'bg-gray-100 text-gray-700 border-gray-200',           'dark' => 'bg-white/15 text-white border-white/25'],
+        'user_removed'   => ['label' => 'Команда',     'light' => 'bg-rose-50 text-rose-700 border-rose-200/70',         'dark' => 'bg-rose-500/25 text-rose-200 border-rose-400/30'],
+        'member_removed' => ['label' => 'Команда',     'light' => 'bg-rose-50 text-rose-700 border-rose-200/70',         'dark' => 'bg-rose-500/25 text-rose-200 border-rose-400/30'],
+        'user_joined'    => ['label' => 'Команда',     'light' => 'bg-teal-50 text-teal-700 border-teal-200/70',         'dark' => 'bg-teal-500/25 text-teal-200 border-teal-400/30'],
+        'member_joined'  => ['label' => 'Команда',     'light' => 'bg-teal-50 text-teal-700 border-teal-200/70',         'dark' => 'bg-teal-500/25 text-teal-200 border-teal-400/30'],
+        'user_invited'   => ['label' => 'Приглашение', 'light' => 'bg-indigo-50 text-indigo-700 border-indigo-200/70',   'dark' => 'bg-indigo-500/25 text-indigo-200 border-indigo-400/30'],
+        'member_invited' => ['label' => 'Приглашение', 'light' => 'bg-indigo-50 text-indigo-700 border-indigo-200/70',   'dark' => 'bg-indigo-500/25 text-indigo-200 border-indigo-400/30'],
+    ];
+
+    $groupedActivities = $activities->getCollection()->groupBy(function ($item) {
+        return \Carbon\Carbon::parse($item->created_at)->format('Y-m-d');
+    });
+@endphp
+
+<div class="w-full pb-8">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+        <div>
+            <h2 class="text-2xl sm:text-3xl font-bold {{ $titleClass }}">Лента событий</h2>
+            <p class="text-sm mt-1 {{ $subtitleClass }}">История изменений и действий в компании</p>
         </div>
-        <!-- Лента событий -->
-        @if($backgroundImage && $backgroundEnabled)
-            <div class="space-y-3">
-                @forelse($activities as $activity)
-                    <div class="bg-transparent/10 rounded-xl shadow-sm border-none p-4 hover:shadow-md transition-all duration-200 mb-2">
-                        <div class="flex items-start space-x-4">
-                            <!-- Иконка -->
-                            <div class="flex-shrink-0">
-                                <div class="w-10 h-10 rounded-xl ring-1 ring-inset flex items-center justify-center {{ $activity->getColorClass(true) }}">
-                                    {!! $activity->getIcon() !!}
-                                </div>
-                            </div>
 
-                            <!-- Контент -->
-                            <div class="flex-1 min-w-0">
-                                <div class="text-white text-sm md:text-base">
-                                    {!! $activity->description !!}
-                                </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+            <select id="action-filter" class="text-sm rounded-lg border pl-3 pr-8 py-2 outline-none transition-colors cursor-pointer {{ $selectClass }}">
+                <option class="bg-gray-900 text-white" value="all" {{ request('action', 'all') === 'all' ? 'selected' : '' }}>Все события</option>
+                <option class="bg-gray-900 text-white" value="task_created" {{ request('action') === 'task_created' ? 'selected' : '' }}>Создание задач</option>
+                <option class="bg-gray-900 text-white" value="status_changed" {{ request('action') === 'status_changed' ? 'selected' : '' }}>Смена статусов</option>
+                <option class="bg-gray-900 text-white" value="task_assigned" {{ request('action') === 'task_assigned' ? 'selected' : '' }}>Назначения</option>
+                <option class="bg-gray-900 text-white" value="task_deleted" {{ request('action') === 'task_deleted' ? 'selected' : '' }}>Удаление</option>
+            </select>
 
-                                <!-- Дополнительная информация для разных типов событий -->
-                                @if($activity->action === 'task_assigned' && isset($activity->properties['assigned_to_name']))
-                                    <div class="mt-1 text-xs text-gray-500">
-                                        Исполнитель: {{ $activity->properties['assigned_to_name'] }}
-                                    </div>
-                                @endif
+            @if(isset($users) && $users->count() > 0)
+                <select id="user-filter" class="text-sm rounded-lg border pl-3 pr-8 py-2 outline-none transition-colors cursor-pointer {{ $selectClass }}">
+                    <option class="bg-gray-900 text-white" value="">Все сотрудники</option>
+                    @foreach($users as $user)
+                        <option class="bg-gray-900 text-white" value="{{ $user->id }}" {{ (string) request('user_id') === (string) $user->id ? 'selected' : '' }}>{{ $user->name }}</option>
+                    @endforeach
+                </select>
+            @endif
 
-                                @if($activity->action === 'task_rejected' && isset($activity->properties['reason']))
-                                    <div class="mt-1 text-xs text-gray-500">
-                                        Причина: {{ $activity->properties['reason'] }}
-                                    </div>
-                                @endif
-
-                                @if($activity->action === 'file_uploaded' && isset($activity->properties['file_name']))
-                                    <div class="mt-1 text-xs text-gray-500">
-                                        Файл: {{ $activity->properties['file_name'] }}
-                                    </div>
-                                @endif
-
-                                <!-- Мета информация -->
-                                <div class="mt-2 flex flex-wrap items-center gap-3 text-xs text-gray-400">
-                            <span class="flex items-center gap-1">
-                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                                </svg>
-                                {{ $activity->getFormattedDate() }}
-                            </span>
-
-                                    @if($activity->user)
-                                        <span class="flex items-center gap-1">
-                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
-                                    </svg>
-                                    {{ $activity->user->name }}
-                                </span>
-                                    @endif
-
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                @empty
-                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-12 text-center text-gray-500">
-                        <svg class="w-16 h-16 mx-auto text-gray-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
-                        </svg>
-                        <p class="text-lg">Пока нет событий</p>
-                        <p class="text-sm mt-1">Новые события будут появляться здесь по мере активности в системе</p>
-                    </div>
-                @endforelse
-            </div>
-        @else
-            <div class="space-y-3">
-                @forelse($activities as $activity)
-                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-4 hover:shadow-md transition-all duration-200">
-                        <div class="flex items-start space-x-4">
-                            <!-- Иконка -->
-                            <div class="flex-shrink-0">
-                                <div class="w-10 h-10 rounded-xl ring-1 ring-inset flex items-center justify-center {{ $activity->getColorClass() }}">
-                                    {!! $activity->getIcon() !!}
-                                </div>
-                            </div>
-
-                            <!-- Контент -->
-                            <div class="flex-1 min-w-0">
-                                <div class="text-gray-800 text-sm md:text-base">
-                                    {!! $activity->description !!}
-                                </div>
-
-                                <!-- Дополнительная информация для разных типов событий -->
-                                @if($activity->action === 'task_assigned' && isset($activity->properties['assigned_to_name']))
-                                    <div class="mt-1 text-xs text-gray-500">
-                                        Исполнитель: {{ $activity->properties['assigned_to_name'] }}
-                                    </div>
-                                @endif
-
-                                @if($activity->action === 'task_rejected' && isset($activity->properties['reason']))
-                                    <div class="mt-1 text-xs text-gray-500">
-                                        Причина: {{ $activity->properties['reason'] }}
-                                    </div>
-                                @endif
-
-                                @if($activity->action === 'file_uploaded' && isset($activity->properties['file_name']))
-                                    <div class="mt-1 text-xs text-gray-500">
-                                        Файл: {{ $activity->properties['file_name'] }}
-                                    </div>
-                                @endif
-
-                                <!-- Мета информация -->
-                                <div class="mt-2 flex flex-wrap items-center gap-3 text-xs text-gray-400">
-                            <span class="flex items-center gap-1">
-                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                                </svg>
-                                {{ $activity->getFormattedDate() }}
-                            </span>
-
-                                    @if($activity->user)
-                                        <span class="flex items-center gap-1">
-                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
-                                    </svg>
-                                    {{ $activity->user->name }}
-                                </span>
-                                    @endif
-
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                @empty
-                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-12 text-center text-gray-500">
-                        <svg class="w-16 h-16 mx-auto text-gray-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
-                        </svg>
-                        <p class="text-lg">Пока нет событий</p>
-                        <p class="text-sm mt-1">Новые события будут появляться здесь по мере активности в системе</p>
-                    </div>
-                @endforelse
-            </div>
-        @endif
-
-        <!-- Пагинация -->
-        @if($activities->hasPages())
-            <div class="mt-8">
-                {{ $activities->withQueryString()->links() }}
-            </div>
-        @endif
+            @if(request()->hasAny(['action', 'user_id']) && (request('action') !== 'all' || request('user_id')))
+                <button type="button" onclick="resetFilters()" class="text-sm px-3 py-2 rounded-lg border transition-colors cursor-pointer {{ $hasBg ? 'bg-black/35 backdrop-blur-md border-white/20 text-white hover:bg-black/50' : 'border-gray-200 bg-white text-gray-600 hover:bg-gray-50' }}">
+                    Сбросить
+                </button>
+            @endif
+        </div>
     </div>
+        @if($hasBg)
+        <div class="space-y-6">
+            @forelse($groupedActivities as $date => $dayActivities)
+                @php
+                    $carbonDate = \Carbon\Carbon::parse($date)->locale('ru');
+                    $dayTitle = $carbonDate->isToday()
+                        ? 'Сегодня, ' . $carbonDate->translatedFormat('j F')
+                        : ($carbonDate->isYesterday() ? 'Вчера, ' . $carbonDate->translatedFormat('j F') : $carbonDate->translatedFormat('j F Y'));
+                @endphp
 
+                <div>
+                    <div class="flex items-center gap-3 mb-2.5">
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-black/40 backdrop-blur-md text-white/90 border border-white/15 shadow-sm">
+                            {{ $dayTitle }}
+                        </span>
+                        <div class="h-px flex-1 bg-white/15"></div>
+                    </div>
 
+                    <div class="space-y-2">
+                        @foreach($dayActivities as $activity)
+                            @php $badgeInfo = $actionLabels[$activity->action] ?? null; @endphp
+
+                            <div class="px-4 py-3 rounded-xl bg-black/30 hover:bg-black/45 backdrop-blur-md border border-white/15 transition-all duration-150 flex items-start sm:items-center justify-between gap-4 shadow-sm">
+                                <div class="flex items-start sm:items-center gap-3.5 min-w-0 flex-1">
+                                    <div class="flex-shrink-0">
+                                        <div class="w-9 h-9 rounded-lg ring-1 ring-inset flex items-center justify-center {{ $activity->getColorClass(true) }}">
+                                            {!! $activity->getIcon() !!}
+                                        </div>
+                                    </div>
+
+                                    <div class="min-w-0 flex-1">
+                                        <div class="text-sm text-white leading-snug drop-shadow-xs">
+                                            {!! $activity->description !!}
+                                        </div>
+
+                                        <div class="flex flex-wrap items-center gap-2 mt-1 empty:hidden">
+                                            @if($activity->action === 'task_assigned' && isset($activity->properties['assigned_to_name']))
+                                                <span class="inline-flex items-center gap-1.5 text-xs px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-200 border border-emerald-400/25">
+                                                    Исполнитель: <strong class="font-medium">{{ $activity->properties['assigned_to_name'] }}</strong>
+                                                </span>
+                                            @endif
+                                            @if($activity->action === 'task_rejected' && isset($activity->properties['reason']))
+                                                <span class="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded bg-red-500/20 text-red-200 border border-red-400/25">
+                                                    Причина: {{ $activity->properties['reason'] }}
+                                                </span>
+                                            @endif
+                                            @if($activity->action === 'file_uploaded' && isset($activity->properties['file_name']))
+                                                <span class="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded bg-white/15 text-white border border-white/20">
+                                                    Файл: {{ $activity->properties['file_name'] }}
+                                                </span>
+                                            @endif
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center gap-3 flex-shrink-0 pl-12 sm:pl-0">
+                                    @if($badgeInfo)
+                                        <button type="button" onclick="filterByAction('{{ $activity->action }}')" class="hidden md:inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium border transition-opacity hover:opacity-80 cursor-pointer {{ $badgeInfo['dark'] }}">
+                                            {{ $badgeInfo['label'] }}
+                                        </button>
+                                    @endif
+                                    <span class="text-xs tabular-nums text-white/75 whitespace-nowrap">
+                                        {{ \Carbon\Carbon::parse($activity->created_at)->format('H:i') }}
+                                    </span>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            @empty
+                <div class="py-16 px-6 rounded-xl bg-black/30 backdrop-blur-md border border-white/15 text-center">
+                    <p class="text-base font-medium text-white">Пока нет событий</p>
+                    <p class="text-sm mt-1 text-white/75">Новые события будут появляться здесь по мере активности в системе</p>
+                </div>
+            @endforelse
+        </div>
+
+    @else
+        <div class="w-full rounded-xl overflow-hidden bg-white border border-gray-200/90 shadow-sm">
+            @forelse($groupedActivities as $date => $dayActivities)
+                @php
+                    $carbonDate = \Carbon\Carbon::parse($date)->locale('ru');
+                    $dayTitle = $carbonDate->isToday()
+                        ? 'Сегодня, ' . $carbonDate->translatedFormat('j F')
+                        : ($carbonDate->isYesterday() ? 'Вчера, ' . $carbonDate->translatedFormat('j F') : $carbonDate->translatedFormat('j F Y'));
+                @endphp
+
+                <div class="px-5 py-2.5 flex items-center justify-between text-xs font-medium bg-gray-50/90 text-gray-500 border-b border-gray-200/80 {{ !$loop->first ? 'border-t border-gray-200/80' : '' }}">
+                    <span>{{ $dayTitle }}</span>
+                    <span class="text-gray-400">Событий: {{ $dayActivities->count() }}</span>
+                </div>
+
+                <div class="divide-y divide-gray-100">
+                    @foreach($dayActivities as $activity)
+                        @php $badgeInfo = $actionLabels[$activity->action] ?? null; @endphp
+
+                        <div class="px-5 py-3.5 transition-colors duration-150 flex items-start sm:items-center justify-between gap-4 hover:bg-gray-50/80">
+                            <div class="flex items-start sm:items-center gap-3.5 min-w-0 flex-1">
+                                <div class="flex-shrink-0">
+                                    <div class="w-9 h-9 rounded-lg ring-1 ring-inset flex items-center justify-center {{ $activity->getColorClass(false) }}">
+                                        {!! $activity->getIcon() !!}
+                                    </div>
+                                </div>
+
+                                <div class="min-w-0 flex-1">
+                                    <div class="text-sm text-gray-800 leading-snug">
+                                        {!! $activity->description !!}
+                                    </div>
+
+                                    <div class="flex flex-wrap items-center gap-2 mt-1 empty:hidden">
+                                        @if($activity->action === 'task_assigned' && isset($activity->properties['assigned_to_name']))
+                                            <span class="inline-flex items-center gap-1.5 text-xs px-2 py-0.5 rounded bg-green-50 text-[#16a34a] border border-green-200/70">
+                                                Исполнитель: <strong class="font-medium">{{ $activity->properties['assigned_to_name'] }}</strong>
+                                            </span>
+                                        @endif
+                                        @if($activity->action === 'task_rejected' && isset($activity->properties['reason']))
+                                            <span class="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded bg-red-50 text-red-600 border border-red-200/70">
+                                                Причина: {{ $activity->properties['reason'] }}
+                                            </span>
+                                        @endif
+                                        @if($activity->action === 'file_uploaded' && isset($activity->properties['file_name']))
+                                            <span class="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded bg-gray-100 text-gray-700">
+                                                Файл: {{ $activity->properties['file_name'] }}
+                                            </span>
+                                        @endif
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-3.5 flex-shrink-0 pl-12 sm:pl-0">
+                                @if($badgeInfo)
+                                    <button type="button" onclick="filterByAction('{{ $activity->action }}')" class="hidden md:inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium border transition-opacity hover:opacity-80 cursor-pointer {{ $badgeInfo['light'] }}">
+                                        {{ $badgeInfo['label'] }}
+                                    </button>
+                                @endif
+                                <span class="text-xs tabular-nums text-gray-400 whitespace-nowrap">
+                                    {{ \Carbon\Carbon::parse($activity->created_at)->format('H:i') }}
+                                </span>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            @empty
+                <div class="py-16 px-6 text-center">
+                    <p class="text-base font-medium text-gray-800">Пока нет событий</p>
+                    <p class="text-sm mt-1 text-gray-400">Новые события будут появляться здесь по мере активности в системе</p>
+                </div>
+            @endforelse
+        </div>
+    @endif
+
+    @if($activities->hasPages())
+        <div class="mt-6">
+            {{ $activities->withQueryString()->links() }}
+        </div>
+    @endif
+</div>
 @endsection
 
-
-
-
 @push('scripts')
-    <script>
-        function updateFilters() {
-            const action = document.getElementById('action-filter').value;
-            const userId = document.getElementById('user-filter').value;
-
-            let url = '{{ route("activity.index") }}';
-            const params = new URLSearchParams();
-
-            if (action && action !== 'all') params.append('action', action);
-            if (userId) params.append('user_id', userId);
-
-            if (params.toString()) {
-                url += '?' + params.toString();
-            }
-
-            window.location.href = url;
-        }
-
-        function resetFilters() {
-            window.location.href = '{{ route("activity.index") }}';
-        }
-
-        document.getElementById('action-filter').addEventListener('change', updateFilters);
-        document.getElementById('user-filter').addEventListener('change', updateFilters);
-    </script>
+<script>
+function updateFilters() {
+    const actionEl = document.getElementById('action-filter');
+    const userEl = document.getElementById('user-filter');
+    const action = actionEl ? actionEl.value : null;
+    const userId = userEl ? userEl.value : null;
+    let url = '{{ route("activity.index") }}';
+    const params = new URLSearchParams();
+    if (action && action !== 'all') params.append('action', action);
+    if (userId) params.append('user_id', userId);
+    if (params.toString()) url += '?' + params.toString();
+    window.location.href = url;
+}
+function filterByAction(action) {
+    const url = new URL(window.location.href);
+    url.searchParams.set('action', action);
+    url.searchParams.delete('page');
+    window.location.href = url.toString();
+}
+function resetFilters() {
+    window.location.href = '{{ route("activity.index") }}';
+}
+document.getElementById('action-filter')?.addEventListener('change', updateFilters);
+document.getElementById('user-filter')?.addEventListener('change', updateFilters);
+</script>
 @endpush

@@ -16,13 +16,11 @@ use Illuminate\Validation\ValidationException;
 class FileStorageController extends Controller
 {
     // Константы с лимитами хранения (в байтах)
-    const BASIC_LIMIT = 1073741824;      // 1GB
-    const OPTIMAL_LIMIT = 107374182400;  // 100GB
-    const PREMIUM_LIMIT = 1073741824000; // 1000GB (1TB)
+    const BASIC_LIMIT = 2147483648;      // 2GB
+    const PREMIUM_LIMIT = 26843545600; // 25 GB
 
     // Константы с максимальным размером файла (в байтах)
     const BASIC_FILE_MAX = 104857600;    // 100MB
-    const OPTIMAL_FILE_MAX = 524288000;  // 500MB
     const PREMIUM_FILE_MAX = 1073741824; // 1GB
 
     /**
@@ -228,7 +226,6 @@ class FileStorageController extends Controller
     {
         return match($licenseType) {
             'basic' => self::BASIC_FILE_MAX,
-            'optimal' => self::OPTIMAL_FILE_MAX,
             'premium' => self::PREMIUM_FILE_MAX,
             default => self::BASIC_FILE_MAX
         };
@@ -414,7 +411,6 @@ class FileStorageController extends Controller
     {
         return match($licenseType) {
             'basic' => self::BASIC_LIMIT,
-            'optimal' => self::OPTIMAL_LIMIT,
             'premium' => self::PREMIUM_LIMIT,
             default => self::BASIC_LIMIT
         };
