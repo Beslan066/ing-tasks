@@ -39,7 +39,7 @@
             <!-- КОЛОНКА 1: НОВОСТИ С ПАГИНАЦИЕЙ -->
             @if($backgroundEnabled && $backgroundImage)
                 <div class="backdrop-blur-md bg-black/30 rounded-lg shadow-sm md:shadow-md p-4 md:p-6">
-                    <h3 class="text-xl font-bold text-white border-b border-white/30 pb-2 mb-4 max-[500px]:text-[18px]">📰 Последние новости</h3>
+                    <h3 class="text-xl font-bold text-white border-b border-white/30 pb-2 mb-4 max-[500px]:text-[18px]">Последние новости</h3>
                     <div class="space-y-4 custom-scroll">
                         @if(isset($newsList) && count($newsList) > 0)
                             @foreach($newsList as $news)
@@ -112,7 +112,7 @@
             <!-- КОЛОНКА 2: УМЕНЬШЕННАЯ ФОРМА ОБРАТНОЙ СВЯЗИ С ФАЙЛОМ -->
             @if($backgroundEnabled && $backgroundImage)
                 <div class="backdrop-blur-md bg-black/30 rounded-lg shadow-sm md:shadow-md p-4 md:p-5">
-                    <h3 class="text-lg font-bold text-white border-b border-white/30 pb-2 mb-3">✉️ Поддержка</h3>
+                    <h3 class="text-lg font-bold text-white border-b border-white/30 pb-2 mb-3">Поддержка</h3>
                     <form action="{{route('support.send')}}" method="POST" enctype="multipart/form-data" class="space-y-3">
                         @csrf
                         <div>

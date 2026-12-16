@@ -138,7 +138,6 @@ Route::middleware(['auth', 'checkUserRole', 'verified', 'trackUserActivity'])->g
         ->name('activity.show');
 
 
-    Route::post('/support/send', [SupportController::class, 'send'])->name('support.send');
 
     //Индексная страница для новостей на фронте
     Route::get('/news', [\App\Http\Controllers\Frontend\NewsController::class, 'index'])->middleware('require.company')->name('frontend.news.index');
@@ -532,5 +531,8 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
 
     Route::post('/update-user-location', [UserLocationController::class, 'update'])->middleware('auth');
 });
+
+Route::post('/support/send', [SupportController::class, 'send'])->name('support.send');
+
 
 require __DIR__.'/auth.php';
