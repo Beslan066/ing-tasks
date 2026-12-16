@@ -23,7 +23,7 @@ class PaymentService
 
     // Хранилище (в байтах)
     public const BASIC_STORAGE_LIMIT = 2 * 1073741824;      // 2 ГБ
-    public const PREMIUM_STORAGE_LIMIT = 1073741824000;      // ~1 ТБ (как в исходнике)
+    public const PREMIUM_STORAGE_LIMIT = 2147483648;      // ~25 ГБ (как в исходнике)
 
     public function __construct(YooKassaApiService $yooKassaApi)
     {

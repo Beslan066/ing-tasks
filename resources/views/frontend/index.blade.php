@@ -375,7 +375,7 @@
                     </div>
                     <ul class="mt-6 space-y-3 text-sm">
                         <li class="flex items-center gap-3 text-gray-600"><i data-lucide="check" class="w-4 h-4 text-[#10b981]"></i> До 15 пользователей</li>
-                        <li class="flex items-center gap-3 text-gray-600"><i data-lucide="check" class="w-4 h-4 text-[#10b981]"></i> До 1 ТБ хранилище</li>
+                        <li class="flex items-center gap-3 text-gray-600"><i data-lucide="check" class="w-4 h-4 text-[#10b981]"></i> 25 ГБ хранилище</li>
                         <li class="flex items-center gap-3 text-gray-600"><i data-lucide="check" class="w-4 h-4 text-[#10b981]"></i> Корпоративный мессенджер</li>
                         <li class="flex items-center gap-3 text-gray-600"><i data-lucide="check" class="w-4 h-4 text-[#10b981]"></i> Приоритетная поддержка 24/7</li>
                         <li class="flex items-center gap-3 text-gray-600"><i data-lucide="check" class="w-4 h-4 text-[#10b981]"></i> Полный набор инструментов</li>
