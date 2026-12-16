@@ -6,10 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Models\Activity;
 use App\Models\Department;
 use App\Models\Task;
+use App\Models\UserVisit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
 
 class AnalyticsController extends Controller
 {
@@ -32,24 +31,31 @@ class AnalyticsController extends Controller
             default => null,
         };
 
-        // Все отделы компании для фильтра и статистики
-        $departments = $company->departments()->withCount('tasks')->get();
+        $departments = $company->departments()->get();
         $departmentIds = $departmentId
             ? [(int) $departmentId]
             : $departments->pluck('id')->toArray();
 
-        // Базовый запрос по задачам компании
-        $tasksQuery = Task::whereIn('department_id', $departmentIds);
+        // Базовый запрос по командным задачам компании (исключаем личные is_personal)
+        $tasksQuery = Task::where('company_id', $company->id)
+            ->where(function ($q) {
+                $q->where('is_personal', false)->orWhereNull('is_personal');
+            });
+
+        if ($departmentId) {
+            $tasksQuery->where('department_id', (int) $departmentId);
+        }
+
         if ($startDate) {
             $tasksQuery->where('created_at', '>=', $startDate);
         }
 
         $totalTasks = (clone $tasksQuery)->count();
-        $completedTasks = (clone $tasksQuery)->where('status', 'выполнена')->count();
+        $completedTasks = (clone $tasksQuery)->where('status', Task::STATUS_COMPLETED)->count();
         $overdueTasks = (clone $tasksQuery)
-            ->where('status', '!=', 'выполнена')
+            ->where('status', '!=', Task::STATUS_COMPLETED)
             ->where(function ($q) {
-                $q->where('status', 'просрочена')
+                $q->where('status', Task::STATUS_OVERDUE)
                   ->orWhere('deadline', '<', now());
             })
             ->count();
@@ -58,98 +64,89 @@ class AnalyticsController extends Controller
             ? round(($completedTasks / $totalTasks) * 100)
             : 0;
 
-        // Подсчет отработанного времени
-        $workedMinutes = $this->getCompanyWorkedMinutes($company->id, $startDate);
-        $workedHoursFormatted = $this->formatMinutes($workedMinutes);
+        // Отработанное время по всей компании из модели UserVisit (total_time_seconds)
+        $companyUserIds = $company->users()->pluck('id');
+        $visitsQuery = UserVisit::whereIn('user_id', $companyUserIds);
+        if ($startDate) {
+            $visitsQuery->where('date', '>=', $startDate->toDateString());
+        }
+        $totalSeconds = (int) $visitsQuery->sum('total_time_seconds');
 
         $kpi = [
             'total_tasks'    => $totalTasks,
             'completed_rate' => $completedRate,
             'overdue_tasks'  => $overdueTasks,
-            'worked_hours'   => $workedHoursFormatted,
+            'worked_hours'   => $this->formatSeconds($totalSeconds),
         ];
 
-        // Данные для линейного графика: Создано vs Завершено (по дням)
-        $chartTrend = $this->buildTrendChart($company->id, $departmentIds, $period);
+        // Линейный график: Создано vs Завершено по дням
+        $chartTrend = $this->buildTrendChart($company->id, $departmentId ? (int) $departmentId : null, $period);
 
-        // Данные для кольцевой диаграммы по статусам
+        // Кольцевая диаграмма по реальным статусам модели Task
         $chartStatus = [
-            (clone $tasksQuery)->where('status', 'не назначена')->count(),
-            (clone $tasksQuery)->where('status', 'в работе')->count(),
-            (clone $tasksQuery)->where('status', 'на проверке')->count(),
+            (clone $tasksQuery)->whereIn('status', [Task::STATUS_NOT_ASSIGNED, Task::STATUS_ASSIGNED])->count(),
+            (clone $tasksQuery)->where('status', Task::STATUS_IN_PROGRESS)->count(),
+            (clone $tasksQuery)->where('status', Task::STATUS_REVIEW)->count(),
             $overdueTasks,
         ];
 
-        // Эффективность по отделам
+        // Эффективность отделов
         $departmentStats = $departments->map(function (Department $dept) use ($startDate) {
-            $q = $dept->tasks();
+            $q = $dept->tasks()->where(function ($sub) {
+                $sub->where('is_personal', false)->orWhereNull('is_personal');
+            });
+
             if ($startDate) {
                 $q->where('created_at', '>=', $startDate);
             }
+
             return [
                 'name'      => $dept->name,
                 'total'     => (clone $q)->count(),
-                'completed' => (clone $q)->where('status', 'выполнена')->count(),
+                'completed' => (clone $q)->where('status', Task::STATUS_COMPLETED)->count(),
             ];
         })->values();
 
-        // Определяем реальные колонки привязки сотрудника в таблице tasks
-        $taskColumns = Schema::getColumnListing('tasks');
-        $userColumnCandidates = array_intersect(
-            ['assigned_to', 'executor_id', 'assignee_id', 'responsible_id', 'user_id', 'created_by', 'author_id'],
-            $taskColumns
-        );
-        $hasPivotUsers = Schema::hasTable('task_user');
-
-        // Активность сотрудников компании
+        // Активность сотрудников: считаем задачи, где сотрудник ИМЕННО ИСПОЛНИТЕЛЬ (user_id)
         $employees = $company->users()->where('is_active', true)->get();
-        $employeeStats = $employees->map(function ($emp) use ($departmentIds, $startDate, $userColumnCandidates, $hasPivotUsers) {
-            $empTasks = Task::whereIn('department_id', $departmentIds);
+        $employeeStats = $employees->map(function ($emp) use ($company, $departmentId, $startDate) {
+            $empTasks = $emp->assignedTasks()
+                ->where('company_id', $company->id)
+                ->where(function ($q) {
+                    $q->where('is_personal', false)->orWhereNull('is_personal');
+                });
 
-            $empTasks->where(function ($q) use ($emp, $userColumnCandidates, $hasPivotUsers) {
-                $hasCondition = false;
-
-                foreach ($userColumnCandidates as $col) {
-                    if (!$hasCondition) {
-                        $q->where($col, $emp->id);
-                        $hasCondition = true;
-                    } else {
-                        $q->orWhere($col, $emp->id);
-                    }
-                }
-
-                if ($hasPivotUsers) {
-                    $method = $hasCondition ? 'orWhereExists' : 'whereExists';
-                    $q->$method(function ($sub) use ($emp) {
-                        $sub->select(DB::raw(1))
-                            ->from('task_user')
-                            ->whereColumn('task_user.task_id', 'tasks.id')
-                            ->where('task_user.user_id', $emp->id);
-                    });
-                }
-            });
+            if ($departmentId) {
+                $empTasks->where('department_id', (int) $departmentId);
+            }
 
             if ($startDate) {
                 $empTasks->where('created_at', '>=', $startDate);
             }
 
             $total = (clone $empTasks)->count();
-            $completed = (clone $empTasks)->where('status', 'выполнена')->count();
+            $completed = (clone $empTasks)->where('status', Task::STATUS_COMPLETED)->count();
             $overdue = (clone $empTasks)
-                ->where('status', '!=', 'выполнена')
+                ->where('status', '!=', Task::STATUS_COMPLETED)
                 ->where(function ($q) {
-                    $q->where('status', 'просрочена')->orWhere('deadline', '<', now());
+                    $q->where('status', Task::STATUS_OVERDUE)
+                      ->orWhere('deadline', '<', now());
                 })
                 ->count();
 
-            $empMinutes = $this->getUserWorkedMinutes($emp->id, $startDate);
+            // Реальное время сотрудника на сайте из UserVisit
+            $empVisits = $emp->visits();
+            if ($startDate) {
+                $empVisits->where('date', '>=', $startDate->toDateString());
+            }
+            $empSeconds = (int) $empVisits->sum('total_time_seconds');
 
             return [
                 'name'        => $emp->name,
                 'total'       => $total,
                 'completed'   => $completed,
                 'overdue'     => $overdue,
-                'worked_time' => $this->formatMinutes($empMinutes),
+                'worked_time' => $this->formatSeconds($empSeconds),
             ];
         })->sortByDesc('completed')->values();
 
@@ -163,7 +160,7 @@ class AnalyticsController extends Controller
         ));
     }
 
-    private function buildTrendChart(int $companyId, array $departmentIds, string $period): array
+    private function buildTrendChart(int $companyId, ?int $departmentId, string $period): array
     {
         $days = match ($period) {
             '7'     => 7,
@@ -181,23 +178,29 @@ class AnalyticsController extends Controller
 
             $labels[] = $date->locale('ru')->translatedFormat('d M');
 
-            $created[] = Task::whereIn('department_id', $departmentIds)
-                ->whereDate('created_at', $dateStr)
-                ->count();
+            $createdQ = Task::where('company_id', $companyId)
+                ->where(function ($q) {
+                    $q->where('is_personal', false)->orWhereNull('is_personal');
+                })
+                ->whereDate('created_at', $dateStr);
 
-            $completedCount = Activity::forCompany($companyId)
-                ->ofType('task_completed')
-                ->whereDate('created_at', $dateStr)
-                ->count();
+            if ($departmentId) {
+                $createdQ->where('department_id', $departmentId);
+            }
+            $created[] = $createdQ->count();
 
-            if ($completedCount === 0) {
-                $completedCount = Task::whereIn('department_id', $departmentIds)
-                    ->where('status', 'выполнена')
-                    ->whereDate('updated_at', $dateStr)
-                    ->count();
+            $completedQ = Task::where('company_id', $companyId)
+                ->where(function ($q) {
+                    $q->where('is_personal', false)->orWhereNull('is_personal');
+                })
+                ->where('status', Task::STATUS_COMPLETED)
+                ->whereDate('completed_at', $dateStr);
+
+            if ($departmentId) {
+                $completedQ->where('department_id', $departmentId);
             }
 
-            $completed[] = $completedCount;
+            $completed[] = $completedQ->count();
         }
 
         return [
@@ -207,60 +210,19 @@ class AnalyticsController extends Controller
         ];
     }
 
-    private function getCompanyWorkedMinutes(int $companyId, ?Carbon $startDate): int
+    private function formatSeconds(int $totalSeconds): string
     {
-        if (Schema::hasTable('user_sessions') && Schema::hasColumn('user_sessions', 'duration_minutes')) {
-            $q = DB::table('user_sessions')
-                ->join('users', 'users.id', '=', 'user_sessions.user_id')
-                ->where('users.company_id', $companyId);
-            if ($startDate) {
-                $q->where('user_sessions.created_at', '>=', $startDate);
-            }
-            return (int) $q->sum('duration_minutes');
+        if ($totalSeconds <= 0) {
+            return '0 мин.';
         }
 
-        if (Schema::hasTable('attendances') && Schema::hasColumn('attendances', 'minutes')) {
-            $q = DB::table('attendances')
-                ->join('users', 'users.id', '=', 'attendances.user_id')
-                ->where('users.company_id', $companyId);
-            if ($startDate) {
-                $q->where('attendances.created_at', '>=', $startDate);
-            }
-            return (int) $q->sum('minutes');
+        $hours = intdiv($totalSeconds, 3600);
+        $minutes = intdiv($totalSeconds % 3600, 60);
+
+        if ($hours > 0) {
+            return sprintf('%d ч. %d мин.', $hours, $minutes);
         }
 
-        return 0;
-    }
-
-    private function getUserWorkedMinutes(int $userId, ?Carbon $startDate): int
-    {
-        if (Schema::hasTable('user_sessions') && Schema::hasColumn('user_sessions', 'duration_minutes')) {
-            $q = DB::table('user_sessions')->where('user_id', $userId);
-            if ($startDate) {
-                $q->where('created_at', '>=', $startDate);
-            }
-            return (int) $q->sum('duration_minutes');
-        }
-
-        if (Schema::hasTable('attendances') && Schema::hasColumn('attendances', 'minutes')) {
-            $q = DB::table('attendances')->where('user_id', $userId);
-            if ($startDate) {
-                $q->where('created_at', '>=', $startDate);
-            }
-            return (int) $q->sum('minutes');
-        }
-
-        return 0;
-    }
-
-    private function formatMinutes(int $minutes): string
-    {
-        if ($minutes <= 0) {
-            return '0 мин';
-        }
-        $hours = intdiv($minutes, 60);
-        $mins = $minutes % 60;
-
-        return $hours > 0 ? "{$hours} ч {$mins} м" : "{$mins} мин";
+        return sprintf('%d мин.', $minutes);
     }
 }

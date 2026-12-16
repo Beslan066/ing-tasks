@@ -206,7 +206,8 @@
 </div>
 @endsection
 @push('scripts')
-<script src="https://jsdelivr.net"></script>
+<script src="{{ asset('js/chart.umd.js') }}"></script>
+
 <script>
 function applyAnalyticsFilter() {
     const period = document.getElementById('period-filter')?.value;
