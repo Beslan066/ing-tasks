@@ -249,7 +249,7 @@ class InvitationController extends Controller
                 ]);
             });
 
-            return redirect()->route('home')->with('success', 'Вы успешно присоединились к компании!');
+            return redirect()->route('welcome')->with('success', 'Вы успешно присоединились к компании!');
 
         } catch (\Exception $e) {
             Log::error('Invitation acceptance failed: ' . $e->getMessage(), [

@@ -36,6 +36,7 @@ class User extends Authenticatable implements MustVerifyEmail
         'provider',
         'provider_id',
         'provider_avatar',
+        'activity_email_notifications'
     ];
 
     protected $hidden = [
@@ -63,8 +64,10 @@ class User extends Authenticatable implements MustVerifyEmail
             'last_login_at' => 'datetime',
             'last_activity_at' => 'datetime',
             'is_active' => 'boolean',
+            'activity_email_notifications' => 'boolean'
         ];
     }
+
 
     // === СВЯЗИ ===
 

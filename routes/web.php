@@ -140,6 +140,8 @@ Route::middleware(['auth', 'checkUserRole', 'verified', 'trackUserActivity'])->g
 
     Route::get('/activity/{activity}', [App\Http\Controllers\Frontend\ActivityFeedController::class, 'show'])
         ->name('activity.show');
+        Route::post('/activity/notifications/toggle', [App\Http\Controllers\Frontend\ActivityFeedController::class, 'toggleNotifications'])
+    ->name('activity.notifications.toggle');
 
 
 

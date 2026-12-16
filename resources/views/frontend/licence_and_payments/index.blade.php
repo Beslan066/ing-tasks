@@ -69,7 +69,7 @@
                             <span>Использовано хранилища</span>
                             <span>
                                 @if($isPremium)
-                                    {{ number_format($usedStorageGB ?? 0, 2) }} ГБ / {{ $maxStorageGB ?? 1024 }} ГБ
+                                    {{ number_format($usedStorageGB ?? 0, 2) }} ГБ / {{ $maxStorageGB ?? 25 }} ГБ
                                 @else
                                     {{ number_format($usedStorageGB ?? 0, 2) }} ГБ / {{ $maxStorageGB ?? 2 }} ГБ
                                 @endif
@@ -146,7 +146,7 @@
                             <span>Использовано хранилища</span>
                             <span>
                                 @if($isPremium)
-                                    {{ number_format($usedStorageGB ?? 0, 2) }} ГБ / {{ $maxStorageGB ?? 1024 }} ГБ
+                                    {{ number_format($usedStorageGB ?? 0, 2) }} ГБ / {{ $maxStorageGB ?? 25 }} ГБ
                                 @else
                                     {{ number_format($usedStorageGB ?? 0, 2) }} ГБ / {{ $maxStorageGB ?? 2 }} ГБ
                                 @endif

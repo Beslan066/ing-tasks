@@ -75,4 +75,19 @@ class ActivityFeedController extends Controller
 
         return view('frontend.activity.show', compact('activity'));
     }
+
+    public function toggleNotifications(Request $request)
+{
+    $user = auth()->user();
+
+    if (!$user->company || $user->company->license_type !== 'premium' || !$user->isManager()) {
+        return response()->json(['message' => 'Доступно только руководителям на тарифе Премиум'], 403);
+    }
+
+    $user->update([
+        'activity_email_notifications' => (bool) $request->boolean('enabled')
+    ]);
+
+    return response()->json(['success' => true]);
+}
 }

@@ -78,6 +78,37 @@
     </div>
         @if($hasBg)
         <div class="space-y-6">
+            @php
+    $isPremium = auth()->user()->company && auth()->user()->company->license_type === 'premium';
+    $canReceiveDigest = auth()->user()->isManager();
+@endphp
+
+            @if($canReceiveDigest)
+                @if($isPremium)
+                    <div class="flex justify-end">
+                        <label class="inline-flex items-center gap-2.5 px-3 py-2 rounded-lg border text-sm cursor-pointer select-none transition-colors {{ $hasBg ? 'bg-black/35 backdrop-blur-md border-white/20 text-white hover:bg-black/50' : 'bg-white border-gray-200 text-gray-700 hover:bg-gray-50' }}">
+                        <input type="checkbox"
+                            id="activity-email-toggle"
+                            onchange="toggleActivityNotifications(this)"
+                            {{ auth()->user()->activity_email_notifications ? 'checked' : '' }}
+                            class="w-4 h-4 rounded text-[#16a34a] focus:ring-[#16a34a] border-gray-300 cursor-pointer">
+                        <span>Уведомлять на Email</span>
+                    </label>
+                    </div>
+                @else
+                    <div class="flex justify-end">
+                        <a href="{{ route('licence.index') }}"
+                    title="Доступно на тарифе Премиум"
+                    class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border text-sm transition-colors {{ $hasBg ? 'bg-black/35 backdrop-blur-md border-white/20 text-white/75 hover:text-white' : 'bg-gray-50 border-gray-200 text-gray-500 hover:bg-gray-100' }}">
+                        <span>Уведомлять на Email</span>
+                        <span class="px-1.5 py-0.5 text-[10px] font-bold uppercase rounded bg-amber-400/20 text-amber-500 border border-amber-400/30">
+                            PRO
+                        </span>
+                    </a>
+                    </div>
+                @endif
+            @endif
+
             @forelse($groupedActivities as $date => $dayActivities)
                 @php
                     $carbonDate = \Carbon\Carbon::parse($date)->locale('ru');
@@ -258,6 +289,20 @@ function filterByAction(action) {
 function resetFilters() {
     window.location.href = '{{ route("activity.index") }}';
 }
+function toggleActivityNotifications(checkbox) {
+    fetch('{{ route("activity.notifications.toggle") }}', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': '{{ csrf_token() }}',
+            'Accept': 'application/json'
+        },
+        body: JSON.stringify({ enabled: checkbox.checked })
+    }).catch(() => {
+        checkbox.checked = !checkbox.checked;
+    });
+}
+
 document.getElementById('action-filter')?.addEventListener('change', updateFilters);
 document.getElementById('user-filter')?.addEventListener('change', updateFilters);
 </script>
