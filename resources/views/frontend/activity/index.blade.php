@@ -76,14 +76,15 @@
             @endif
         </div>
     </div>
+
         @if($hasBg)
         <div class="space-y-6">
             @php
-    $isPremium = auth()->user()->company && auth()->user()->company->license_type === 'premium';
-    $canReceiveDigest = auth()->user()->isManager();
-@endphp
+            $isPremium = auth()->user()->company && auth()->user()->company->license_type === 'premium';
+            $canReceiveDigest = auth()->user()->isManager();
+            @endphp
 
-            @if($canReceiveDigest)
+
                 @if($isPremium)
                     <div class="flex justify-end">
                         <label class="inline-flex items-center gap-2.5 px-3 py-2 rounded-lg border text-sm cursor-pointer select-none transition-colors {{ $hasBg ? 'bg-black/35 backdrop-blur-md border-white/20 text-white hover:bg-black/50' : 'bg-white border-gray-200 text-gray-700 hover:bg-gray-50' }}">
@@ -107,7 +108,7 @@
                     </a>
                     </div>
                 @endif
-            @endif
+
 
             @forelse($groupedActivities as $date => $dayActivities)
                 @php
@@ -184,77 +185,108 @@
             @endforelse
         </div>
 
-    @else
-        <div class="w-full rounded-xl overflow-hidden bg-white border border-gray-200/90 shadow-sm">
-            @forelse($groupedActivities as $date => $dayActivities)
-                @php
-                    $carbonDate = \Carbon\Carbon::parse($date)->locale('ru');
-                    $dayTitle = $carbonDate->isToday()
-                        ? 'Сегодня, ' . $carbonDate->translatedFormat('j F')
-                        : ($carbonDate->isYesterday() ? 'Вчера, ' . $carbonDate->translatedFormat('j F') : $carbonDate->translatedFormat('j F Y'));
-                @endphp
+     @else
+        <div class="space-y-4">
+            @php
+                $isPremium = auth()->user()->company && auth()->user()->company->license_type === 'premium';
+                $canReceiveDigest = auth()->user()->isManager();
+            @endphp
 
-                <div class="px-5 py-2.5 flex items-center justify-between text-xs font-medium bg-gray-50/90 text-gray-500 border-b border-gray-200/80 {{ !$loop->first ? 'border-t border-gray-200/80' : '' }}">
-                    <span>{{ $dayTitle }}</span>
-                    <span class="text-gray-400">Событий: {{ $dayActivities->count() }}</span>
+            @if($isPremium)
+                <div class="flex justify-end">
+                    <label class="inline-flex items-center gap-2.5 px-3 py-2 rounded-lg border text-sm cursor-pointer select-none transition-colors bg-white border-gray-200 text-gray-700 hover:bg-gray-50 shadow-xs">
+                        <input type="checkbox"
+                            id="activity-email-toggle"
+                            onchange="toggleActivityNotifications(this)"
+                            {{ auth()->user()->activity_email_notifications ? 'checked' : '' }}
+                            class="w-4 h-4 rounded text-[#16a34a] focus:ring-[#16a34a] border-gray-300 cursor-pointer">
+                        <span>Уведомлять на Email</span>
+                    </label>
                 </div>
+            @else
+                <div class="flex justify-end">
+                    <a href="{{ route('licence.index') }}"
+                        title="Доступно на тарифе Премиум"
+                        class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border text-sm transition-colors bg-gray-50 border-gray-200 text-gray-500 hover:bg-gray-100">
+                        <span>Уведомлять на Email</span>
+                        <span class="px-1.5 py-0.5 text-[10px] font-bold uppercase rounded bg-amber-400/20 text-amber-500 border border-amber-400/30">
+                            PRO
+                        </span>
+                    </a>
+                </div>
+            @endif
 
-                <div class="divide-y divide-gray-100">
-                    @foreach($dayActivities as $activity)
-                        @php $badgeInfo = $actionLabels[$activity->action] ?? null; @endphp
+            <div class="w-full rounded-xl overflow-hidden bg-white border border-gray-200/90 shadow-sm">
+                @forelse($groupedActivities as $date => $dayActivities)
+                    @php
+                        $carbonDate = \Carbon\Carbon::parse($date)->locale('ru');
+                        $dayTitle = $carbonDate->isToday()
+                            ? 'Сегодня, ' . $carbonDate->translatedFormat('j F')
+                            : ($carbonDate->isYesterday() ? 'Вчера, ' . $carbonDate->translatedFormat('j F') : $carbonDate->translatedFormat('j F Y'));
+                    @endphp
 
-                        <div class="px-5 py-3.5 transition-colors duration-150 flex items-start sm:items-center justify-between gap-4 hover:bg-gray-50/80">
-                            <div class="flex items-start sm:items-center gap-3.5 min-w-0 flex-1">
-                                <div class="flex-shrink-0">
-                                    <div class="w-9 h-9 rounded-lg ring-1 ring-inset flex items-center justify-center {{ $activity->getColorClass(false) }}">
-                                        {!! $activity->getIcon() !!}
+                    <div class="px-5 py-2.5 flex items-center justify-between text-xs font-medium bg-gray-50/90 text-gray-500 border-b border-gray-200/80 {{ !$loop->first ? 'border-t border-gray-200/80' : '' }}">
+                        <span>{{ $dayTitle }}</span>
+                        <span class="text-gray-400">Событий: {{ $dayActivities->count() }}</span>
+                    </div>
+
+                    <div class="divide-y divide-gray-100">
+                        @foreach($dayActivities as $activity)
+                            @php $badgeInfo = $actionLabels[$activity->action] ?? null; @endphp
+
+                            <div class="px-5 py-3.5 transition-colors duration-150 flex items-start sm:items-center justify-between gap-4 hover:bg-gray-50/80">
+                                <div class="flex items-start sm:items-center gap-3.5 min-w-0 flex-1">
+                                    <div class="flex-shrink-0">
+                                        <div class="w-9 h-9 rounded-lg ring-1 ring-inset flex items-center justify-center {{ $activity->getColorClass(false) }}">
+                                            {!! $activity->getIcon() !!}
+                                        </div>
+                                    </div>
+
+                                    <div class="min-w-0 flex-1">
+                                        <div class="text-sm text-gray-800 leading-snug">
+                                            {!! $activity->description !!}
+                                        </div>
+
+                                        <div class="flex flex-wrap items-center gap-2 mt-1 empty:hidden">
+                                            @if($activity->action === 'task_assigned' && isset($activity->properties['assigned_to_name']))
+                                                <span class="inline-flex items-center gap-1.5 text-xs px-2 py-0.5 rounded bg-green-50 text-[#16a34a] border border-green-200/70">
+                                                    Исполнитель: <strong class="font-medium">{{ $activity->properties['assigned_to_name'] }}</strong>
+                                                </span>
+                                            @endif
+                                            @if($activity->action === 'task_rejected' && isset($activity->properties['reason']))
+                                                <span class="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded bg-red-50 text-red-600 border border-red-200/70">
+                                                    Причина: {{ $activity->properties['reason'] }}
+                                                </span>
+                                            @endif
+                                            @if($activity->action === 'file_uploaded' && isset($activity->properties['file_name']))
+                                                <span class="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded bg-gray-100 text-gray-700">
+                                                    Файл: {{ $activity->properties['file_name'] }}
+                                                </span>
+                                            @endif
+                                        </div>
                                     </div>
                                 </div>
 
-                                <div class="min-w-0 flex-1">
-                                    <div class="text-sm text-gray-800 leading-snug">
-                                        {!! $activity->description !!}
-                                    </div>
-
-                                    <div class="flex flex-wrap items-center gap-2 mt-1 empty:hidden">
-                                        @if($activity->action === 'task_assigned' && isset($activity->properties['assigned_to_name']))
-                                            <span class="inline-flex items-center gap-1.5 text-xs px-2 py-0.5 rounded bg-green-50 text-[#16a34a] border border-green-200/70">
-                                                Исполнитель: <strong class="font-medium">{{ $activity->properties['assigned_to_name'] }}</strong>
-                                            </span>
-                                        @endif
-                                        @if($activity->action === 'task_rejected' && isset($activity->properties['reason']))
-                                            <span class="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded bg-red-50 text-red-600 border border-red-200/70">
-                                                Причина: {{ $activity->properties['reason'] }}
-                                            </span>
-                                        @endif
-                                        @if($activity->action === 'file_uploaded' && isset($activity->properties['file_name']))
-                                            <span class="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded bg-gray-100 text-gray-700">
-                                                Файл: {{ $activity->properties['file_name'] }}
-                                            </span>
-                                        @endif
-                                    </div>
+                                <div class="flex items-center gap-3.5 flex-shrink-0 pl-12 sm:pl-0">
+                                    @if($badgeInfo)
+                                        <button type="button" onclick="filterByAction('{{ $activity->action }}')" class="hidden md:inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium border transition-opacity hover:opacity-80 cursor-pointer {{ $badgeInfo['light'] }}">
+                                            {{ $badgeInfo['label'] }}
+                                        </button>
+                                    @endif
+                                    <span class="text-xs tabular-nums text-gray-400 whitespace-nowrap">
+                                        {{ \Carbon\Carbon::parse($activity->created_at)->format('H:i') }}
+                                    </span>
                                 </div>
                             </div>
-
-                            <div class="flex items-center gap-3.5 flex-shrink-0 pl-12 sm:pl-0">
-                                @if($badgeInfo)
-                                    <button type="button" onclick="filterByAction('{{ $activity->action }}')" class="hidden md:inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium border transition-opacity hover:opacity-80 cursor-pointer {{ $badgeInfo['light'] }}">
-                                        {{ $badgeInfo['label'] }}
-                                    </button>
-                                @endif
-                                <span class="text-xs tabular-nums text-gray-400 whitespace-nowrap">
-                                    {{ \Carbon\Carbon::parse($activity->created_at)->format('H:i') }}
-                                </span>
-                            </div>
-                        </div>
-                    @endforeach
-                </div>
-            @empty
-                <div class="py-16 px-6 text-center">
-                    <p class="text-base font-medium text-gray-800">Пока нет событий</p>
-                    <p class="text-sm mt-1 text-gray-400">Новые события будут появляться здесь по мере активности в системе</p>
-                </div>
-            @endforelse
+                        @endforeach
+                    </div>
+                @empty
+                    <div class="py-16 px-6 text-center">
+                        <p class="text-base font-medium text-gray-800">Пока нет событий</p>
+                        <p class="text-sm mt-1 text-gray-400">Новые события будут появляться здесь по мере активности в системе</p>
+                    </div>
+                @endforelse
+            </div>
         </div>
     @endif
 
