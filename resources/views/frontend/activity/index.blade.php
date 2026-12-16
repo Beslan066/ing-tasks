@@ -37,28 +37,42 @@
             <p class="text-sm mt-1 {{ $subtitleClass }}">История изменений и действий в компании</p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2.5">
-            <select id="action-filter" class="text-sm rounded-lg border pl-3 pr-8 py-2 outline-none transition-colors cursor-pointer {{ $selectClass }}">
-                <option class="bg-gray-900 text-white" value="all" {{ request('action', 'all') === 'all' ? 'selected' : '' }}>Все события</option>
-                <option class="bg-gray-900 text-white" value="task_created" {{ request('action') === 'task_created' ? 'selected' : '' }}>Создание задач</option>
-                <option class="bg-gray-900 text-white" value="status_changed" {{ request('action') === 'status_changed' ? 'selected' : '' }}>Смена статусов</option>
-                <option class="bg-gray-900 text-white" value="task_assigned" {{ request('action') === 'task_assigned' ? 'selected' : '' }}>Назначения</option>
-                <option class="bg-gray-900 text-white" value="task_deleted" {{ request('action') === 'task_deleted' ? 'selected' : '' }}>Удаление</option>
-            </select>
+        <div class="flex flex-wrap items-end gap-2.5">
+            <x-ui.select
+                id="action-filter"
+                :variant="$hasBg ? 'glass' : 'light'"
+                :selected="request('action', 'all')"
+                :options="[
+                    'all'            => 'Все события',
+                    'task_created'   => 'Создание задач',
+                    'status_changed' => 'Смена статусов',
+                    'task_assigned'  => 'Назначения',
+                    'task_deleted'   => 'Удаление',
+                ]"
+                class="min-w-[180px]"
+            />
 
             @if(isset($users) && $users->count() > 0)
-                <select id="user-filter" class="text-sm rounded-lg border pl-3 pr-8 py-2 outline-none transition-colors cursor-pointer {{ $selectClass }}">
-                    <option class="bg-gray-900 text-white" value="">Все сотрудники</option>
-                    @foreach($users as $user)
-                        <option class="bg-gray-900 text-white" value="{{ $user->id }}" {{ (string) request('user_id') === (string) $user->id ? 'selected' : '' }}>{{ $user->name }}</option>
-                    @endforeach
-                </select>
+                <x-ui.select
+                    id="user-filter"
+                    :variant="$hasBg ? 'glass' : 'light'"
+                    :selected="request('user_id', '')"
+                    :options="$users->pluck('name', 'id')->prepend('Все сотрудники', '')"
+                    class="min-w-[190px]"
+                />
             @endif
 
             @if(request()->hasAny(['action', 'user_id']) && (request('action') !== 'all' || request('user_id')))
-                <button type="button" onclick="resetFilters()" class="text-sm px-3 py-2 rounded-lg border transition-colors cursor-pointer {{ $hasBg ? 'bg-black/35 backdrop-blur-md border-white/20 text-white hover:bg-black/50' : 'border-gray-200 bg-white text-gray-600 hover:bg-gray-50' }}">
-                    Сбросить
-                </button>
+                 <x-ui.button
+            variant="outline"
+            onclick="resetFilters()"
+            @class([
+                '!px-3 !py-2 !rounded-lg cursor-pointer',
+                '!bg-white/10 !border-white/20 !text-white backdrop-blur-md hover:!bg-white/15 hover:!border-white/30' => $hasBg,
+            ])
+        >
+            Сбросить
+        </x-ui.button>
             @endif
         </div>
     </div>
