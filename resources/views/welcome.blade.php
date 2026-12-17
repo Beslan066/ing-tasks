@@ -386,11 +386,17 @@
     <!-- Доска с задачами -->
     <div class="sw-v overflow-hidden w-full">
         <div
-            class="sw-v-wrapper flex lg:grid lg:grid-cols-4 xl:grid-cols-4 gap-0 min-[501px]:gap-6"
+            class="sw-v-wrapper flex lg:grid lg:grid-cols-4 xl:grid-cols-4 gap-0 min-[501px]:gap-6
+            min-[501px]:max-[1080px]:overflow-x-auto
+            min-[501px]:max-[1080px]:flex-nowrap
+            min-[501px]:max-[1080px]:scroll-smooth
+            min-[501px]:max-[1080px]:snap-x
+            min-[501px]:max-[1080px]:snap-mandatory
+            min-[501px]:max-[1080px]:scrollbar-hide"
         >
             <!-- Колонка "Новые" -->
             <div
-                class="rounded-lg p-4 board-column bg-transparent max-[600px]:p-0"
+                class="rounded-lg p-4 board-column bg-transparent min-[501px]:max-[1080px]:min-w-[300px] max-[600px]:p-0"
                 data-status="new"
             >
                 @if ($backgroundEnabled && $backgroundImage)
@@ -725,7 +731,7 @@
 
             <!-- Колонка "В работе" -->
             <div
-                class="rounded-lg p-4 board-column max-[600px]:p-0"
+                class="rounded-lg p-4 board-column min-[501px]:max-[1080px]:min-w-[300px] max-[600px]:p-0"
                 data-status="in-progress"
             >
                 @if ($backgroundEnabled && $backgroundImage)
@@ -939,7 +945,7 @@
 
             <!-- Колонка "На проверке" -->
             <div
-                class="rounded-lg p-4 board-column max-[600px]:p-0"
+                class="rounded-lg p-4 board-column min-[501px]:max-[1080px]:min-w-[300px] max-[600px]:p-0"
                 data-status="review"
             >
                 @if ($backgroundEnabled && $backgroundImage)
@@ -1160,7 +1166,7 @@
 
             <!-- Колонка "Завершено" -->
             <div
-                class="rounded-lg p-4 board-column bg-transparent max-[600px]:p-0"
+                class="rounded-lg p-4 board-column bg-transparent min-[501px]:max-[1080px]:min-w-[300px] max-[600px]:p-0"
                 data-status="done"
             >
                 @if ($backgroundEnabled && $backgroundImage)
