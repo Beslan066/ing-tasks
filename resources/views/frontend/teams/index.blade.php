@@ -548,7 +548,10 @@
                                         </div>
                                     @endif
                                     <div class="min-w-0">
-                                        <h3 class="font-semibold text-gray-900 truncate">{{ $user->name }}</h3>
+                                        <!-- <h3 class="font-semibold text-gray-900 truncate">{{ $user->name }}</h3> -->
+                                          <h3 class="font-semibold text-gray-900 min-[700px]:truncate">
+                                            {{ $user->name }}
+                                        </h3>
                                         <p class="text-sm text-gray-600 truncate">{{ $user->email }}</p>
                                     </div>
                                 </div>
@@ -893,7 +896,9 @@
                                         </div>
                                     @endif
                                     <div class="min-w-0">
-                                        <h3 class="font-semibold text-gray-900 truncate">{{ $user->name }}</h3>
+                                          <h3 class="font-semibold text-gray-900 min-[700px]:truncate">
+                                            {{ $user->name }}
+                                        </h3>
                                         <p class="text-sm text-gray-600 truncate">{{ $user->email }}</p>
                                     </div>
                                 </div>

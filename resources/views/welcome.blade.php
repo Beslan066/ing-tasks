@@ -1261,7 +1261,7 @@
             </div>
         </div>
         <div
-            class="swiper-pagination flex justify-center pt-5 px-0 !bottom-2 min-[501px]:hidden"
+            class="swiper-pagination flex justify-center pt-5 px-0 !fixed !bottom-2 min-[501px]:hidden"
         ></div>
     </div>
 
