@@ -11,6 +11,7 @@
     'min'         => null,
     'max'         => null,
     'step'        => null,
+    'inputClass'=> null,
 ])
 
 @php
@@ -61,7 +62,7 @@
     @if (!is_null($max)) max="{{ $max }}" @endif
     @if (!is_null($step)) step="{{ $step }}" @endif
     {{ $required ? 'required' : '' }}
-    class="w-full px-4 py-2.5 border rounded-xl focus:outline-none focus:ring-4 transition-all duration-200 text-sm {{ $t['base'] }} {{ $hasError ? $t['borderError'] : $t['border'] }}"
+    class="w-full px-4 py-2.5 border rounded-xl focus:outline-none focus:ring-4 transition-all duration-200 text-sm {{ $t['base'] }} {{ $hasError ? $t['borderError'] : $t['border'] }} {{ $inputClass ?? '' }}"
 >
     </div>
 

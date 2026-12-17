@@ -148,8 +148,20 @@ class TaskCommentController extends Controller
     /**
      * Проверить, может ли пользователь писать комментарии
      */
-    private function canComment(Task $task, $user): bool
+    // private function canComment(Task $task, $user): bool
+    // {
+    //     return true;
+    // }
+     private function canComment(Task $task, $user): bool
     {
-        return true;
+        if ($task->is_personal) {
+            return false;
+        }
+
+        if ($task->department_id) {
+            return $user->isInDepartment($task->department_id);
+        }
+
+        return $task->company_id === $user->company_id;
     }
 }

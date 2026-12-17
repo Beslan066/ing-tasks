@@ -32,12 +32,12 @@
 
         <div class="flex flex-wrap items-center gap-2.5">
             <a href="{{ request()->fullUrlWithQuery(['export' => 'csv']) }}"
-               class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium bg-[#16a34a] hover:bg-[#15803d] text-white shadow-sm transition-colors">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-                </svg>
-                Excel (CSV)
-            </a>
+                class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-[14px] font-medium bg-emerald-500 hover:bg-emerald-600 text-white focus:outline-none focus:ring-4 focus:ring-emerald-500/20 shadow-sm hover:shadow-md transition-all duration-200 max-[500px]:w-full">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                    <span>Excel (CSV)</span>
+                </a>
 
             <button type="button" onclick="window.print()"
                     class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition-colors cursor-pointer">
@@ -67,48 +67,55 @@
     </div>
 
     <!-- Панель фильтров -->
-    <form method="GET" action="{{ route('reports.index') }}" class="rounded-xl p-4 mb-6 flex flex-wrap items-end gap-3 print:hidden {{ $cardClass }}">
-        <input type="hidden" name="type" value="{{ $type }}">
+    <form method="GET" action="{{ route('reports.index') }}" class="bg-white border border-slate-200 shadow-sm rounded-xl p-4 mb-6 flex flex-wrap items-end gap-3 print:hidden">
+    <input type="hidden" name="type" value="{{ $type }}">
 
-        <div>
-            <label class="block text-[11px] uppercase tracking-wider mb-1 {{ $mutedClass }}">С даты</label>
-            <input type="date" name="date_from" value="{{ $dateFrom }}"
-                   class="text-sm rounded-lg border px-3 py-1.5 outline-none {{ $inputClass }}">
-        </div>
+    <x-form.input
+        type="date"
+        name="date_from"
+        label="С даты"
+        :value="$dateFrom"
+        variant="light"
+        inputClass="!py-2"
+    />
 
-        <div>
-            <label class="block text-[11px] uppercase tracking-wider mb-1 {{ $mutedClass }}">По дату</label>
-            <input type="date" name="date_to" value="{{ $dateTo }}"
-                   class="text-sm rounded-lg border px-3 py-1.5 outline-none {{ $inputClass }}">
-        </div>
+    <x-form.input
+        type="date"
+        name="date_to"
+        label="По дату"
+        :value="$dateTo"
+        variant="light"
+        inputClass="!py-2"
+    />
 
-        <div>
-            <label class="block text-[11px] uppercase tracking-wider mb-1 {{ $mutedClass }}">Отдел</label>
-            <select name="department_id" class="text-sm rounded-lg border pl-3 pr-8 py-1.5 outline-none cursor-pointer {{ $inputClass }}">
-                <option class="bg-gray-900 text-white" value="">Все отделы</option>
-                @foreach($departments as $dept)
-                    <option class="bg-gray-900 text-white" value="{{ $dept->id }}" {{ (string) $departmentId === (string) $dept->id ? 'selected' : '' }}>{{ $dept->name }}</option>
-                @endforeach
-            </select>
-        </div>
+    <x-ui.select
+        name="department_id"
+        label="Отдел"
+        variant="light"
+        :selected="$departmentId"
+        :options="$departments->pluck('name', 'id')->prepend('Все отделы', '')"
+        class="min-w-[180px]"
+    />
 
-        @if($type !== 'departments')
-            <div>
-                <label class="block text-[11px] uppercase tracking-wider mb-1 {{ $mutedClass }}">Сотрудник</label>
-                <select name="user_id" class="text-sm rounded-lg border pl-3 pr-8 py-1.5 outline-none cursor-pointer {{ $inputClass }}">
-                    <option class="bg-gray-900 text-white" value="">Все сотрудники</option>
-                    @foreach($employees as $emp)
-                        <option class="bg-gray-900 text-white" value="{{ $emp->id }}" {{ (string) $userId === (string) $emp->id ? 'selected' : '' }}>{{ $emp->name }}</option>
-                    @endforeach
-                </select>
-            </div>
-        @endif
+    @if($type !== 'departments')
+        <x-ui.select
+            name="user_id"
+            label="Сотрудник"
+            variant="light"
+            :selected="$userId"
+            :options="$employees->pluck('name', 'id')->prepend('Все сотрудники', '')"
+            class="min-w-[190px]"
+        />
+    @endif
 
-        <button type="submit"
-                class="px-4 py-1.5 rounded-lg text-sm font-medium bg-[#16a34a] hover:bg-[#15803d] text-white transition-colors cursor-pointer">
-            Сформировать
-        </button>
-    </form>
+    <x-ui.button
+        type="submit"
+        variant="primary"
+        class="!px-4 !py-2 !rounded-lg cursor-pointer"
+    >
+        Сформировать
+    </x-ui.button>
+</form>
 
     <!-- Таблица отчёта -->
     <div class="w-full rounded-xl overflow-hidden {{ $cardClass }}">
@@ -155,4 +162,3 @@
     </div>
 </div>
 @endsection
-
