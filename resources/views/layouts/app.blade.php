@@ -502,7 +502,7 @@ media-src https://meet.jit.si https:;
     $backgroundImage = auth()->check() ? auth()->user()->background_image : null;
 @endphp
 
-<div class="flex min-h-screen main-container {{ $backgroundEnabled && $backgroundImage ? 'has-background' : '' }}"
+<div class="flex min-h-screen main-container sidebar-mode-collapsed {{ $backgroundEnabled && $backgroundImage ? 'has-background' : '' }}"
      @if($backgroundEnabled && $backgroundImage)
          style="background-image: url('{{ $backgroundImage }}')"
     @endif>

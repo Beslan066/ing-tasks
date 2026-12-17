@@ -36,11 +36,11 @@
                 </div>
             </div>
 
-            <div class="relative lg:col-span-7 lg:-mr-10 xl:-mr-16">
+           <div class="relative lg:col-span-7 lg:-mr-10 xl:-mr-16">
                 <div class="rounded-2xl p-1.5 bg-white border border-gray-200/80 shadow-2xl shadow-gray-200/60">
                     <div class="overflow-hidden rounded-xl">
-                        <video class="w-full h-auto block -my-[3%]" playsinline loop autoplay muted>
-                            <source src="/export.q.mp4" type="video/mp4">
+                        <video class="w-full h-auto block contrast-[1.001]" playsinline loop autoplay muted>
+                            <source src="/video171226.mp4" type="video/mp4">
                         </video>
                     </div>
                 </div>

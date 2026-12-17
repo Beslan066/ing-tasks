@@ -552,16 +552,12 @@
                             data-can-manage="{{ $task->author_id == auth()->id() || auth()->user()->isLeader() }}"
                         >
                             <div class="flex justify-between items-start mb-2">
-                                <a
-                                    href="/team/tasks/{{ $task->id }}"
+                                  <h4
+                                    class="font-medium cursor-pointer hover:text-blue-600 flex-1 text-[15px]"
                                     onclick="window.openTaskViewModal({{ $task->id }}, { urlPrefix: '/home' }); return false;"
                                 >
-                                    <h4
-                                        class="font-medium cursor-pointer hover:text-blue-600 flex-1 text-[15px]"
-                                    >
-                                        {{ $task->name }}
-                                    </h4>
-                                </a>
+                                    {{ $task->name }}
+                                </h4>
                                 <div class="flex items-center space-x-2">
                                     <div class="relative">
                                         <button
