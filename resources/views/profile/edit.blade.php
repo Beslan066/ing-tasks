@@ -86,7 +86,7 @@
                         </div>
                     </div>
 
-                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden hidden max-[500px]:block">
+                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden hidden max-[768px]:block">
                         <div class="border-b border-gray-200 bg-gray-50">
                             <button type="button"
                             data-accordion

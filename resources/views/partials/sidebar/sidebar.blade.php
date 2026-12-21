@@ -148,14 +148,14 @@ default => 'Базовый'
                             class="font-medium text-[16px]{{ $backgroundEnabled && $backgroundImage ? 'text-white' : '' }}">Лицензия
                             и оплата</span>
                     </a>
-                     <a href="/profile"
+                     <a href="{{route('profile.edit')}}"
                         class="nav-item flex items-center px-4 py-3 text-sidebar-text hover:text-white hover:bg-transparent/20 hover:rounded-lg {{ request()->routeIs('profile*') ? 'active' : '' }} hidden max-[500px]:flex">
                         <div
                             class="w-8 h-8 rounded-lg bg-teal-500/10 flex items-center justify-center mr-3 flex-shrink-0">
                             <i class="fas fa-user text-teal-500 text-sm"></i>
                         </div>
                         <span
-                            class="font-medium text-[16px] {{ $backgroundEnabled && $backgroundImage ? 'text-white' : '' }}">Профиль</span>
+                            class="font-medium text-[16px]{{ $backgroundEnabled && $backgroundImage ? 'text-white' : '' }}">Профиль</span>
                     </a>
                 </div>
 
