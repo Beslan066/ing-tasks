@@ -599,7 +599,7 @@ private function attachFiles(Task $task, Request $request, $user): void
         ]);
     }
 
-    
+
 public function update(Request $request, Task $task)
 {
     $user = Auth::user();

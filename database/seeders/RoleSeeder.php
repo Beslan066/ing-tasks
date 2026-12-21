@@ -23,7 +23,7 @@ class RoleSeeder extends Seeder
                 'permissions' => ['*'],
             ],
             self::ADMIN => [
-                'name' => 'Админ',
+                'name' => 'Администратор',
                 'permissions' => ['users.*', 'departments.*', 'roles.*', 'categories.*', 'tasks.*', 'reports.*'],
             ],
             self::HEAD => [

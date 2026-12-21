@@ -218,8 +218,8 @@ class User extends Authenticatable implements MustVerifyEmail
         }
 
         $roleName = trim($this->role->name);
-        // return $roleName === 'Руководитель' || $roleName === 'Администратор' ||$roleName === 'Админ'|| $roleName === 'Суперадмин';
-        return $roleName === 'Руководитель' || $roleName === 'Администратор' ||$roleName === 'Админ';
+        return $roleName === 'Руководитель' || $roleName === 'Администратор' ||$roleName === 'Админ'|| $roleName === 'Суперадмин';
+        // return $roleName === 'Руководитель' || $roleName === 'Администратор' ||$roleName === 'Админ';
     }
     /**
      * Обновленный метод - руководитель любого уровня
@@ -307,11 +307,19 @@ class User extends Authenticatable implements MustVerifyEmail
     /**
      * Проверяет, имеет ли пользователь доступ к просмотру всех задач компании
      */
-    public function canViewAllCompanyTasks(): bool
-    {
-        // Владелец компании, руководитель, менеджер - все могут создавать задачи
-        return $this->isCompanyOwner() || $this->isSupervisor() || $this->isLeader() || $this->isManagerRole();
-    }
+   public function canViewAllCompanyTasks(): bool
+{
+    // dd([
+    //     'user_id' => $this->id,
+    //     'attributes' => $this->getAttributes(),
+    //     'owner' => $this->isCompanyOwner(),
+    //     'supervisor' => $this->isSupervisor(),
+    //     'leader' => $this->isLeader(),
+    //     'manager' => $this->isManagerRole(),
+    // ]);
+
+    return $this->isCompanyOwner() || $this->isSupervisor() || $this->isLeader() || $this->isManagerRole();
+}
 
     /**
      * Получает задачи, которые пользователь может видеть

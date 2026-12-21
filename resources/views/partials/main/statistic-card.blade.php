@@ -3,7 +3,7 @@
         class="flex overflow-x-auto snap-x snap-mandatory scrollbar-none sm:grid sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 min-[1370px]:grid-cols-4 min-[1600px]:grid-cols-6 gap-3 md:gap-6 mb-6 md:mb-8 max-[500px]:no-scrollbar">
         <!-- Всего задач -->
         <div
-            class="backdrop-blur-md bg-transparent/20 rounded-lg shadow-sm md:shadow-md p-4 md:p-6 card-hover flex flex-col justify-between max-[500px]:w-[calc(45%-6px)] max-[500px]:h-[100px] shrink-0 snap-start max-[500px]:items-start max-[500px]:flex-col max-[500px]:justify-between max-[500px]:py-2">
+            class="backdrop-blur-md bg-transparent/20 rounded-lg shadow-sm md:shadow-md p-4 md:p-6 card-hover flex flex-col justify-between max-[500px]:w-[calc(45%-6px)] max-[500px]:h-[100px] shrink-0 snap-start max-[500px]:items-start max-[500px]:flex-col max-[500px]:justify-between max-[500px]:py-2 max-[500px]:min-w-[156px]">
             <div
                 class="flex items-start justify-between mb-3 md:mb-4 max-[500px]:gap-2 max-[500px]:items-center max-[500px]:mb-0">
                 <div>
@@ -26,7 +26,7 @@
 
         <!-- Назначены -->
         <div
-            class="backdrop-blur-md bg-transparent/20 rounded-lg shadow-sm md:shadow-md p-4 md:p-6 card-hover flex flex-col justify-between max-[500px]:w-[calc(45%-6px)] max-[500px]:h-[100px] shrink-0 snap-start max-[500px]:items-start max-[500px]:flex-col max-[500px]:justify-between max-[500px]:py-2">
+            class="backdrop-blur-md bg-transparent/20 rounded-lg shadow-sm md:shadow-md p-4 md:p-6 card-hover flex flex-col justify-between max-[500px]:w-[calc(45%-6px)] max-[500px]:h-[100px] shrink-0 snap-start max-[500px]:items-start max-[500px]:flex-col max-[500px]:justify-between max-[500px]:py-2 max-[500px]:min-w-[156px]">
             <div
                 class="flex items-start justify-between mb-3 md:mb-4 max-[500px]:gap-2 max-[500px]:items-center max-[500px]:mb-0">
                 <div>
@@ -42,7 +42,7 @@
 
         <!-- В работе -->
         <div
-            class="backdrop-blur-md bg-transparent/20 rounded-lg shadow-sm md:shadow-md p-4 md:p-6 card-hover flex flex-col justify-between max-[500px]:w-[calc(45%-6px)] max-[500px]:h-[100px] shrink-0 snap-start max-[500px]:items-start max-[500px]:flex-col max-[500px]:justify-between max-[500px]:py-2">
+            class="backdrop-blur-md bg-transparent/20 rounded-lg shadow-sm md:shadow-md p-4 md:p-6 card-hover flex flex-col justify-between max-[500px]:w-[calc(45%-6px)] max-[500px]:h-[100px] shrink-0 snap-start max-[500px]:items-start max-[500px]:flex-col max-[500px]:justify-between max-[500px]:py-2 max-[500px]:min-w-[156px]">
             <div
                 class="flex items-start justify-between mb-3 md:mb-4 max-[500px]:gap-2 max-[500px]:items-center max-[500px]:mb-0">
                 <div>
@@ -58,7 +58,7 @@
 
         <!-- На проверке -->
         <div
-            class="backdrop-blur-md bg-transparent/20 rounded-lg shadow-sm md:shadow-md p-4 md:p-6 card-hover flex flex-col justify-between max-[500px]:w-[calc(45%-6px)] max-[500px]:h-[100px] shrink-0 snap-start max-[500px]:items-start max-[500px]:flex-col max-[500px]:justify-between max-[500px]:py-2">
+            class="backdrop-blur-md bg-transparent/20 rounded-lg shadow-sm md:shadow-md p-4 md:p-6 card-hover flex flex-col justify-between max-[500px]:w-[calc(45%-6px)] max-[500px]:h-[100px] shrink-0 snap-start max-[500px]:items-start max-[500px]:flex-col max-[500px]:justify-between max-[500px]:py-2 max-[500px]:min-w-[156px]">
             <div
                 class="flex items-start justify-between mb-3 md:mb-4 max-[500px]:gap-2 max-[500px]:items-center max-[500px]:mb-0">
                 <div>
@@ -74,7 +74,7 @@
 
         <!-- Выполнено -->
         <div
-            class="backdrop-blur-md bg-transparent/20 rounded-lg shadow-sm md:shadow-md p-4 md:p-6 card-hover flex flex-col justify-between max-[500px]:w-[calc(45%-6px)] max-[500px]:h-[100px] shrink-0 snap-start max-[500px]:items-start max-[500px]:flex-col max-[500px]:justify-between max-[500px]:py-2">
+            class="backdrop-blur-md bg-transparent/20 rounded-lg shadow-sm md:shadow-md p-4 md:p-6 card-hover flex flex-col justify-between max-[500px]:w-[calc(45%-6px)] max-[500px]:h-[100px] shrink-0 snap-start max-[500px]:items-start max-[500px]:flex-col max-[500px]:justify-between max-[500px]:py-2 max-[500px]:min-w-[156px]">
             <div
                 class="flex items-start justify-between mb-3 md:mb-4 max-[500px]:gap-2 max-[500px]:items-center max-[500px]:mb-0">
                 <div>
@@ -90,7 +90,7 @@
 
         <!-- Просрочено -->
         <div
-            class="backdrop-blur-md bg-transparent/20 rounded-lg shadow-sm md:shadow-md p-4 md:p-6 card-hover flex flex-col justify-between max-[500px]:w-[calc(45%-6px)] max-[500px]:h-[100px] shrink-0 snap-start max-[500px]:items-start max-[500px]:flex-col max-[500px]:justify-between max-[500px]:py-2">
+            class="backdrop-blur-md bg-transparent/20 rounded-lg shadow-sm md:shadow-md p-4 md:p-6 card-hover flex flex-col justify-between max-[500px]:w-[calc(45%-6px)] max-[500px]:h-[100px] shrink-0 snap-start max-[500px]:items-start max-[500px]:flex-col max-[500px]:justify-between max-[500px]:py-2 max-[500px]:min-w-[156px]">
             <div
                 class="flex items-start justify-between mb-3 md:mb-4 max-[500px]:gap-2 max-[500px]:items-center max-[500px]:mb-0">
                 <div>
@@ -109,7 +109,7 @@
        class="flex overflow-x-auto snap-x snap-mandatory scrollbar-none sm:grid sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 min-[1370px]:grid-cols-4 min-[1600px]:grid-cols-6 gap-3 md:gap-6 mb-6 md:mb-8 max-[500px]:no-scrollbar">
         <!-- Всего задач -->
         <div
-            class=" bg-white rounded-lg shadow-sm md:shadow-md p-4 md:p-6 card-hover flex flex-col justify-between max-[500px]:items-start max-[500px]:py-2 max-[500px]:w-[calc(45%-6px)] max-[500px]:h-[100px] shrink-0 snap-start">
+            class=" bg-white rounded-lg shadow-sm md:shadow-md p-4 md:p-6 card-hover flex flex-col justify-between max-[500px]:items-start max-[500px]:py-2 max-[500px]:w-[calc(45%-6px)] max-[500px]:h-[100px] shrink-0 snap-start max-[500px]:min-w-[156px]">
             <div
                 class="flex items-start justify-between mb-3 md:mb-4 max-[500px]:gap-2 max-[500px]:items-center max-[500px]:mb-0">
                 <div>
@@ -125,7 +125,7 @@
 
         <!-- Назначены -->
         <div
-            class="bg-white rounded-lg shadow-sm md:shadow-md p-4 md:p-6 card-hover flex flex-col justify-between max-[500px]:items-start max-[500px]:py-2 max-[500px]:w-[calc(45%-6px)] max-[500px]:h-[100px] shrink-0 snap-start">
+            class="bg-white rounded-lg shadow-sm md:shadow-md p-4 md:p-6 card-hover flex flex-col justify-between max-[500px]:items-start max-[500px]:py-2 max-[500px]:w-[calc(45%-6px)] max-[500px]:h-[100px] shrink-0 snap-start max-[500px]:min-w-[156px]">
             <div
                 class="flex items-start justify-between mb-3 md:mb-4 max-[500px]:gap-2 max-[500px]:items-center max-[500px]:mb-0">
                 <div>
@@ -141,7 +141,7 @@
 
         <!-- В работе -->
         <div
-            class="backdrop-blur-md bg-white rounded-lg shadow-sm md:shadow-md p-4 md:p-6 card-hover flex flex-col justify-between max-[500px]:items-start max-[500px]:py-2 max-[500px]:w-[calc(45%-6px)] max-[500px]:h-[100px] shrink-0 snap-start">
+            class="backdrop-blur-md bg-white rounded-lg shadow-sm md:shadow-md p-4 md:p-6 card-hover flex flex-col justify-between max-[500px]:items-start max-[500px]:py-2 max-[500px]:w-[calc(45%-6px)] max-[500px]:h-[100px] shrink-0 snap-start max-[500px]:min-w-[156px]">
             <div
                 class="flex items-start justify-between mb-3 md:mb-4 max-[500px]:gap-2 max-[500px]:items-center max-[500px]:mb-0">
                 <div>
@@ -157,7 +157,7 @@
 
         <!-- На проверке -->
         <div
-            class="backdrop-blur-md bg-white rounded-lg shadow-sm md:shadow-md p-4 md:p-6 card-hover flex flex-col justify-between max-[500px]:items-start max-[500px]:py-2 max-[500px]:w-[calc(45%-6px)] max-[500px]:h-[100px] shrink-0 snap-start">
+            class="backdrop-blur-md bg-white rounded-lg shadow-sm md:shadow-md p-4 md:p-6 card-hover flex flex-col justify-between max-[500px]:items-start max-[500px]:py-2 max-[500px]:w-[calc(45%-6px)] max-[500px]:h-[100px] shrink-0 snap-start max-[500px]:min-w-[156px]">
             <div
                 class="flex items-start justify-between mb-3 md:mb-4 max-[500px]:gap-2 max-[500px]:items-center max-[500px]:mb-0">
                 <div>
@@ -173,7 +173,7 @@
 
         <!-- Выполнено -->
         <div
-            class="backdrop-blur-md bg-white rounded-lg shadow-sm md:shadow-md p-4 md:p-6 card-hover flex flex-col justify-between max-[500px]:items-start max-[500px]:py-2 max-[500px]:w-[calc(45%-6px)] max-[500px]:h-[100px] shrink-0 snap-start">
+            class="backdrop-blur-md bg-white rounded-lg shadow-sm md:shadow-md p-4 md:p-6 card-hover flex flex-col justify-between max-[500px]:items-start max-[500px]:py-2 max-[500px]:w-[calc(45%-6px)] max-[500px]:h-[100px] shrink-0 snap-start max-[500px]:min-w-[156px]">
             <div
                 class="flex items-start justify-between mb-3 md:mb-4 max-[500px]:gap-2 max-[500px]:items-center max-[500px]:mb-0">
                 <div>
@@ -189,7 +189,7 @@
 
         <!-- Просрочено -->
         <div
-            class="backdrop-blur-md bg-white rounded-lg shadow-sm md:shadow-md p-4 md:p-6 card-hover flex flex-col justify-between max-[500px]:items-start max-[500px]:py-2 max-[500px]:w-[calc(45%-6px)] max-[500px]:h-[100px] shrink-0 snap-start">
+            class="backdrop-blur-md bg-white rounded-lg shadow-sm md:shadow-md p-4 md:p-6 card-hover flex flex-col justify-between max-[500px]:items-start max-[500px]:py-2 max-[500px]:w-[calc(45%-6px)] max-[500px]:h-[100px] shrink-0 snap-start max-[500px]:min-w-[156px]">
             <div
                 class="flex items-start justify-between mb-3 md:mb-4 max-[500px]:gap-2 max-[500px]:items-center max-[500px]:mb-0">
                 <div>
@@ -204,4 +204,3 @@
         </div>
     </div>
 @endif
-

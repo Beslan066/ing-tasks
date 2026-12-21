@@ -1,7 +1,7 @@
 export function updateViewModeBeforeSubmit() {
     const mode = document
         .querySelector("#viewModeListBtn")
-        .classList.contains("bg-green-600")
+        .classList.contains("bg-emerald-500")
         ? "list"
         : "kanban";
     const filterForm = document.getElementById("filterForm");
