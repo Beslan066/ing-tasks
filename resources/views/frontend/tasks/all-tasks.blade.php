@@ -460,43 +460,10 @@ $sortKey = request('sort', 'created_at_desc');
 
     <!-- Модальные окна -->
     @include('partials.modal.task.show')
-    <div id="rejectModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50 max-[500px]:p-6">
-        <div class="bg-white rounded-lg p-6 w-full max-w-md">
-            <h3 class="text-lg font-semibold mb-4">Отказ от задачи</h3>
-            <p class="text-gray-600 mb-4">Пожалуйста, укажите причину отказа от задачи:</p>
-            <textarea id="rejectReason" placeholder="Причина отказа..."
-                class="w-full border border-gray-300 rounded-lg px-3 py-2 mb-4 h-24 resize-none"></textarea>
-            <div class="flex space-x-3">
-                <button onclick="submitRejection()" class="flex-1 bg-red-600 text-white py-2 rounded-lg hover:bg-red-700">
-                    Подтвердить отказ
-                </button>
-                <button onclick="closeRejectModal()"
-                    class="flex-1 bg-gray-300 text-gray-700 py-2 rounded-lg hover:bg-gray-400">
-                    Отмена
-                </button>
-            </div>
-        </div>
-    </div>
+    @include('partials.modal.task.reject-task')
  <!-- МОДАЛЬНОЕ ОКНО РЕДАКТИРОВАНИЯ ЗАДАЧИ  -->
    @include('partials.modal.welcome.edit-task-modal')
-    <div id="timeModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
-        <div class="bg-white rounded-lg p-6 w-full max-w-md">
-            <h3 class="text-lg font-semibold mb-4">Отправка на проверку</h3>
-            <p class="text-gray-600 mb-4">Укажите фактическое время работы над задачей:</p>
-            <input type="number" id="actualHours" step="0.5" min="0" placeholder="Часы"
-                class="w-full border border-gray-300 rounded-lg px-3 py-2 mb-4">
-            <div class="flex space-x-3">
-                <button onclick="submitForReview()"
-                    class="flex-1 bg-orange-600 text-white py-2 rounded-lg hover:bg-orange-700">
-                    Отправить на проверку
-                </button>
-                <button onclick="closeTimeModal()"
-                    class="flex-1 bg-gray-300 text-gray-700 py-2 rounded-lg hover:bg-gray-400">
-                    Отмена
-                </button>
-            </div>
-        </div>
-    </div>
+    @include('partials.modal.task.submit-for-review')
 
     <!-- Модальное окно файлового менеджера -->
      @include('partials.modal.task.task-files-edit-modal')

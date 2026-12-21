@@ -7,8 +7,8 @@
                  </div>
              </div>
 
-             <h3 class="text-xl font-bold text-center text-gray-800 mb-2">Архивация задачи</h3>
-             <p class="text-gray-600 text-center mb-6" id="archiveTaskMessage">
+             <h3 class="text-xl font-bold text-center text-gray-800 mb-2 max-[500px]:leading-[1rem]">Архивация задачи</h3>
+             <p class="text-gray-600 text-center mb-6 max-[500px]:text-[12px]" id="archiveTaskMessage">
                  Вы уверены, что хотите отправить эту задачу в архив?
              </p>
 
@@ -18,7 +18,7 @@
                          <i class="fas fa-info-circle text-yellow-400"></i>
                      </div>
                      <div class="ml-3">
-                         <p class="text-sm text-yellow-700">
+                         <p class="text-sm text-yellow-700 max-[500px]:text-[12px]">
                              Архивированные задачи можно будет восстановить на странице "Все задачи"
                          </p>
                      </div>
@@ -27,11 +27,11 @@
 
              <div class="flex space-x-3">
                  <button onclick="closeConfirmArchiveModal()"
-                     class="flex-1 px-4 py-2.5 bg-gray-100 text-gray-700 rounded-xl hover:bg-gray-200 transition font-medium">
+                     class="flex-1 px-4 py-2.5 bg-gray-100 text-gray-700 rounded-xl hover:bg-gray-200 transition font-medium max-[500px]:text-[12px]">
                      Отмена
                  </button>
                  <button onclick="confirmArchive()"
-                     class="flex-1 px-4 py-2.5 bg-yellow-500 text-white rounded-xl hover:bg-yellow-600 transition font-medium">
+                     class="flex-1 px-4 py-2.5 bg-yellow-500 text-white rounded-xl hover:bg-yellow-600 transition font-medium max-[500px]:text-[12px]">
                      <i class="fas fa-archive mr-2"></i>Архивировать
                  </button>
              </div>
