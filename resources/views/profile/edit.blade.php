@@ -10,6 +10,7 @@
                     @php
                     $securityOpen = $errors->updatePassword->isNotEmpty() || session('status') === 'password-updated';
                     $profileOpen = false;
+                     $settingsOpen = false;
                 @endphp
                         <!-- Информация профиля -->
                         <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
@@ -83,6 +84,62 @@
                                 </div>
                             </div>
                         </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden hidden max-[500px]:block">
+                        <div class="border-b border-gray-200 bg-gray-50">
+                            <button type="button"
+                            data-accordion
+                                    onclick="toggleAccordion(this)"
+                                    aria-expanded="{{ $settingsOpen ? 'true' : 'false' }}"
+                                    aria-controls="settings-body"
+                                    class="w-full flex items-center justify-between text-left focus:outline-none px-6 py-4">
+                                <span class="flex items-center">
+                                   <svg class="w-5 h-5 text-blue-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    </svg>
+                                    <span class="text-lg font-semibold text-gray-800 max-[500px]:text-[16px]">Настройки</span>
+                                </span>
+
+                                <svg data-chevron
+                                    class="w-5 h-5 text-gray-500 transition-transform duration-300 {{ $settingsOpen ? 'rotate-180' : '' }}"
+                                    fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div id="settings-body"
+                        class="grid transition-[grid-template-rows] duration-300 ease-in-out {{ $settingsOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]' }}"
+                        {{ $settingsOpen ? '' : 'inert' }}>
+                        <div class="overflow-hidden">
+                            <div class="p-4">
+                                <button type="button"
+                                    onclick="openBackgroundSelector()"
+                                    aria-label="Сменить фон"
+                                    class="w-full flex items-center justify-between p-3.5 rounded-xl bg-gray-50 hover:bg-gray-100 active:scale-[0.99] transition-all text-left group">
+
+                                    <div class="flex items-center gap-3.5">
+                                        <div class="w-10 h-10 rounded-lg bg-pink-500/10 text-pink-500 flex items-center justify-center flex-shrink-0">
+                                            <i class="fas fa-image text-base" aria-hidden="true"></i>
+                                        </div>
+                                        <div>
+                                            <div class="text-sm font-semibold text-gray-800">Изменить фон</div>
+                                            <div class="text-xs text-gray-500">Выбрать изображение или тему</div>
+                                        </div>
+                                    </div>
+
+                                    <svg class="w-5 h-5 text-gray-400 group-hover:text-gray-600 transition-colors flex-shrink-0"
+                                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
                     </div>
                 </div>
                   <!-- Боковая панель с аватаром и удалением аккаунта -->

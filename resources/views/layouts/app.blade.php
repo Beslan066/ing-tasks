@@ -2091,6 +2091,7 @@ media-src https://meet.jit.si https:;
                 const taskId = draggedTask.getAttribute('data-task');
                 // FIXME: appData нигде не создан, в консоли ошибка
                 const task = appData.tasks.find(t => t.id == taskId);
+                // const task = null;
                 if (task) {
                     task.status = status;
                 }
