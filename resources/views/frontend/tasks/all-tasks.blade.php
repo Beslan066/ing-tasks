@@ -49,9 +49,9 @@ $sortKey = request('sort', 'created_at_desc');
                             </ol>
                         </nav>
             <div class="max-[500px]:hidden">
-                   @if($backgroundEnabled && $backgroundImage)
-                    <h2 class="text-3xl font-bold text-white">Все задачи</h2>
-                    <p class="text-white text-sm">Архив всех ваших задач</p>
+                @if($backgroundEnabled && $backgroundImage)
+                <h2 class="text-3xl font-bold text-white">Все задачи</h2>
+                <p class="text-white text-sm">Архив всех ваших задач</p>
                 @else
                     <h2 class="text-3xl font-bold text-[#16a34a]">Все задачи</h2>
                     <p class="text-gray-700 text-sm">Архив всех ваших задач</p>
@@ -175,7 +175,7 @@ $sortKey = request('sort', 'created_at_desc');
                             />
                       <x-ui.select
                         id="statusFilter"
-                         variant="glass"
+                         variant="dark"
                         aria-label="Статус"
                          label="Статус"
                          teleport
@@ -185,7 +185,7 @@ $sortKey = request('sort', 'created_at_desc');
                     <x-ui.select
                         id="departmentFilter"
                         label="Отдел"
-                         variant="glass"
+                         variant="dark"
                         teleport
                         class="flex-1 min-w-[200px]"
                         :selected="$departmentKey"
@@ -195,7 +195,7 @@ $sortKey = request('sort', 'created_at_desc');
                     id="sortBy"
                     aria-label="Сортировка"
                     label="Сортировка"
-                    variant="glass"
+                    variant="dark"
                     teleport
                     onchange="sortTasks()"
                     class="w-full sm:w-72"

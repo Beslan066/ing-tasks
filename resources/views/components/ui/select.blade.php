@@ -8,8 +8,8 @@
     'emptyText'   => 'Список пуст',
     'ariaLabel'   => null,
     'required'    => false,
-     'label'       => null,
-    'variant'     => 'glass',
+    'label'       => null,
+    'variant'     => 'glass', // light | dark | glass
     'teleport'    => false,
 ])
 
@@ -28,29 +28,55 @@
         ->map(fn ($text, $value) => ['value' => (string) $value, 'label' => $text])
         ->values();
 
-    $styles = [
+    $variants = [
+        'light' => [
+            'label'        => 'text-slate-600',
+            'star'         => 'text-rose-500',
+            'button'       => 'focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 disabled:opacity-75 disabled:bg-slate-100/50',
+            'open'         => 'bg-white border-emerald-500 ring-4 ring-emerald-500/10',
+            'idle'         => 'bg-slate-50/50 focus:bg-white border-slate-200 hover:border-slate-300',
+            'value'        => 'text-slate-700',
+            'placeholder'  => 'text-slate-400',
+            'chevron'      => 'text-slate-400',
+            'chevronOpen'  => 'rotate-180',
+            'list'         => 'bg-white border-slate-200 shadow-lg shadow-slate-900/10',
+            'optionIdle'   => 'text-slate-700',
+            'optionActive' => 'bg-emerald-50 text-emerald-700',
+            'check'        => 'text-emerald-500',
+        ],
+        'dark' => [
+            'label'        => 'text-slate-300',
+            'star'         => 'text-rose-400',
+            'button'       => 'focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/20 disabled:opacity-60 disabled:bg-slate-800',
+            'open'         => 'bg-transparent/20 border-emerald-500 ring-4 ring-emerald-500/20',
+            'idle'         => 'bg-transparent/20 focus:bg-transparent border-slate-700 hover:border-slate-600',
+            'value'        => 'text-slate-100',
+            'placeholder'  => 'text-slate-500',
+            'chevron'      => 'text-slate-500',
+            'chevronOpen'  => 'rotate-180 text-slate-400',
+            'list'         => 'bg-transparent/90 border-slate-700 shadow-xl shadow-black/40',
+            'optionIdle'   => 'text-slate-200',
+            'optionActive' => 'bg-emerald-500/15 text-emerald-300',
+            'check'        => 'text-emerald-400',
+        ],
         'glass' => [
-         'label'        => 'text-white/80',
-         'star'         => 'text-rose-400',
-         'button'      => 'bg-white/10 border-white/20 text-white backdrop-blur-md focus:border-emerald-400 focus:ring-4 focus:ring-emerald-400/20 disabled:bg-white/5',
-         'idle'        => 'hover:bg-white/15 hover:border-white/30',
-         'open'        => 'bg-white/20 border-emerald-400 ring-4 ring-emerald-400/20',
-         'text'        => 'text-white',
-         'placeholder' => 'text-white/60',
-         'chevron'     => 'text-white/60',
-         ],
-         'light' => [
-         'label'        => 'text-slate-600',
-         'star'         => 'text-rose-500',
-            'button'      => 'bg-slate-50/50 border-slate-200 focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 disabled:bg-slate-100/50',
-            'idle'        => 'hover:border-slate-300',
-            'open'        => 'bg-white border-emerald-500 ring-4 ring-emerald-500/10',
-            'text'        => 'text-slate-700',
-            'placeholder' => 'text-slate-400',
-            'chevron'     => 'text-slate-400',
+            'label'        => 'text-white/80',
+            'star'         => 'text-rose-400',
+            'button'       => 'focus:border-white/40 focus:ring-4 focus:ring-white/10 disabled:opacity-50 disabled:bg-white/5',
+            'open'         => 'bg-white/15 border-white/40 ring-4 ring-white/10',
+            'idle'         => 'bg-white/10 focus:bg-white/15 border-white/20 hover:border-white/40',
+            'value'        => 'text-white',
+            'placeholder'  => 'text-white/50',
+            'chevron'      => 'text-white/60',
+            'chevronOpen'  => 'rotate-180 text-white',
+            'list'         => 'bg-neutral-900/90 backdrop-blur-xl border-white/15 shadow-2xl shadow-black/40 [scrollbar-width:thin] [scrollbar-color:rgba(255,255,255,0.25)_transparent]',
+            'optionIdle'   => 'text-white/80',
+            'optionActive' => 'bg-white/15 text-white',
+            'check'        => 'text-emerald-400',
         ],
     ];
-    $s = $styles[$variant] ?? $styles['glass'];
+
+    $t = $variants[$variant] ?? $variants['glass'];
 @endphp
 
 <div
@@ -152,16 +178,17 @@
         @scroll.window.capture="open && $event.target !== $refs.list && place()"
     @endif
     @keydown.escape="if (open) { $event.stopPropagation(); close(); $refs.button.focus() }"
-    {{ $attributes->merge(['class' => 'relative space-y-1.5']) }}
+    {{ $attributes->merge(['class' => 'space-y-1.5']) }}
 >
- @if ($label)
-        <label for="{{ $id }}-button" class="block {{ $s['label'] }} text-[13px] font-medium max-[500px]:text-[12px]">
+    @if ($label)
+        <label for="{{ $id }}-button" class="block {{ $t['label'] }} text-[13px] font-medium max-[500px]:text-[12px]">
             {{ $label }}
             @if ($required)
-                <span class="{{ $s['star'] }}">*</span>
+                <span class="{{ $t['star'] }}">*</span>
             @endif
         </label>
     @endif
+
     <input
         type="hidden"
         id="{{ $id }}"
@@ -171,88 +198,90 @@
         value="{{ $current }}"
     >
 
-    <button
-        type="button"
-        id="{{ $id }}-button"
-        x-ref="button"
-        aria-haspopup="listbox"
-        aria-controls="{{ $id }}-listbox"
-         aria-required="{{ $required ? 'true' : 'false' }}"
-        @if ($ariaLabel) aria-label="{{ $ariaLabel }}" @endif
-        :aria-expanded="open"
-        :aria-activedescendant="open ? '{{ $id }}-option-' + active : null"
-        :disabled="!options.length"
-        class="w-full px-3 py-2 flex items-center justify-between gap-3 text-left text-sm border rounded-lg focus:outline-none transition-all duration-200 disabled:opacity-75 disabled:cursor-not-allowed cursor-pointer select-none {{ $s['button'] }}"
-        :class="open ? '{{ $s['open'] }}' : '{{ $s['idle'] }}'"
-        @click="toggle()"
-        @keydown.arrow-down.prevent="open ? move(1) : show()"
-        @keydown.arrow-up.prevent="open ? move(-1) : show()"
-        @keydown.home.prevent="open && (active = 0, scrollToActive())"
-        @keydown.end.prevent="open && (active = options.length - 1, scrollToActive())"
-        @keydown.enter.prevent="open ? choose(active) : show()"
-        @keydown.space.prevent="open ? choose(active) : show()"
-        @keyup.space.prevent
-        @keydown.tab="close()"
-    >
-        <span
-            class="block truncate"
-            :class="selected ? '{{ $s['text'] }}' : '{{ $s['placeholder'] }}'"
-            x-text="options.length ? (selected ? selected.label : placeholder) : emptyText"
-        ></span>
-        <i
-            class="fas fa-chevron-down text-[10px] shrink-0 transition-transform duration-200 {{ $s['chevron'] }}"
-            :class="open && 'rotate-180'"
-        ></i>
-    </button>
-
-    @if ($teleport)
-    <template x-teleport="body">
-    @endif
-        <ul
-            id="{{ $id }}-listbox"
-            x-ref="list"
-            x-show="open"
-            style="display: none"
-            @if ($teleport)
-                :style="{
-                    left: pos.left + 'px',
-                    width: pos.width + 'px',
-                    top: pos.top !== null ? pos.top + 'px' : 'auto',
-                    bottom: pos.bottom !== null ? pos.bottom + 'px' : 'auto',
-                    maxHeight: pos.maxH + 'px',
-                }"
-                {{-- фокус может оказаться на списке (клик по скроллбару), а он вне корня --}}
-                @keydown.escape.stop="close(); $refs.button.focus()"
-            @endif
-            x-transition:enter="transition ease-out duration-150"
-            x-transition:enter-start="opacity-0 -translate-y-1"
-            x-transition:enter-end="opacity-100 translate-y-0"
-            x-transition:leave="transition ease-in duration-100"
-            x-transition:leave-start="opacity-100 translate-y-0"
-            x-transition:leave-end="opacity-0 -translate-y-1"
-            role="listbox"
-            tabindex="-1"
-            class="{{ $teleport ? 'fixed z-[60]' : 'absolute z-30 mt-1.5 w-full' }} max-h-60 overflow-auto py-1.5 bg-white border border-slate-200 rounded-xl shadow-lg shadow-slate-900/10 focus:outline-none"
+    <div class="relative">
+        <button
+            type="button"
+            id="{{ $id }}-button"
+            x-ref="button"
+            aria-haspopup="listbox"
+            aria-controls="{{ $id }}-listbox"
+            aria-required="{{ $required ? 'true' : 'false' }}"
+            @if ($ariaLabel) aria-label="{{ $ariaLabel }}" @endif
+            :aria-expanded="open"
+            :aria-activedescendant="open ? '{{ $id }}-option-' + active : null"
+            :disabled="!options.length"
+            class="w-full px-4 py-2.5 flex items-center justify-between gap-3 text-left text-sm border rounded-xl focus:outline-none transition-all duration-200 disabled:cursor-not-allowed cursor-pointer select-none {{ $t['button'] }}"
+            :class="open ? @js($t['open']) : @js($t['idle'])"
+            @click="toggle()"
+            @keydown.arrow-down.prevent="open ? move(1) : show()"
+            @keydown.arrow-up.prevent="open ? move(-1) : show()"
+            @keydown.home.prevent="open && (active = 0, scrollToActive())"
+            @keydown.end.prevent="open && (active = options.length - 1, scrollToActive())"
+            @keydown.enter.prevent="open ? choose(active) : show()"
+            @keydown.space.prevent="open ? choose(active) : show()"
+            @keyup.space.prevent
+            @keydown.tab="close()"
         >
-            <template x-for="(option, index) in options" :key="option.value">
-                <li
-                    role="option"
-                    :id="'{{ $id }}-option-' + index"
-                    :aria-selected="option.value === value"
-                    class="mx-1.5 px-3 py-2 flex items-center justify-between gap-3 rounded-lg text-sm text-slate-700 cursor-pointer"
-                    :class="{
-                        'bg-emerald-50 text-emerald-700': active === index,
-                        'font-medium': option.value === value,
+            <span
+                class="block truncate"
+                :class="selected ? @js($t['value']) : @js($t['placeholder'])"
+                x-text="options.length ? (selected ? selected.label : placeholder) : emptyText"
+            ></span>
+            <i
+                class="fas fa-chevron-down {{ $t['chevron'] }} text-[10px] shrink-0 transition-transform duration-200"
+                :class="open && @js($t['chevronOpen'])"
+            ></i>
+        </button>
+
+        @if ($teleport)
+        <template x-teleport="body">
+        @endif
+            <ul
+                id="{{ $id }}-listbox"
+                x-ref="list"
+                x-show="open"
+                style="display: none"
+                @if ($teleport)
+                    :style="{
+                        left: pos.left + 'px',
+                        width: pos.width + 'px',
+                        top: pos.top !== null ? pos.top + 'px' : 'auto',
+                        bottom: pos.bottom !== null ? pos.bottom + 'px' : 'auto',
+                        maxHeight: pos.maxH + 'px',
                     }"
-                    @click="choose(index)"
-                    @mousemove="if (active !== index) active = index"
-                >
-                    <span class="truncate" x-text="option.label"></span>
-                    <i x-show="option.value === value" class="fas fa-check text-emerald-500 text-[10px] shrink-0"></i>
-                </li>
-            </template>
-        </ul>
-    @if ($teleport)
-    </template>
-    @endif
+                    {{-- фокус может оказаться на списке (клик по скроллбару), а он вне корня --}}
+                    @keydown.escape.stop="close(); $refs.button.focus()"
+                @endif
+                x-transition:enter="transition ease-out duration-150"
+                x-transition:enter-start="opacity-0 -translate-y-1"
+                x-transition:enter-end="opacity-100 translate-y-0"
+                x-transition:leave="transition ease-in duration-100"
+                x-transition:leave-start="opacity-100 translate-y-0"
+                x-transition:leave-end="opacity-0 -translate-y-1"
+                role="listbox"
+                tabindex="-1"
+                class="{{ $teleport ? 'fixed z-[60]' : 'absolute z-30 mt-1.5 w-full' }} max-h-60 overflow-auto py-1.5 border rounded-xl focus:outline-none {{ $t['list'] }}"
+            >
+                <template x-for="(option, index) in options" :key="option.value">
+                    <li
+                        role="option"
+                        :id="'{{ $id }}-option-' + index"
+                        :aria-selected="option.value === value"
+                        class="mx-1.5 px-3 py-2 flex items-center justify-between gap-3 rounded-lg text-sm cursor-pointer transition-colors"
+                        :class="[
+                            active === index ? @js($t['optionActive']) : @js($t['optionIdle']),
+                            option.value === value && 'font-medium',
+                        ]"
+                        @click="choose(index)"
+                        @mousemove="if (active !== index) active = index"
+                    >
+                        <span class="truncate" x-text="option.label"></span>
+                        <i x-show="option.value === value" class="fas fa-check {{ $t['check'] }} text-[10px] shrink-0"></i>
+                    </li>
+                </template>
+            </ul>
+        @if ($teleport)
+        </template>
+        @endif
+    </div>
 </div>
