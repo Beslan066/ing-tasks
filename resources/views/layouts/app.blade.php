@@ -514,7 +514,7 @@ media-src https://meet.jit.si https:;
         class="flex-1 w-[calc(100%-16rem)] min-h-[calc(100vh-80px)] max-[638px]:w-full max-[500px]:pb-[20px] max-[500px]:pt-[10px] {{ $backgroundEnabled && $backgroundImage ? '' : 'bg-gray-100' }}">
 
         @include('partials.top-menu.top-menu')
-        <div class="justify-between items-center relative pr-4 pl-4 pb-6 hidden max-[638px]:flex">
+        <div class="justify-between items-center relative pr-4 pl-4 pb-6 hidden max-[638px]:!flex">
 
             <!-- Логотип -->
             <div>
@@ -2091,6 +2091,7 @@ media-src https://meet.jit.si https:;
                 const taskId = draggedTask.getAttribute('data-task');
                 // FIXME: appData нигде не создан, в консоли ошибка
                 const task = appData.tasks.find(t => t.id == taskId);
+                // const task = null;
                 if (task) {
                     task.status = status;
                 }

@@ -81,7 +81,7 @@ function dragStart(e) {
     }
 }
 
-function dragEnd(e) {
+function dragEnd() {
     finishDrag(this);
 }
 
