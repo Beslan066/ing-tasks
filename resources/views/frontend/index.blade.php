@@ -36,7 +36,7 @@
                 </div>
             </div>
 
-           <div class="relative lg:col-span-7 lg:-mr-10 xl:-mr-16">
+           <div class="relative lg:col-span-7 lg:-mr-10 xl:-mr-16 max-[500px]:hidden">
                 <div class="rounded-2xl p-1.5 bg-white border border-gray-200/80 shadow-2xl shadow-gray-200/60">
                     <div class="overflow-hidden rounded-xl">
                         <video class="w-full h-auto block contrast-[1.001]" playsinline loop autoplay muted>
@@ -506,57 +506,98 @@
     </section>
 
     <!-- ===== КОНТАКТЫ ===== -->
-    <section class="py-20 bg-gray-50/50">
-        <div class="container-wide">
-            <div class="grid lg:grid-cols-2 gap-16">
-                <div>
-                    <span class="text-[#10b981] font-semibold text-sm tracking-widest uppercase">Контакты</span>
-                    <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mt-3">
-                        Оставьте <span class="gradient-text-primary">заявку</span>
-                    </h2>
-                    <form class="mt-8 space-y-4" action="{{route('support.send')}}" method="POST" >
-                        @csrf
+    <section class="py-20 max-[500px]:py-12 bg-gray-50/50">
+    <div class="container-wide max-[500px]:px-4">
+        <div class="grid lg:grid-cols-2 gap-16 max-[500px]:gap-10">
+            <div>
+                <span class="text-[#10b981] font-semibold text-sm max-[500px]:text-xs tracking-widest uppercase">Контакты</span>
+                <h2 class="text-3xl sm:text-4xl max-[500px]:text-2xl font-bold text-gray-900 mt-3 max-[500px]:mt-2">
+                    Оставьте <span class="gradient-text-primary">заявку</span>
+                </h2>
+
+                @if(session('success'))
+                    <div class="mt-6 max-[500px]:mt-4 p-4 max-[500px]:p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm max-[500px]:text-xs">
+                        {{ session('success') }}
+                    </div>
+                @endif
+
+                <form class="mt-8 max-[500px]:mt-6 space-y-4 max-[500px]:space-y-3" action="{{ route('support.send') }}" method="POST">
+                    @csrf
+                    <div>
+                        <input type="text" name="name" value="{{ old('name') }}" placeholder="Ваше ФИО" required
+                               class="w-full px-5 py-3.5 max-[500px]:px-4 max-[500px]:py-3 max-[500px]:text-sm rounded-xl border border-gray-200 bg-white focus:border-[#10b981] focus:ring-2 focus:ring-[#10b981]/20 outline-none transition text-gray-800 placeholder:text-gray-400" />
+                        @error('name') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-4 max-[500px]:gap-3">
                         <div>
-                            <input type="text" placeholder="Ваше ФИО" name="name" required class="w-full px-5 py-3.5 rounded-xl border border-gray-200 bg-white focus:border-[#10b981] focus:ring-2 focus:ring-[#10b981]/20 outline-none transition text-gray-800 placeholder:text-gray-400" />
-                        </div>
-                        <div class="grid sm:grid-cols-2 gap-4">
-                            <input type="email" placeholder="Email" name="email" class="px-5 py-3.5 rounded-xl border border-gray-200 bg-white focus:border-[#10b981] focus:ring-2 focus:ring-[#10b981]/20 outline-none transition text-gray-800 placeholder:text-gray-400" />
-                            <input type="tel" placeholder="Номер телефона" name="phone" class="px-5 py-3.5 rounded-xl border border-gray-200 bg-white focus:border-[#10b981] focus:ring-2 focus:ring-[#10b981]/20 outline-none transition text-gray-800 placeholder:text-gray-400" />
-                        </div>
-                        <div class="">
-                            <input type="text" placeholder="Тема обращения" name="subject" class="px-5 py-3.5 rounded-xl border border-gray-200 bg-white focus:border-[#10b981] focus:ring-2 focus:ring-[#10b981]/20 outline-none transition text-gray-800 placeholder:text-gray-400" />
+                            <input type="email" name="email" value="{{ old('email') }}" placeholder="Email" required
+                                   class="w-full px-5 py-3.5 max-[500px]:px-4 max-[500px]:py-3 max-[500px]:text-sm rounded-xl border border-gray-200 bg-white focus:border-[#10b981] focus:ring-2 focus:ring-[#10b981]/20 outline-none transition text-gray-800 placeholder:text-gray-400" />
+                            @error('email') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                         </div>
                         <div>
-                            <textarea placeholder="Сообщение" name="message" rows="4" class="w-full px-5 py-3.5 rounded-xl border border-gray-200 bg-white focus:border-[#10b981] focus:ring-2 focus:ring-[#10b981]/20 outline-none transition text-gray-800 placeholder:text-gray-400 resize-none"></textarea>
+                            <input type="tel" name="phone" value="{{ old('phone') }}" placeholder="Номер телефона"
+                                   class="w-full px-5 py-3.5 max-[500px]:px-4 max-[500px]:py-3 max-[500px]:text-sm rounded-xl border border-gray-200 bg-white focus:border-[#10b981] focus:ring-2 focus:ring-[#10b981]/20 outline-none transition text-gray-800 placeholder:text-gray-400" />
+                            @error('phone') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                         </div>
-                        <div class="flex flex-wrap items-center gap-4">
-                            <label class="flex items-center gap-2 text-sm text-gray-500 cursor-pointer">
-                                <input type="checkbox" class="w-4 h-4 rounded border-gray-300 text-[#10b981] focus:ring-[#10b981]" />
-                                Согласен с <a href="{{route('terms')}}">условиями использования</a> и <a href="{{route('privacy')}}">обработкой персональных данных</a>
-                            </label>
-                            <button type="submit" class="btn-primary text-white px-8 py-3.5 rounded-xl font-semibold shadow-lg shadow-[#10b981]/25 flex items-center gap-2 ml-auto">
-                                Отправить
-                                <i data-lucide="send" class="w-4 h-4"></i>
-                            </button>
-                        </div>
-                    </form>
+                    </div>
+
+                    <div>
+                        <input type="text" name="subject" value="{{ old('subject') }}" placeholder="Тема обращения" required
+                               class="w-full px-5 py-3.5 max-[500px]:px-4 max-[500px]:py-3 max-[500px]:text-sm rounded-xl border border-gray-200 bg-white focus:border-[#10b981] focus:ring-2 focus:ring-[#10b981]/20 outline-none transition text-gray-800 placeholder:text-gray-400" />
+                        @error('subject') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                    </div>
+
+                    <div>
+                        <textarea name="message" rows="4" placeholder="Сообщение" required
+                                  class="w-full px-5 py-3.5 max-[500px]:px-4 max-[500px]:py-3 max-[500px]:text-sm rounded-xl border border-gray-200 bg-white focus:border-[#10b981] focus:ring-2 focus:ring-[#10b981]/20 outline-none transition text-gray-800 placeholder:text-gray-400 resize-none">{{ old('message') }}</textarea>
+                        @error('message') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                    </div>
+
+                    <div class="flex flex-wrap max-[500px]:flex-col items-center max-[500px]:items-stretch justify-between gap-4 pt-2 max-[500px]:pt-1">
+                        <label class="flex items-start gap-2.5 text-sm max-[500px]:text-xs text-gray-500 cursor-pointer max-w-md max-[500px]:max-w-none">
+                            <input type="checkbox" name="agreement" required
+                                   class="mt-1 max-[500px]:mt-0.5 w-4 h-4 shrink-0 rounded border-gray-300 text-[#10b981] focus:ring-[#10b981]" />
+                            <span>
+                                Согласен с <a href="{{ route('terms') }}" class="text-[#10b981] hover:underline">условиями использования</a> и <a href="{{ route('privacy') }}" class="text-[#10b981] hover:underline">обработкой персональных данных</a>
+                            </span>
+                        </label>
+
+                        <button type="submit"
+                                class="btn-primary text-white px-8 py-3.5 max-[500px]:px-6 max-[500px]:py-3 max-[500px]:text-sm rounded-xl font-semibold shadow-lg shadow-[#10b981]/25 flex items-center justify-center gap-2 ml-auto max-[500px]:ml-0 max-[500px]:w-full">
+                            Отправить
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="space-y-6 max-[500px]:space-y-4">
+                <div class="bg-white rounded-2xl max-[500px]:rounded-xl p-8 max-[500px]:p-5 border border-gray-100">
+                    <h3 class="text-lg max-[500px]:text-base font-bold text-gray-800">Наш адрес</h3>
+                    <p class="text-gray-500 max-[500px]:text-sm mt-2 max-[500px]:mt-1.5 leading-relaxed">
+                        386101, Республика Ингушетия, г. Назрань, тер. Центральный округ, пр. И. Базоркина, д. 60.
+                    </p>
                 </div>
-                <div class="space-y-6">
-                    <div class="bg-white rounded-2xl p-8 border border-gray-100">
-                        <h3 class="text-lg font-bold text-gray-800">Наш адрес</h3>
-                        <p class="text-gray-500 mt-2">386101, Республика Ингушетия, г. Назрань, тер. Центральный округ, пр. И. Базоркина, д. 60.</p>
-                    </div>
-                    <div class="bg-white rounded-2xl p-8 border border-gray-100">
-                        <h3 class="text-lg font-bold text-gray-800">Email</h3>
-                        <a href="mailto:mail@managerplus.ru" class="text-[#10b981] font-semibold hover:underline mt-2 block">info@менеджерплюс.рф</a>
-                    </div>
-                    <div class="bg-white rounded-2xl p-8 border border-gray-100">
-                        <h3 class="text-lg font-bold text-gray-800">Телефон</h3>
-                        <a href="tel:+7009423346343" class="text-[#10b981] font-semibold hover:underline mt-2 block">+7 906 791 31 31</a>
-                    </div>
+
+                <div class="bg-white rounded-2xl max-[500px]:rounded-xl p-8 max-[500px]:p-5 border border-gray-100">
+                    <h3 class="text-lg max-[500px]:text-base font-bold text-gray-800">Email</h3>
+                    <a href="mailto:info@менеджерплюс.рф"
+                       class="text-[#10b981] max-[500px]:text-sm font-semibold hover:underline mt-2 max-[500px]:mt-1.5 inline-block break-all">
+                        info@менеджерплюс.рф
+                    </a>
+                </div>
+
+                <div class="bg-white rounded-2xl max-[500px]:rounded-xl p-8 max-[500px]:p-5 border border-gray-100">
+                    <h3 class="text-lg max-[500px]:text-base font-bold text-gray-800">Телефон</h3>
+                    <a href="tel:+79067913131"
+                       class="text-[#10b981] max-[500px]:text-sm font-semibold hover:underline mt-2 max-[500px]:mt-1.5 inline-block">
+                        +7 906 791 31 31
+                    </a>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
 @endsection

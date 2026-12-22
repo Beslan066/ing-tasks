@@ -123,7 +123,7 @@
             gap: 1.5rem;
         }
     }
-    @media (max-width: 1020px) {
+    @media (max-width: 900px) {
         .top-menu__navigation {
             display: none;
         }
