@@ -67,21 +67,29 @@
                       <h2 class="text-xl font-semibold text-gray-900 dark:text-white ml-2 max-[500px]:text-base max-[500px]:ml-auto" x-text="currentMonthName"></h2>
                     </div>
                    <div class="flex gap-1 max-[500px]:w-full">
-                        <button @click="viewMode = 'month'"
-                                class="px-4 py-1.5 text-sm font-medium rounded-lg transition-colors max-[500px]:flex-1"
-                                :class="viewMode === 'month' ? 'bg-green-500 text-white' : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700'">
-                            Месяц
-                        </button>
-                        <button @click="viewMode = 'week'"
-                                class="px-4 py-1.5 text-sm font-medium rounded-lg transition-colors max-[500px]:flex-1"
-                                :class="viewMode === 'week' ? 'bg-green-500 text-white' : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700'">
-                            Неделя
-                        </button>
-                        <button @click="viewMode = 'day'"
-                                class="px-4 py-1.5 text-sm font-medium rounded-lg transition-colors max-[500px]:flex-1"
-                                :class="viewMode === 'day' ? 'bg-green-500 text-white' : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700'">
-                            День
-                        </button>
+                      <button @click="viewMode = 'month'"
+        class="px-4 py-2 rounded-xl text-[14px] font-medium transition-all focus:ring-4 focus:ring-emerald-500/20 max-[500px]:flex-1"
+        :class="viewMode === 'month'
+            ? 'bg-emerald-500 hover:bg-emerald-600 text-white shadow-sm hover:shadow-md'
+            : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700'">
+    Месяц
+</button>
+
+<button @click="viewMode = 'week'"
+        class="px-4 py-2 rounded-xl text-[14px] font-medium transition-all focus:ring-4 focus:ring-emerald-500/20 max-[500px]:flex-1"
+        :class="viewMode === 'week'
+            ? 'bg-emerald-500 hover:bg-emerald-600 text-white shadow-sm hover:shadow-md'
+            : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700'">
+    Неделя
+</button>
+
+<button @click="viewMode = 'day'"
+        class="px-4 py-2 rounded-xl text-[14px] font-medium transition-all focus:ring-4 focus:ring-emerald-500/20 max-[500px]:flex-1"
+        :class="viewMode === 'day'
+            ? 'bg-emerald-500 hover:bg-emerald-600 text-white shadow-sm hover:shadow-md'
+            : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700'">
+    День
+</button>
                     </div>
                 </div>
 
