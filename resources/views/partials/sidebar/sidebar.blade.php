@@ -128,7 +128,7 @@ default => 'Базовый'
                             class="font-medium text-[16px]{{ $backgroundEnabled && $backgroundImage ? 'text-white' : '' }}">Инструменты</span>
                     </a>
                     <a href="{{route('frontend.news.index')}}"
-                        class="nav-item flex items-center px-4 py-3 text-sidebar-text hover:text-white hover:bg-transparent/20 hover:rounded-lg {{request()->routeIs('news.index*') ? 'active' : ''}}">
+                        class="nav-item flex items-center px-4 py-3 text-sidebar-text hover:text-white hover:bg-transparent/20 hover:rounded-lg {{request()->routeIs('frontend.news.index*') ? 'active' : ''}}">
                         <div
                             class="w-8 h-8 rounded-lg bg-brown-500/10 flex items-center justify-center mr-3 flex-shrink-0">
                             <i class="fas fa-newspaper text-green-500 text-sm"></i>
@@ -139,7 +139,7 @@ default => 'Базовый'
                     </a>
 
                     <a href="{{route('licence.index')}}"
-                        class="nav-item flex items-center px-4 py-3 text-sidebar-text hover:text-white hover:bg-transparent/20 hover:rounded-lg {{request()->routeIs('license.index*') ? 'active' : ''}}">
+                        class="nav-item flex items-center px-4 py-3 text-sidebar-text hover:text-white hover:bg-transparent/20 hover:rounded-lg {{request()->routeIs('licence.index*') ? 'active' : ''}}">
                         <div
                             class="w-8 h-8 rounded-lg bg-brown-500/10 flex items-center justify-center mr-3 flex-shrink-0">
                             <i class="fas fa-credit-card text-yellow-500 text-sm"></i>

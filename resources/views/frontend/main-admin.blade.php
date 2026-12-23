@@ -401,7 +401,7 @@ $sortKey = request('sort', 'created_at') . '_' . request('order', 'desc');
                             <tbody class="bg-transparent/10">
                                 @forelse ($tasks as $task)
                                 <tr
-                                    class="hover:bg-gray-50 transition text-white hover:text-gray-900 @if($task->trashed()) bg-red-50 border-l-4 border-red-400 @endif">
+                                    class="group hover:bg-gray-50 transition text-white hover:text-gray-900 @if($task->trashed()) bg-red-50 border-l-4 border-red-400 @endif">
                                     <td
                                         class="px-3 py-4 cursor-pointer hover:text-gray-900">
                                         <div
@@ -428,7 +428,7 @@ $sortKey = request('sort', 'created_at') . '_' . request('order', 'desc');
                                                     class="flex flex-wrap gap-1 mt-2">
                                                     @if ($task->category)
                                                     <span
-                                                        class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-[{{$task->category->color}}] text-white">
+                                                        class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium group-hover:text-gray-900 bg-[{{$task->category->color}}] text-white">
                                                         {{ $task->category->name }}
                                                     </span>
                                                     @endif
@@ -578,7 +578,7 @@ $sortKey = request('sort', 'created_at') . '_' . request('order', 'desc');
                                             <!-- Кнопка с тремя точками -->
                                             <button
                                                 onclick="window.toggleDropdown(event, {{ $task->id }})"
-                                                class="text-white hover:text-gray-300 p-1 transition-colors"
+                                                class="text-white hover:text-gray-300 p-1 transition-colors group-hover:text-gray-900"
                                                 title="Действия">
                                                 <i
                                                     class="fas fa-ellipsis-v text-lg"></i>
@@ -1002,7 +1002,7 @@ $sortKey = request('sort', 'created_at') . '_' . request('order', 'desc');
                                                         class="flex flex-wrap gap-1 mt-2">
                                                         @if ($task->category)
                                                         <span
-                                                            class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-[{{$task->category->color}}] text-white">{{ $task->category->name }}</span>
+                                                            class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-[{{$task->category->color}}] text-gray-900">{{ $task->category->name }}</span>
                                                         @endif
                                                         @if ($task->rejections_count > 0)
                                                         <span
@@ -1536,10 +1536,16 @@ $sortKey = request('sort', 'created_at') . '_' . request('order', 'desc');
             <!-- Канбан доска -->
             <div class="swx-v overflow-hidden w-full">
                 <div
-                    class="swx-v-wrapper flex lg:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 max-[500px]:gap-0">
+                    class="swx-v-wrapper flex lg:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 max-[500px]:gap-0 min-[501px]:gap-6
+            min-[501px]:max-[1025px]:overflow-x-auto
+            min-[501px]:max-[1025px]:flex-nowrap
+            min-[501px]:max-[1025px]:scroll-smooth
+            min-[501px]:max-[1025px]:snap-x
+            min-[501px]:max-[1025px]:snap-mandatory
+            min-[501px]:max-[1025px]:scrollbar-hide">
                     @foreach ($statusKeys as $statusKey)
                     <div
-                        class="rounded-lg p-3 board-column {{ $backgroundEnabled && $backgroundImage ? 'bg-transparent' : 'bg-gray-50' }}"
+                        class="rounded-lg p-3 board-column min-[501px]:max-[1025px]:min-w-[300px] {{ $backgroundEnabled && $backgroundImage ? 'bg-transparent' : 'bg-gray-50' }}"
                         data-status="{{ $statusDataValues[$statusKey] }}">
                         <div
                             class="flex justify-between items-center mb-4 border-none rounded-lg p-2 canban-col-title backdrop-blur-md bg-transparent/20">
@@ -1782,10 +1788,16 @@ $sortKey = request('sort', 'created_at') . '_' . request('order', 'desc');
             <!-- Канбан доска -->
             <div class="swx-v overflow-hidden w-full">
                 <div
-                    class="swx-v-wrapper flex lg:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 max-[500px]:gap-0">
+                    class="swx-v-wrapper flex lg:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 max-[500px]:gap-0 min-[501px]:gap-6
+            min-[501px]:max-[1025px]:overflow-x-auto
+            min-[501px]:max-[1025px]:flex-nowrap
+            min-[501px]:max-[1025px]:scroll-smooth
+            min-[501px]:max-[1025px]:snap-x
+            min-[501px]:max-[1025px]:snap-mandatory
+            min-[501px]:max-[1025px]:scrollbar-hide">
                     @foreach ($statusKeys as $statusKey)
                     <div
-                        class="rounded-lg p-3 board-column {{ $backgroundEnabled && $backgroundImage ? 'bg-transparent' : 'bg-gray-50' }}"
+                        class="rounded-lg p-3 board-column min-[501px]:max-[1025px]:min-w-[300px] {{ $backgroundEnabled && $backgroundImage ? 'bg-transparent' : 'bg-gray-50' }}"
                         data-status="{{ $statusDataValues[$statusKey] }}">
                         {{-- Заголовок колонки с красным фоном для просроченных --}}
                         <div
@@ -2637,24 +2649,6 @@ $sortKey = request('sort', 'created_at') . '_' . request('order', 'desc');
     });
 
     // ==================== ФУНКЦИИ ДЛЯ СОЗДАНИЯ ЗАДАЧИ ====================
-    // function openTaskModal() { -эта функция уже есть в app.blade.php
-    //     const modal = document.getElementById('taskModal');
-    //     if (modal) modal.classList.remove('hidden');
-    //     document.body.classList.add('overflow-y-hidden')
-    //     console.log('main-admin')
-    // }
-
-    // function closeTaskModal() {-эта функция уже есть в app.blade.php
-    //     const modal = document.getElementById('taskModal');
-    //     const form = document.getElementById('taskForm');
-    //     if (modal) modal.classList.add('hidden');
-    //     if (form) form.reset();
-    //     taskSelectedFiles = [];
-    //     updateTaskSelectedFilesDisplay();
-    //     document.body.classList.remove('overflow-y-hidden')
-    //     console.log('closeTaskModal main-admin')
-    // }
-
     function updateTaskSelectedFilesDisplay() {
         const container = document.getElementById('selectedFilesContainer');
         const fileCounter = document.getElementById('fileCounter');
@@ -3500,6 +3494,37 @@ $sortKey = request('sort', 'created_at') . '_' . request('order', 'desc');
         });
     });
 </script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('filterForm');
+    if (!form) return;
+
+    const urlParams = new URLSearchParams(window.location.search);
+    let hasActiveFilters = false;
+
+    const filterFields = ['search', 'status', 'user_id', 'department_id', 'priority', 'category_id'];
+
+    filterFields.forEach((fieldName) => {
+        const paramValue = urlParams.get(fieldName);
+        if (!paramValue) return;
+
+        const input = form.querySelector(`[name="${fieldName}"]`);
+        if (input) {
+            input.value = paramValue;
+            hasActiveFilters = true;
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+            input.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+    });
+
+    if (hasActiveFilters) {
+        const filtersPanel = document.getElementById('filtersPanel');
+        if (filtersPanel) {
+            filtersPanel.classList.remove('hidden');
+        }
+    }
+});</script>
 @endpush
 
 <style>
