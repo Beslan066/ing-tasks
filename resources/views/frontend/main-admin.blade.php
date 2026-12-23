@@ -1002,7 +1002,7 @@ $sortKey = request('sort', 'created_at') . '_' . request('order', 'desc');
                                                         class="flex flex-wrap gap-1 mt-2">
                                                         @if ($task->category)
                                                         <span
-                                                            class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-[{{$task->category->color}}] text-white">{{ $task->category->name }}</span>
+                                                            class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-[{{$task->category->color}}] text-gray-900">{{ $task->category->name }}</span>
                                                         @endif
                                                         @if ($task->rejections_count > 0)
                                                         <span
@@ -1536,10 +1536,16 @@ $sortKey = request('sort', 'created_at') . '_' . request('order', 'desc');
             <!-- Канбан доска -->
             <div class="swx-v overflow-hidden w-full">
                 <div
-                    class="swx-v-wrapper flex lg:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 max-[500px]:gap-0">
+                    class="swx-v-wrapper flex lg:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 max-[500px]:gap-0 min-[501px]:gap-6
+            min-[501px]:max-[1025px]:overflow-x-auto
+            min-[501px]:max-[1025px]:flex-nowrap
+            min-[501px]:max-[1025px]:scroll-smooth
+            min-[501px]:max-[1025px]:snap-x
+            min-[501px]:max-[1025px]:snap-mandatory
+            min-[501px]:max-[1025px]:scrollbar-hide">
                     @foreach ($statusKeys as $statusKey)
                     <div
-                        class="rounded-lg p-3 board-column {{ $backgroundEnabled && $backgroundImage ? 'bg-transparent' : 'bg-gray-50' }}"
+                        class="rounded-lg p-3 board-column min-[501px]:max-[1025px]:min-w-[300px] {{ $backgroundEnabled && $backgroundImage ? 'bg-transparent' : 'bg-gray-50' }}"
                         data-status="{{ $statusDataValues[$statusKey] }}">
                         <div
                             class="flex justify-between items-center mb-4 border-none rounded-lg p-2 canban-col-title backdrop-blur-md bg-transparent/20">
@@ -1782,10 +1788,16 @@ $sortKey = request('sort', 'created_at') . '_' . request('order', 'desc');
             <!-- Канбан доска -->
             <div class="swx-v overflow-hidden w-full">
                 <div
-                    class="swx-v-wrapper flex lg:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 max-[500px]:gap-0">
+                    class="swx-v-wrapper flex lg:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 max-[500px]:gap-0 min-[501px]:gap-6
+            min-[501px]:max-[1025px]:overflow-x-auto
+            min-[501px]:max-[1025px]:flex-nowrap
+            min-[501px]:max-[1025px]:scroll-smooth
+            min-[501px]:max-[1025px]:snap-x
+            min-[501px]:max-[1025px]:snap-mandatory
+            min-[501px]:max-[1025px]:scrollbar-hide">
                     @foreach ($statusKeys as $statusKey)
                     <div
-                        class="rounded-lg p-3 board-column {{ $backgroundEnabled && $backgroundImage ? 'bg-transparent' : 'bg-gray-50' }}"
+                        class="rounded-lg p-3 board-column min-[501px]:max-[1025px]:min-w-[300px] {{ $backgroundEnabled && $backgroundImage ? 'bg-transparent' : 'bg-gray-50' }}"
                         data-status="{{ $statusDataValues[$statusKey] }}">
                         {{-- Заголовок колонки с красным фоном для просроченных --}}
                         <div
