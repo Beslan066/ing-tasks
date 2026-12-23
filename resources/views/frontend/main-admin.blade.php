@@ -401,7 +401,7 @@ $sortKey = request('sort', 'created_at') . '_' . request('order', 'desc');
                             <tbody class="bg-transparent/10">
                                 @forelse ($tasks as $task)
                                 <tr
-                                    class="hover:bg-gray-50 transition text-white hover:text-gray-900 @if($task->trashed()) bg-red-50 border-l-4 border-red-400 @endif">
+                                    class="group hover:bg-gray-50 transition text-white hover:text-gray-900 @if($task->trashed()) bg-red-50 border-l-4 border-red-400 @endif">
                                     <td
                                         class="px-3 py-4 cursor-pointer hover:text-gray-900">
                                         <div
@@ -428,7 +428,7 @@ $sortKey = request('sort', 'created_at') . '_' . request('order', 'desc');
                                                     class="flex flex-wrap gap-1 mt-2">
                                                     @if ($task->category)
                                                     <span
-                                                        class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-[{{$task->category->color}}] text-white">
+                                                        class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium group-hover:text-gray-900 bg-[{{$task->category->color}}] text-white">
                                                         {{ $task->category->name }}
                                                     </span>
                                                     @endif
@@ -578,7 +578,7 @@ $sortKey = request('sort', 'created_at') . '_' . request('order', 'desc');
                                             <!-- Кнопка с тремя точками -->
                                             <button
                                                 onclick="window.toggleDropdown(event, {{ $task->id }})"
-                                                class="text-white hover:text-gray-300 p-1 transition-colors"
+                                                class="text-white hover:text-gray-300 p-1 transition-colors group-hover:text-gray-900"
                                                 title="Действия">
                                                 <i
                                                     class="fas fa-ellipsis-v text-lg"></i>
@@ -2649,24 +2649,6 @@ $sortKey = request('sort', 'created_at') . '_' . request('order', 'desc');
     });
 
     // ==================== ФУНКЦИИ ДЛЯ СОЗДАНИЯ ЗАДАЧИ ====================
-    // function openTaskModal() { -эта функция уже есть в app.blade.php
-    //     const modal = document.getElementById('taskModal');
-    //     if (modal) modal.classList.remove('hidden');
-    //     document.body.classList.add('overflow-y-hidden')
-    //     console.log('main-admin')
-    // }
-
-    // function closeTaskModal() {-эта функция уже есть в app.blade.php
-    //     const modal = document.getElementById('taskModal');
-    //     const form = document.getElementById('taskForm');
-    //     if (modal) modal.classList.add('hidden');
-    //     if (form) form.reset();
-    //     taskSelectedFiles = [];
-    //     updateTaskSelectedFilesDisplay();
-    //     document.body.classList.remove('overflow-y-hidden')
-    //     console.log('closeTaskModal main-admin')
-    // }
-
     function updateTaskSelectedFilesDisplay() {
         const container = document.getElementById('selectedFilesContainer');
         const fileCounter = document.getElementById('fileCounter');
@@ -3512,6 +3494,37 @@ $sortKey = request('sort', 'created_at') . '_' . request('order', 'desc');
         });
     });
 </script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('filterForm');
+    if (!form) return;
+
+    const urlParams = new URLSearchParams(window.location.search);
+    let hasActiveFilters = false;
+
+    const filterFields = ['search', 'status', 'user_id', 'department_id', 'priority', 'category_id'];
+
+    filterFields.forEach((fieldName) => {
+        const paramValue = urlParams.get(fieldName);
+        if (!paramValue) return;
+
+        const input = form.querySelector(`[name="${fieldName}"]`);
+        if (input) {
+            input.value = paramValue;
+            hasActiveFilters = true;
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+            input.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+    });
+
+    if (hasActiveFilters) {
+        const filtersPanel = document.getElementById('filtersPanel');
+        if (filtersPanel) {
+            filtersPanel.classList.remove('hidden');
+        }
+    }
+});</script>
 @endpush
 
 <style>
