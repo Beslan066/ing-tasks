@@ -67,7 +67,58 @@
     </div>
 
     <!-- Панель фильтров -->
-    <form method="GET" action="{{ route('reports.index') }}" class="bg-white border border-slate-200 shadow-sm rounded-xl p-4 mb-6 flex flex-wrap items-end gap-3 print:hidden">
+     @if($hasBg)
+     <form method="GET" action="{{ route('reports.index') }}" class="relative z-20 backdrop-blur-md bg-black/20 shadow-sm rounded-xl p-4 mb-6 flex flex-wrap items-end gap-3 print:hidden">
+    <input type="hidden" name="type" value="{{ $type }}">
+
+    <x-form.input
+        type="date"
+        name="date_from"
+        label="С даты"
+        :value="$dateFrom"
+        variant="dark"
+        inputClass="!py-2"
+    />
+
+    <x-form.input
+        type="date"
+        name="date_to"
+        label="По дату"
+        :value="$dateTo"
+        variant="dark"
+        inputClass="!py-2"
+    />
+
+    <x-ui.select
+        name="department_id"
+        label="Отдел"
+        variant="dark"
+        :selected="$departmentId"
+        :options="$departments->pluck('name', 'id')->prepend('Все отделы', '')"
+        class="min-w-[180px]"
+    />
+
+    @if($type !== 'departments')
+        <x-ui.select
+            name="user_id"
+            label="Сотрудник"
+            variant="dark"
+            :selected="$userId"
+            :options="$employees->pluck('name', 'id')->prepend('Все сотрудники', '')"
+            class="min-w-[190px]"
+        />
+    @endif
+
+    <x-ui.button
+        type="submit"
+        variant="primary"
+        class="!px-4 !py-2 !rounded-lg cursor-pointer"
+    >
+        Сформировать
+    </x-ui.button>
+</form>
+@else
+    <form method="GET" action="{{ route('reports.index') }}" class="relative z-20 bg-white border border-slate-200 shadow-sm rounded-xl p-4 mb-6 flex flex-wrap items-end gap-3 print:hidden">
     <input type="hidden" name="type" value="{{ $type }}">
 
     <x-form.input
@@ -116,7 +167,7 @@
         Сформировать
     </x-ui.button>
 </form>
-
+@endif
     <!-- Таблица отчёта -->
     <div class="w-full rounded-xl overflow-hidden {{ $cardClass }}">
         <div class="px-5 py-3.5 flex items-center justify-between border-b {{ $hasBg ? 'border-white/10 bg-white/5' : 'border-gray-200/80 bg-gray-50/70' }}">

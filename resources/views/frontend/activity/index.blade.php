@@ -40,7 +40,7 @@
         <div class="flex flex-wrap items-end gap-2.5">
             <x-ui.select
                 id="action-filter"
-                :variant="$hasBg ? 'glass' : 'light'"
+                :variant="$hasBg ? 'dark' : 'light'"
                 :selected="request('action', 'all')"
                 :options="[
                     'all'            => 'Все события',
@@ -55,7 +55,7 @@
             @if(isset($users) && $users->count() > 0)
                 <x-ui.select
                     id="user-filter"
-                    :variant="$hasBg ? 'glass' : 'light'"
+                    :variant="$hasBg ? 'dark' : 'light'"
                     :selected="request('user_id', '')"
                     :options="$users->pluck('name', 'id')->prepend('Все сотрудники', '')"
                     class="min-w-[190px]"
