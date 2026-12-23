@@ -30,9 +30,9 @@
             <p class="text-sm mt-1 {{ $subtitleClass }}">Формирование сводных таблиц и выгрузка данных по компании</p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2.5">
+        <div class="flex flex-wrap items-center gap-2.5 max-[500px]:flex-nowrap">
             <a href="{{ request()->fullUrlWithQuery(['export' => 'csv']) }}"
-                class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-[14px] font-medium bg-emerald-500 hover:bg-emerald-600 text-white focus:outline-none focus:ring-4 focus:ring-emerald-500/20 shadow-sm hover:shadow-md transition-all duration-200 max-[500px]:w-full">
+                class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-[14px] font-medium bg-emerald-500 hover:bg-emerald-600 text-white focus:outline-none focus:ring-4 focus:ring-emerald-500/20 shadow-sm hover:shadow-md transition-all duration-200 max-[500px]:basis-1/2">
                     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
                     </svg>
@@ -40,7 +40,7 @@
                 </a>
 
             <button type="button" onclick="window.print()"
-                    class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition-colors cursor-pointer">
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition-colors cursor-pointer max-[500px]:basis-1/2 max-[500px]:px-5 max-[500px]:py-2.5 max-[500px]:justify-center">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
                 </svg>
@@ -68,7 +68,7 @@
 
     <!-- Панель фильтров -->
      @if($hasBg)
-     <form method="GET" action="{{ route('reports.index') }}" class="relative z-20 backdrop-blur-md bg-black/20 shadow-sm rounded-xl p-4 mb-6 flex flex-wrap items-end gap-3 print:hidden">
+     <form method="GET" action="{{ route('reports.index') }}" class="relative z-[9] backdrop-blur-md bg-black/20 shadow-sm rounded-xl p-4 mb-6 flex flex-wrap items-end gap-3 print:hidden">
     <input type="hidden" name="type" value="{{ $type }}">
 
     <x-form.input
@@ -78,6 +78,7 @@
         :value="$dateFrom"
         variant="dark"
         inputClass="!py-2"
+        class="w-full"
     />
 
     <x-form.input
@@ -87,6 +88,7 @@
         :value="$dateTo"
         variant="dark"
         inputClass="!py-2"
+        class="w-full"
     />
 
     <x-ui.select
@@ -95,7 +97,7 @@
         variant="dark"
         :selected="$departmentId"
         :options="$departments->pluck('name', 'id')->prepend('Все отделы', '')"
-        class="min-w-[180px]"
+        class="min-w-[180px] w-full"
     />
 
     @if($type !== 'departments')
@@ -105,7 +107,7 @@
             variant="dark"
             :selected="$userId"
             :options="$employees->pluck('name', 'id')->prepend('Все сотрудники', '')"
-            class="min-w-[190px]"
+            class="min-w-[190px] w-full"
         />
     @endif
 
@@ -118,7 +120,7 @@
     </x-ui.button>
 </form>
 @else
-    <form method="GET" action="{{ route('reports.index') }}" class="relative z-20 bg-white border border-slate-200 shadow-sm rounded-xl p-4 mb-6 flex flex-wrap items-end gap-3 print:hidden">
+    <form method="GET" action="{{ route('reports.index') }}" class="relative z-[9] bg-white border border-slate-200 shadow-sm rounded-xl p-4 mb-6 flex flex-wrap items-end gap-3 print:hidden">
     <input type="hidden" name="type" value="{{ $type }}">
 
     <x-form.input
@@ -128,6 +130,7 @@
         :value="$dateFrom"
         variant="light"
         inputClass="!py-2"
+        class="w-full"
     />
 
     <x-form.input
@@ -137,6 +140,7 @@
         :value="$dateTo"
         variant="light"
         inputClass="!py-2"
+        class="w-full"
     />
 
     <x-ui.select
@@ -145,7 +149,7 @@
         variant="light"
         :selected="$departmentId"
         :options="$departments->pluck('name', 'id')->prepend('Все отделы', '')"
-        class="min-w-[180px]"
+        class="min-w-[180px] w-full"
     />
 
     @if($type !== 'departments')
@@ -155,7 +159,7 @@
             variant="light"
             :selected="$userId"
             :options="$employees->pluck('name', 'id')->prepend('Все сотрудники', '')"
-            class="min-w-[190px]"
+            class="min-w-[190px] w-full"
         />
     @endif
 
