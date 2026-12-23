@@ -48,8 +48,8 @@
         <div class="w-full">
             <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
                 <!-- Панель управления -->
-                <div class="flex flex-wrap items-center justify-between gap-4 p-4 border-b border-gray-200 dark:border-gray-700">
-                    <div class="flex items-center gap-3">
+                <div class="flex flex-wrap items-center justify-between gap-4 p-4 max-[500px]:gap-2 max-[500px]:p-2 border-b border-gray-200 dark:border-gray-700">
+                    <div class="flex items-center gap-3 max-[500px]:gap-1 max-[500px]:w-full">
                         <button @click="prevMonth()" class="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full transition-colors">
                             <svg class="w-5 h-5 text-gray-600 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
@@ -61,24 +61,24 @@
                             </svg>
                         </button>
                         <button @click="goToday()"
-                                class="px-4 py-1.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors border border-gray-300 dark:border-gray-600">
+                                class="px-4 py-1.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors border border-gray-300 dark:border-gray-600 max-[500px]:px-2 max-[500px]:text-xs">
                             Сегодня
                         </button>
-                        <h2 class="text-xl font-semibold text-gray-900 dark:text-white ml-2" x-text="currentMonthName"></h2>
+                      <h2 class="text-xl font-semibold text-gray-900 dark:text-white ml-2 max-[500px]:text-base max-[500px]:ml-auto" x-text="currentMonthName"></h2>
                     </div>
-                    <div class="flex gap-1">
+                   <div class="flex gap-1 max-[500px]:w-full">
                         <button @click="viewMode = 'month'"
-                                class="px-4 py-1.5 text-sm font-medium rounded-lg transition-colors"
+                                class="px-4 py-1.5 text-sm font-medium rounded-lg transition-colors max-[500px]:flex-1"
                                 :class="viewMode === 'month' ? 'bg-green-500 text-white' : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700'">
                             Месяц
                         </button>
                         <button @click="viewMode = 'week'"
-                                class="px-4 py-1.5 text-sm font-medium rounded-lg transition-colors"
+                                class="px-4 py-1.5 text-sm font-medium rounded-lg transition-colors max-[500px]:flex-1"
                                 :class="viewMode === 'week' ? 'bg-green-500 text-white' : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700'">
                             Неделя
                         </button>
                         <button @click="viewMode = 'day'"
-                                class="px-4 py-1.5 text-sm font-medium rounded-lg transition-colors"
+                                class="px-4 py-1.5 text-sm font-medium rounded-lg transition-colors max-[500px]:flex-1"
                                 :class="viewMode === 'day' ? 'bg-green-500 text-white' : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700'">
                             День
                         </button>
@@ -86,11 +86,11 @@
                 </div>
 
                 <!-- Сетка календаря -->
-                <div class="p-4">
+                <div class="p-4 max-[500px]:p-1">
                     <!-- Дни недели -->
-                    <div class="grid grid-cols-7 gap-1 mb-2">
+                    <div class="grid grid-cols-7 gap-1 mb-2 max-[500px]:gap-0.5">
                         <template x-for="day in ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс']" :key="day">
-                            <div class="text-center text-sm font-medium text-gray-500 dark:text-gray-400 py-2">
+                            <div class="text-center text-sm font-medium text-gray-500 dark:text-gray-400 py-2 max-[500px]:text-xs">
                                 <span x-text="day"></span>
                             </div>
                         </template>
@@ -99,37 +99,34 @@
                     <!-- Ячейки дней -->
                     <div class="flex flex-col gap-1">
                         <template x-for="(week, weekIndex) in calendarDays" :key="weekIndex">
-                            <div class="grid grid-cols-7 gap-1">
+                            <div class="grid grid-cols-7 gap-1 max-[500px]:gap-0.5">
                                 <template x-for="(day, dayIndex) in week" :key="dayIndex">
                                     <div @click="day.date && openDayModal(day)"
-                                         class="min-h-[100px] p-1 rounded-lg transition-all cursor-pointer"
+                                         class="min-h-[100px] p-1 rounded-lg transition-all cursor-pointer min-w-0 max-[500px]:min-h-[56px] max-[500px]:p-0.5 max-[500px]:rounded-md"
                                          :class="{
                                             'bg-green-50 dark:bg-green-900/20 border-2 border-green-500': day.isToday,
                                             'bg-gray-50 dark:bg-gray-700/30': !day.isToday && day.date,
                                             'opacity-40': !day.date,
                                             'hover:bg-gray-100 dark:hover:bg-gray-700/50': day.date
                                         }">
-                                        <div class="flex justify-between items-start">
-                                            <span class="text-sm font-medium p-1 rounded-full"
+                                        <div class="flex justify-between items-start max-[500px]:flex-col max-[500px]:items-center">
+                                            <span class="text-sm font-medium p-1 rounded-full max-[500px]:text-xs"
                                                   :class="{
-                                                      'bg-green-500 text-white w-8 h-8 flex items-center justify-center': day.isToday,
+                                                      'bg-green-500 text-white w-8 h-8 max-[500px]:w-6 max-[500px]:h-6 flex items-center justify-center': day.isToday,
                                                       'text-gray-700 dark:text-gray-300': !day.isToday && day.date,
                                                       'text-gray-400 dark:text-gray-600': !day.date
                                                   }"
                                                   x-text="day.day"></span>
                                             <span x-show="day.eventCount > 0"
-                                                  class="text-xs bg-red-500 text-white rounded-full px-1.5 py-0.5"
+                                                  class="text-xs bg-red-500 text-white rounded-full px-1.5 py-0.5 max-[500px]:text-[10px] max-[500px]:leading-none max-[500px]:px-1"
                                                   x-text="day.eventCount"></span>
                                         </div>
                                         <div class="mt-1 space-y-0.5">
                                             <template x-for="event in day.events" :key="event.id">
                                                 <div @click.stop="openEventModal(event)"
-                                                     class="text-xs px-1.5 py-0.5 rounded truncate cursor-pointer hover:opacity-80 transition-opacity"
-                                                     :style="{
-                                                        backgroundColor: event.color || '#3B82F6',
-                                                        color: 'white'
-                                                    }"
-                                                     x-text="event.title">
+                                                    class="text-xs px-1.5 py-0.5 rounded truncate cursor-pointer hover:opacity-80 transition-opacity max-[500px]:h-1 max-[500px]:p-0 max-[500px]:text-[0px] max-[500px]:pointer-events-none"
+                                                    :style="{ backgroundColor: event.color || '#3B82F6', color: 'white' }"
+                                                    x-text="event.title">
                                                 </div>
                                             </template>
                                         </div>
