@@ -384,16 +384,16 @@
     </div>
 
     <!-- Доска с задачами -->
-    <div class="sw-v overflow-hidden w-full">
-        <div
-            class="sw-v-wrapper flex lg:grid lg:grid-cols-4 xl:grid-cols-4 gap-0 min-[501px]:gap-6
-            min-[501px]:max-[1080px]:overflow-x-auto
-            min-[501px]:max-[1080px]:flex-nowrap
-            min-[501px]:max-[1080px]:scroll-smooth
-            min-[501px]:max-[1080px]:snap-x
-            min-[501px]:max-[1080px]:snap-mandatory
-            min-[501px]:max-[1080px]:scrollbar-hide"
-        >
+   <div class="sw-v overflow-hidden w-full">
+    <div
+        class="sw-v-wrapper flex min-[1081px]:!grid min-[1081px]:grid-cols-4 gap-0 min-[501px]:gap-6
+        min-[501px]:max-[1080px]:overflow-x-auto
+        min-[501px]:max-[1080px]:flex-nowrap
+        min-[501px]:max-[1080px]:scroll-smooth
+        min-[501px]:max-[1080px]:snap-x
+        min-[501px]:max-[1080px]:snap-mandatory
+        min-[501px]:max-[1080px]:scrollbar-hide"
+    >
             <!-- Колонка "Новые" -->
             <div
                 class="rounded-lg p-4 board-column bg-transparent min-[501px]:max-[1080px]:min-w-[300px] max-[600px]:p-0"
