@@ -120,3 +120,37 @@
         -webkit-touch-callout: none !important;
     }
 }
+@media (min-width: 501px) and (max-width: 1080px) {
+    .board-scroll {
+        overflow-x: auto !important;
+overflow-y: hidden !important;
+        padding-bottom: 8px;
+        scrollbar-width: auto !important;
+        scrollbar-color: auto !important;
+    }
+
+    .board-scroll::-webkit-scrollbar {
+        display: block !important;
+        -webkit-appearance: none;
+        width: 4px;
+        height: 4px !important;
+    }
+    .board-scroll::-webkit-scrollbar-track,
+    .board-scroll::-webkit-scrollbar-corner {
+        background: transparent;
+    }
+    .board-scroll::-webkit-scrollbar-thumb {
+        background: rgba(128, 128, 128, 0.5);
+        border-radius: 999px;
+    }
+    .board-scroll::-webkit-scrollbar-thumb:hover {
+        background: rgba(128, 128, 128, 0.8);
+    }
+
+    @supports not selector(::-webkit-scrollbar) {
+        .board-scroll {
+            scrollbar-width: thin !important;
+            scrollbar-color: rgba(128, 128, 128, 0.5) transparent !important;
+        }
+    }
+}

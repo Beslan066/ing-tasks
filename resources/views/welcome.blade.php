@@ -385,15 +385,14 @@
 
     <!-- Доска с задачами -->
    <div class="sw-v overflow-hidden w-full">
-    <div
-        class="sw-v-wrapper flex min-[1081px]:!grid min-[1081px]:grid-cols-4 gap-0 min-[501px]:gap-6
-        min-[501px]:max-[1080px]:overflow-x-auto
-        min-[501px]:max-[1080px]:flex-nowrap
-        min-[501px]:max-[1080px]:scroll-smooth
-        min-[501px]:max-[1080px]:snap-x
-        min-[501px]:max-[1080px]:snap-mandatory
-        min-[501px]:max-[1080px]:scrollbar-hide"
-    >
+   <div
+    class="sw-v-wrapper board-scroll flex min-[1081px]:!grid min-[1081px]:grid-cols-4 gap-0 min-[501px]:gap-6
+    min-[501px]:max-[1080px]:overflow-x-auto
+    min-[501px]:max-[1080px]:flex-nowrap
+    min-[501px]:max-[1080px]:scroll-smooth
+    min-[501px]:max-[1080px]:snap-x
+    min-[501px]:max-[1080px]:snap-mandatory"
+>
             <!-- Колонка "Новые" -->
             <div
                 class="rounded-lg p-4 board-column bg-transparent min-[501px]:max-[1080px]:min-w-[300px] max-[600px]:p-0"
@@ -1731,4 +1730,56 @@
             }
         });
     </script>
+    <script>
+    (() => {
+    const ZONE = 150;
+    const SPEED = 18;
+
+    let board = null, x = 0, lastMove = 0, frame = null;
+
+    function stop() {
+        cancelAnimationFrame(frame);
+        frame = null;
+        if (board) {
+            board.style.scrollSnapType = '';
+            board.style.scrollBehavior = '';
+        }
+        board = null;
+    }
+
+    function tick() {
+        if (performance.now() - lastMove > 200) return stop();
+
+        const { left, right } = board.getBoundingClientRect();
+        const toLeft = Math.max(0, Math.min(1, (left + ZONE - x) / ZONE));
+        const toRight = Math.max(0, Math.min(1, (x - (right - ZONE)) / ZONE));
+        board.scrollLeft += (toRight - toLeft) * SPEED;
+
+        frame = requestAnimationFrame(tick);
+    }
+
+    let dragging = false;
+
+    document.addEventListener('dragstart', e => {
+        dragging = !!e.target.closest?.('.task-card');
+    });
+
+    document.addEventListener('dragover', e => {
+        if (!dragging) return;
+        x = e.clientX;
+        lastMove = performance.now();
+
+        if (!frame) {
+            board = document.querySelector('.board-scroll');
+            if (!board) return;
+            board.style.scrollSnapType = 'none';
+            board.style.scrollBehavior = 'auto';
+            frame = requestAnimationFrame(tick);
+        }
+    });
+
+    ['drop', 'dragend'].forEach(type =>
+        document.addEventListener(type, () => { dragging = false; stop(); }, true)
+    );
+})();</script>
 @endpush
