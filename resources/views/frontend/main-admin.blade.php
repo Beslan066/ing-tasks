@@ -347,7 +347,7 @@ $sortKey = request('sort', 'created_at') . '_' . request('order', 'desc');
 
                     <x-ui.select
                         id="sortSelect"
-                         variant="glass"
+                         variant="dark"
                         aria-label="Сортировка задач"
                         class="w-full sm:w-52"
                         :selected="$sortKey"

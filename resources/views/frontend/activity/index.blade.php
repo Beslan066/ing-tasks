@@ -37,10 +37,10 @@
             <p class="text-sm mt-1 {{ $subtitleClass }}">История изменений и действий в компании</p>
         </div>
 
-        <div class="flex flex-wrap items-end gap-2.5">
+        <div class="flex flex-wrap items-end gap-2.5 max-[420px]:flex-nowrap max-[350px]:flex-wrap">
             <x-ui.select
                 id="action-filter"
-                :variant="$hasBg ? 'glass' : 'light'"
+                :variant="$hasBg ? 'dark' : 'light'"
                 :selected="request('action', 'all')"
                 :options="[
                     'all'            => 'Все события',
@@ -49,16 +49,17 @@
                     'task_assigned'  => 'Назначения',
                     'task_deleted'   => 'Удаление',
                 ]"
-                class="min-w-[180px]"
+                class="max-[420px]:basis-[50%] max-[420px]:shrink max-[350px]:basis-full max-[350px]:shrink-0"
             />
 
             @if(isset($users) && $users->count() > 0)
                 <x-ui.select
                     id="user-filter"
-                    :variant="$hasBg ? 'glass' : 'light'"
+                    :variant="$hasBg ? 'dark' : 'light'"
                     :selected="request('user_id', '')"
                     :options="$users->pluck('name', 'id')->prepend('Все сотрудники', '')"
-                    class="min-w-[190px]"
+                    class="max-[420px]:basis-[50%] max-[420px]:shrink max-[350px]:basis-full max-[350px]:shrink-0"
+
                 />
             @endif
 

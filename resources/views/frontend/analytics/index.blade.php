@@ -33,6 +33,21 @@
 
         <!-- Панель фильтров справа -->
             <div class="flex flex-wrap items-center gap-2.5">
+                @if($hasBg)
+                <x-ui.select
+                    id="period-filter"
+                    variant="dark"
+                    :selected="request('period', '30')"
+                    :options="[
+                        '7'   => 'За 7 дней',
+                        '30'  => 'За 30 дней',
+                        '90'  => 'За квартал',
+                        'all' => 'За всё время',
+                    ]"
+                    @change="applyAnalyticsFilter()"
+                    class="min-w-[160px]"
+                />
+                @else
                 <x-ui.select
                     id="period-filter"
                     variant="light"
@@ -46,9 +61,20 @@
                     @change="applyAnalyticsFilter()"
                     class="min-w-[160px]"
                 />
+                @endif
 
                 @if(isset($departments) && $departments->count() > 0)
+                 @if($hasBg)
                     <x-ui.select
+                        id="department-filter"
+                       variant="dark"
+                        :selected="request('department_id', '')"
+                        :options="$departments->pluck('name', 'id')->prepend('Все отделы', '')"
+                        @change="applyAnalyticsFilter()"
+                        class="min-w-[180px]"
+                    />
+                     @else
+                     <x-ui.select
                         id="department-filter"
                         variant="light"
                         :selected="request('department_id', '')"
@@ -56,6 +82,7 @@
                         @change="applyAnalyticsFilter()"
                         class="min-w-[180px]"
                     />
+                     @endif
                 @endif
             </div>
     </div>
