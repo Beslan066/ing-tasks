@@ -163,7 +163,7 @@ $sortKey = request('sort', 'created_at_desc');
 
 @if($backgroundEnabled && $backgroundImage)
     <div id="filtersPanel"
-        class="backdrop-blur-md bg-transparent/20 rounded-lg shadow mb-6 p-4 hidden transition-all duration-300 relative z-20">
+        class="backdrop-blur-md bg-transparent/20 rounded-lg shadow mb-6 p-4 hidden transition-all duration-300 relative z-[4]">
         <div class="flex flex-wrap gap-4">
 
                         <x-form.input
@@ -172,6 +172,7 @@ $sortKey = request('sort', 'created_at_desc');
                                 placeholder="Поиск по названию или описанию..."
                                 :required="false"
                                 variant="dark"
+                                class="flex-1 min-w-[250px]"
                             />
                       <x-ui.select
                         id="statusFilter"
@@ -219,7 +220,7 @@ $sortKey = request('sort', 'created_at_desc');
 
             </div>
         @else
-            <div id="filtersPanel" class="bg-white rounded-lg shadow mb-6 p-4 hidden transition-all duration-300">
+            <div id="filtersPanel" class="bg-white rounded-lg shadow mb-6 p-4 hidden transition-all duration-300 relative z-[4]">
                 <div class="flex flex-wrap gap-4">
                        <x-form.input
                 name="searchTask"
@@ -227,20 +228,21 @@ $sortKey = request('sort', 'created_at_desc');
                 placeholder="Поиск по названию или описанию..."
                 :required="false"
                 variant="light"
+                class="flex-1"
             />
                 <x-ui.select
                         id="statusFilter"
-                         variant="light"
+                        variant="light"
                         aria-label="Статус"
                         teleport
-                         label="Статус"
+                        label="Статус"
                         class="w-full sm:w-52"
                         :selected="$statusKey"
                         :options="$statusOptions" />
                     <x-ui.select
                         id="departmentFilter"
                         label="Отдел"
-                         variant="light"
+                        variant="light"
                         teleport
                         class="flex-1 min-w-[200px]"
                         :selected="$departmentKey"
@@ -249,8 +251,8 @@ $sortKey = request('sort', 'created_at_desc');
                 <x-ui.select
                     id="sortBy"
                     aria-label="Сортировка"
-                       label="Сортировка"
-                   variant="light"
+                    label="Сортировка"
+                    variant="light"
                     teleport
                     onchange="sortTasks()"
                     class="w-full sm:w-72"

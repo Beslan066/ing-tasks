@@ -142,7 +142,7 @@
 
         @if($backgroundEnabled && $backgroundImage)
             <div id="filtersPanel"
-                class="backdrop-blur-md bg-transparent/20 rounded-lg shadow mb-6 p-4 hidden transition-all duration-300 relative z-20">
+                class="backdrop-blur-md bg-transparent/20 rounded-lg shadow mb-6 p-4 hidden transition-all duration-300 relative z-[4]">
                 <div class="flex flex-wrap gap-4">
 
                     <div class="flex-[2] min-w-[250px]">
@@ -181,7 +181,7 @@
                 </div>
             </div>
         @else
-            <div id="filtersPanel" class="bg-white rounded-lg shadow mb-6 p-4 hidden transition-all duration-300 relative z-20">
+            <div id="filtersPanel" class="bg-white rounded-lg shadow mb-6 p-4 hidden transition-all duration-300 relative z-[4]">
                 <div class="flex flex-wrap gap-4">
                     <div class="flex-[2] min-w-[250px]">
                         <label for="searchTask" class="block text-[13px] font-medium text-slate-600 mb-1.5">Поиск</label>

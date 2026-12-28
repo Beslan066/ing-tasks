@@ -132,7 +132,7 @@
                 <!-- Выпадающая панель фильтров -->
                 <div
                     id="filtersDropdown"
-                    class="hidden absolute left-0 top-full mt-2 w-80 bg-white rounded-lg shadow-xl border z-50 max-[500px]:w-[95vw] max-[500px]:left-[-100%] max-[500px]:transform max-[500px]:translate-x-[5%] max-[450px]:left-[-0%] max-[450px]:translate-x-[0%]"
+                    class="hidden absolute left-0 top-full mt-2 w-80 bg-white rounded-lg shadow-xl border z-[3] max-[500px]:w-[95vw] max-[500px]:left-[-100%] max-[500px]:transform max-[500px]:translate-x-[5%] max-[450px]:left-[-0%] max-[450px]:translate-x-[0%]"
                 >
                     <div class="p-4 border-b border-gray-100">
                         <div class="flex justify-between items-center">
