@@ -34,28 +34,28 @@ media-src https://meet.jit.si https:;
         * {
             font-family: "Inter", sans-serif;
         }
-    html, body {
-    ::-webkit-scrollbar {
-        display: none;
-    }
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-}
-.scrollbar-none::-webkit-scrollbar {
-    display: none; /* Скрывает скроллбар в Chrome, Safari и Opera */
-}
-.scrollbar-none {
--ms-overflow-style: none;  /* Скрывает скроллбар в IE и Edge */
-    scrollbar-width: none;
-}
-   .no-scrollbar {
-    -ms-overflow-style: none;  /* Скрывает скроллбар в IE и Edge */
-    scrollbar-width: none;  /* Скрывает скроллбар в Firefox */
-}
+        html, body {
+        ::-webkit-scrollbar {
+            display: none;
+        }
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        }
+        .scrollbar-none::-webkit-scrollbar {
+            display: none; /* Скрывает скроллбар в Chrome, Safari и Opera */
+        }
+        .scrollbar-none {
+        -ms-overflow-style: none;  /* Скрывает скроллбар в IE и Edge */
+            scrollbar-width: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* Скрывает скроллбар в IE и Edge */
+            scrollbar-width: none;  /* Скрывает скроллбар в Firefox */
+        }
 
-.no-scrollbar::-webkit-scrollbar {
-    display: none; /* Скрывает скроллбар в Chrome, Safari и Opera */
-}
+        .no-scrollbar::-webkit-scrollbar {
+            display: none; /* Скрывает скроллбар в Chrome, Safari и Opera */
+        }
         .main-container {
             background-color: #f9fafb;
         }
@@ -406,37 +406,37 @@ media-src https://meet.jit.si https:;
         }
 
         /* стили для анимации открытия фильтров */
-.fade-in-x {
-    animation: enterAnimationX 0.3s ease-out forwards;
-}
+        .fade-in-x {
+            animation: enterAnimationX 0.3s ease-out forwards;
+        }
 
-.fade-out-x {
-    animation: leaveAnimationX 0.2s ease-in forwards;
-}
+        .fade-out-x {
+            animation: leaveAnimationX 0.2s ease-in forwards;
+        }
 
-@keyframes enterAnimationX {
-    0% {
-        opacity: 0;
-        transform: translateY(-1rem);
-    }
-    100% {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
+        @keyframes enterAnimationX {
+            0% {
+                opacity: 0;
+                transform: translateY(-1rem);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
 
 
-@keyframes leaveAnimationX {
-    0% {
-        opacity: 1;
-        transform: translateY(0);
-    }
-    100% {
-        opacity: 0;
-        transform: translateY(-1rem);
-    }
-}
-/* стили для анимации открытия фильтров конец*/
+        @keyframes leaveAnimationX {
+            0% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-1rem);
+            }
+        }
+        /* стили для анимации открытия фильтров конец*/
         .chat-background {
             background-position: right top, center center;
             background-repeat: repeat, no-repeat;
@@ -802,7 +802,6 @@ media-src https://meet.jit.si https:;
     let selectedFiles = [];
     let allFiles = [];
     let currentPreviewFile = null;
-    let draggedTaskCard = null;
 
     window.selectedFiles = [];
     window.allFiles = [];
@@ -1762,26 +1761,6 @@ media-src https://meet.jit.si https:;
         });
     }
 
-    //УВЕДОМЛЕНИЯ
-    // !NOTI
-    // function showNotification(message, type = 'info') {
-    //        console.log('notifi app.blade')
-    //     const notification = document.createElement('div');
-    //     notification.className = `fixed top-4 right-4 p-4 rounded-lg shadow-lg z-50 transform transition-all duration-300 ${type === 'success' ? 'bg-green-500 text-white' : type === 'error' ? 'bg-red-500 text-white' : type === 'warning' ? 'bg-yellow-500 text-white' : 'bg-blue-500 text-white'}`;
-    //     notification.innerHTML = `<div class="flex items-center"><i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-circle' : type === 'warning' ? 'fa-exclamation-triangle' : 'fa-info-circle'} mr-2"></i><span>${message}</span></div>`;
-    //     document.body.appendChild(notification);
-    //     setTimeout(() => {
-    //         notification.style.transform = 'translateX(0)';
-    //     }, 100);
-    //     setTimeout(() => {
-    //         notification.style.transform = 'translateX(100%)';
-    //         setTimeout(() => {
-    //             if (notification.parentNode) notification.parentNode.removeChild(notification);
-    //         }, 300);
-    //     }, 5000);
-    // }
-
-    // DRAG AND DROP ДЛЯ ЗАДАЧ
 
     function mapStatusForServer(status) {
         const statusMap = {
@@ -1862,167 +1841,6 @@ media-src https://meet.jit.si https:;
             }
         });
     }
-
-    // БЫСТРОЕ ДОБАВЛЕНИЕ ЗАДАЧИ
-    // !ЕСЛИ БУДУТ ПРОБЛЕМЫ РАССКОМЕНТИРОВАТЬ, ЗАКОММЕНТИРОВАЛ ПОТОМУ ЧТО ВНИЗУ УЖЕ НАПИСАН ТОЧНО ТАКОЙ ЖЕ КОД
-//     function showQuickAddForm() {
-//                 console.log('show1')
-//         const showBtn = document.getElementById('showQuickAddBtn');
-//         const form = document.getElementById('quickAddForm');
-//         const formInner = document.getElementById('quickAddFormInner');
-
-//         if (showBtn && form && formInner) {
-//             showBtn.classList.add('hidden');
-//             form.classList.remove('hidden');
-
-//             // Анимация появления
-//             setTimeout(() => {
-//                 formInner.classList.remove('scale-95', 'opacity-0');
-//                 formInner.classList.add('scale-100', 'opacity-100');
-//             }, 10);
-
-//             // Фокусируемся на поле ввода названия
-//             setTimeout(() => {
-//                 document.getElementById('quickTaskName').focus();
-//             }, 200);
-//         }
-//     }
-
-//     function hideQuickAddForm() {
-//                 console.log('hide1')
-//         const showBtn = document.getElementById('showQuickAddBtn');
-//         const form = document.getElementById('quickAddForm');
-//         const formInner = document.getElementById('quickAddFormInner');
-
-//         if (formInner) {
-//             formInner.classList.remove('scale-100', 'opacity-100');
-//             formInner.classList.add('scale-95', 'opacity-0');
-//         }
-
-//         setTimeout(() => {
-//             if (form && showBtn) {
-//                 form.classList.add('hidden');
-//                 showBtn.classList.remove('hidden');
-//             }
-//         }, 200);
-
-//         // Очищаем форму
-//         document.getElementById('quickTaskName').value = '';
-//         document.getElementById('quickTaskDescription').value = '';
-//         document.getElementById('quickTaskDeadline').value = '';
-//         document.getElementById('quickTaskPriority').value = 'средний';
-//     }
-
-//     async function createQuickTask() {
-//         const taskName = document.getElementById('quickTaskName').value.trim();
-
-//         if (!taskName) {
-//             const input = document.getElementById('quickTaskName');
-//             input.classList.add('shake');
-//             input.style.border = '2px solid #ef4444';
-//             setTimeout(() => {
-//                 input.classList.remove('shake');
-//                 input.style.border = '';
-//             }, 500);
-//             showNotification('Пожалуйста, укажите название задачи', 'error');
-//             document.getElementById('quickTaskName').focus();
-//             return;
-//         }
-
-//         const submitBtn = document.querySelector('#quickAddForm button[onclick="createQuickTask()"]');
-//         const originalText = submitBtn?.innerHTML;
-
-//         if (submitBtn) {
-//             submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i><span>Создание...</span>';
-//             submitBtn.disabled = true;
-//         }
-
-//         try {
-//             const formData = new FormData();
-//             formData.append('name', taskName);
-//             formData.append('description', document.getElementById('quickTaskDescription').value);
-//             formData.append('priority', document.getElementById('quickTaskPriority').value);
-//             formData.append('deadline', document.getElementById('quickTaskDeadline').value || '');
-//             formData.append('status', 'назначена');
-//             formData.append('is_personal', '1');
-//             formData.append('_token', '{{ csrf_token() }}');
-
-//             @if(auth()->check())
-//             formData.append('user_id', '{{ auth()->id() }}');
-//             formData.append('author_id', '{{ auth()->id() }}');
-//             @endif
-
-//             const response = await fetch('/tasks/personal/store', {
-//                 method: 'POST',
-//                 headers: {
-//                     'Accept': 'application/json',
-//                     'X-CSRF-TOKEN': '{{ csrf_token() }}'
-//                 },
-//                 body: formData
-//             });
-
-//             const data = await response.json();
-
-//             if (data.success) {
-//                 showNotification('Задача "' + escapeHtml(taskName) + '" успешно создана!', 'success');
-//                 hideQuickAddForm();
-
-//                 // Просто перезагружаем страницу для обновления списка задач
-//                 setTimeout(() => {
-//                     location.reload();
-//                 }, 1000);
-//             } else {
-//                 showNotification(data.message || 'Ошибка при создании задачи', 'error');
-//             }
-//         } catch (error) {
-//             console.error('Ошибка:', error);
-//             showNotification('Ошибка при создании задачи: ' + error.message, 'error');
-//         } finally {
-//             if (submitBtn) {
-//                 submitBtn.innerHTML = originalText;
-//                 submitBtn.disabled = false;
-//             }
-//         }
-//     }
-
-//     // Добавляем поддержку Enter и Escape
-//     document.addEventListener('DOMContentLoaded', function () {
-//         const quickTaskName = document.getElementById('quickTaskName');
-//         if (quickTaskName) {
-//             quickTaskName.addEventListener('keypress', function (e) {
-//                 if (e.key === 'Enter' && !e.shiftKey) {
-//                     e.preventDefault();
-//                     createQuickTask();
-//                 }
-//             });
-//         }
-
-//         // Escape для закрытия формы
-//         document.addEventListener('keydown', function (e) {
-//             if (e.key === 'Escape') {
-//                 const form = document.getElementById('quickAddForm');
-//                 if (form && !form.classList.contains('hidden')) {
-//                     hideQuickAddForm();
-//                 }
-//             }
-//         });
-//     });
-
-//     // Эффект встряски для инпутов
-//     const style = document.createElement('style');
-//     style.textContent = `
-//     @keyframes shake {
-//         0%, 100% { transform: translateX(0); }
-//         25% { transform: translateX(-5px); }
-//         75% { transform: translateX(5px); }
-//     }
-//     .shake {
-//         animation: shake 0.3s ease-in-out;
-//     }
-// `;
-//     document.head.appendChild(style);
-
-    // Конец быстрого добавления
 </script>
 
 <script>
@@ -2036,10 +1854,6 @@ media-src https://meet.jit.si https:;
             document.getElementById('newUserModal').classList.remove('hidden');
         });
 
-    // function userProfileModal() {
-    //     currentModalType = 'user';
-    //     document.getElementById('userProfileModal').classList.remove('hidden');
-    // }
 
 
     // Закрытие модальных окон
@@ -2058,52 +1872,6 @@ media-src https://meet.jit.si https:;
         document.getElementById('userForm').reset();
     }
 
-
-    // Перетаскивание задач
-    let draggedTask = null;
-
-    document.querySelectorAll('.task-card').forEach(task => {
-        task.addEventListener('dragstart', function () {
-            draggedTask = this;
-            setTimeout(() => {
-                this.style.opacity = '0.5';
-            }, 0);
-        });
-
-        task.addEventListener('dragend', function () {
-            setTimeout(() => {
-                this.style.opacity = '1';
-                draggedTask = null;
-            }, 0);
-        });
-    });
-
-    document.querySelectorAll('.board-column').forEach(column => {
-
-        column.addEventListener('drop', function (e) {
-            e.preventDefault();
-
-            if (draggedTask) {
-                const status = this.getAttribute('data-status');
-                const taskContainer = this.querySelector('.task-container');
-
-                // Обновляем статус задачи в данных
-                const taskId = draggedTask.getAttribute('data-task');
-                // FIXME: appData нигде не создан, в консоли ошибка
-                const task = appData.tasks.find(t => t.id == taskId);
-                // const task = null;
-                if (task) {
-                    task.status = status;
-                }
-
-                // Перемещаем задачу в новый контейнер
-                taskContainer.appendChild(draggedTask);
-
-                // Обновляем счетчики задач
-                updateTaskCounters();
-            }
-        });
-    });
 
     // Обновление счетчиков задач
     function updateTaskCounters() {
@@ -2157,39 +1925,6 @@ media-src https://meet.jit.si https:;
         return;
     }
     }
-    // Закрыть модальное окно просмотра задачи
-    // function closeTaskViewModal() {
-    //     console.log('app.blade.php')
-    //     const modal = document.getElementById('taskViewModal');
-    //     const content = document.getElementById('taskModalContent');
-
-    //     if (modal) {
-    //         modal.classList.add('hidden');
-    //         modal.style.backdropFilter = '';
-    //     }
-
-    //     if (content) {
-    //         content.innerHTML = `
-    //         <div class="text-center py-8">
-    //             <i class="fas fa-spinner fa-spin text-3xl text-gray-400"></i>
-    //             <p class="text-gray-500 mt-2">Загрузка задачи...</p>
-    //         </div>
-    //     `;
-    //     }
-
-    //     // Убираем ID задачи из URL, возвращаемся к /team/tasks или на предыдущую страницу
-    //     const currentPath = window.location.pathname;
-
-    //     // Если в URL есть /tasks/число или /tasks/page/число
-    //     if (currentPath.match(/\/tasks\/(page\/)?\d+/)) {
-    //         // Возвращаемся на страницу со списком задач
-    //         window.history.pushState({}, '', '/team/tasks');
-    //     } else {
-    //         // Иначе просто назад
-    //         window.history.back();
-    //     }
-    //      document.body.classList.remove('overflow-y-hidden')
-    // }
 
     // Обрабатываем кнопку "Назад" в браузере
     window.addEventListener('popstate', function (event) {
@@ -2208,26 +1943,6 @@ media-src https://meet.jit.si https:;
         }
     });
 
-    // // Закрытие по клику на фон
-    // document.addEventListener('click', function (e) {
-    //     const modal = document.getElementById('taskViewModal');
-    //     if (e.target === modal) {
-    //         closeTaskViewModal('/team/tasks');
-    //     }
-    // });
-
-    // При загрузке страницы проверяем URL и открываем модалку если нужно
-    // document.addEventListener('DOMContentLoaded', function () {
-    //     const match = window.location.pathname.match(/\/tasks\/(\d+)/);
-
-    //     if (match && !window.location.pathname.includes('/page/')) {
-    //         const taskId = match[1];
-    //         // Открываем модальное окно с задачей
-    //         setTimeout(function () {
-    //             openTaskViewModal(taskId,{urlPrefix:'/hh4'});
-    //         }, 100);
-    //     }
-    // });
 
     // При загрузке страницы проверяем, не открыта ли прямая ссылка
     document.addEventListener('DOMContentLoaded', function () {
@@ -2427,41 +2142,6 @@ media-src https://meet.jit.si https:;
     }
 
     // ==================== ПОДЗАДАЧИ ====================
-
-
-    // ==================== ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК (КОММЕНТАРИИ / ПОДЗАДАЧИ) ====================
-    // function switchTaskTab(tab) {
-    //     const commentsTab = document.getElementById('commentsTab');
-    //     const subtasksTab = document.getElementById('subtasksTab');
-    //     const commentsBtn = document.getElementById('tabCommentsBtn');
-    //     const subtasksBtn = document.getElementById('tabSubtasksBtn');
-
-    //     if (!commentsTab || !subtasksTab) return;
-
-    //     if (tab === 'comments') {
-    //         commentsTab.classList.remove('hidden');
-    //         subtasksTab.classList.add('hidden');
-    //         if (commentsBtn) {
-    //             commentsBtn.classList.add('border-green-500', 'text-green-600');
-    //             commentsBtn.classList.remove('border-transparent', 'text-gray-500');
-    //         }
-    //         if (subtasksBtn) {
-    //             subtasksBtn.classList.remove('border-green-500', 'text-green-600');
-    //             subtasksBtn.classList.add('border-transparent', 'text-gray-500');
-    //         }
-    //     } else {
-    //         commentsTab.classList.add('hidden');
-    //         subtasksTab.classList.remove('hidden');
-    //         if (subtasksBtn) {
-    //             subtasksBtn.classList.add('border-green-500', 'text-green-600');
-    //             subtasksBtn.classList.remove('border-transparent', 'text-gray-500');
-    //         }
-    //         if (commentsBtn) {
-    //             commentsBtn.classList.remove('border-green-500', 'text-green-600');
-    //             commentsBtn.classList.add('border-transparent', 'text-gray-500');
-    //         }
-    //     }
-    // }
  function switchTaskTab(tab) {
      console.log('switchTaskTab2',tab)
         const commentsTab = document.getElementById('commentsTab');
@@ -3015,7 +2695,7 @@ media-src https://meet.jit.si https:;
     .shake {
         animation: shake 0.3s ease-in-out;
     }
-`;
+    `;
     document.head.appendChild(style1);
 
      // Конец быстрого добавления
