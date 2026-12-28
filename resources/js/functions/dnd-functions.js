@@ -9,8 +9,48 @@ import { updateColumnCounters } from "../helpers/helpers";
 
 let draggedItem = null;
 let swiperSlideTimeout = null;
+const USE_CUSTOM_GHOST= true;
+const emptyImg = new Image();
+emptyImg.src = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 
-// Карта сопоставления data-status -> статус в Laravel
+let ghost = null;
+let grab = { x: 0, y: 0 };
+
+function moveGhost(e) {
+    if (!ghost) return;
+    ghost.style.transform =
+        `translate(${e.clientX - grab.x}px, ${e.clientY - grab.y}px) rotate(2deg) scale(1.03)`;
+}
+
+function createGhost(card, e) {
+    const r = card.getBoundingClientRect();
+    grab = { x: e.clientX - r.left, y: e.clientY - r.top };
+
+    ghost = card.cloneNode(true);
+    ghost.removeAttribute('data-task');
+    ghost.querySelector('.task-menu')?.remove();
+
+    Object.assign(ghost.style, {
+        position: 'fixed', top: '0', left: '0', margin: '0',
+        width: `${r.width}px`, height: `${r.height}px`,
+        zIndex: '9999', pointerEvents: 'none',
+        boxShadow: '0 20px 25px -5px rgba(0,0,0,.25)',
+        transition: 'none',
+        willChange: 'transform',
+        left: '0',
+        top: '0',
+    });
+    document.body.appendChild(ghost);
+    moveGhost(e);
+    document.addEventListener('dragover', moveGhost);
+}
+
+function removeGhost() {
+    document.removeEventListener('dragover', moveGhost);
+    ghost?.remove();
+    ghost = null;
+}
+
 const STATUS_MAP = {
     'new': 'назначена',
     'in-progress': 'в работе',
@@ -27,6 +67,7 @@ function applyDoneStyle(card) {
 }
 
 function finishDrag(card = draggedItem) {
+    removeGhost();
     if (card) {
         applyDoneStyle(card);
     }
@@ -70,14 +111,18 @@ export function initDragAndDrop(isPersonal,isLeaderFlag) {
 function dragStart(e) {
     draggedItem = this;
     e.dataTransfer.setData('text/plain', this.dataset.task);
+
+    if (USE_CUSTOM_GHOST) {
+        createGhost(this, e);
+        e.dataTransfer.setDragImage(emptyImg, 0, 0);
+    } else {
+        e.dataTransfer.setDragImage(this, 0, 0);
+    }
+
     this.style.opacity = '0.5';
 
     if (window.mySwiper && typeof window.mySwiper.detachEvents === 'function') {
         window.mySwiper.detachEvents();
-    }
-
-    if (e.dataTransfer.setDragImage) {
-        e.dataTransfer.setDragImage(this, 0, 0);
     }
 }
 

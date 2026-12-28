@@ -66,9 +66,21 @@
         @endforeach
     </div>
 
-    <!-- Панель фильтров -->
-     @if($hasBg)
-     <form method="GET" action="{{ route('reports.index') }}" class="relative z-[9] backdrop-blur-md bg-black/20 shadow-sm rounded-xl p-4 mb-6 flex flex-wrap items-end gap-3 print:hidden">
+  <!-- Панель фильтров -->
+@php
+    $variant = $hasBg ? 'dark' : 'light';
+    $formTheme = $hasBg
+        ? 'backdrop-blur-md bg-black/20'
+        : 'bg-white border border-slate-200';
+    $gridCols = $type !== 'departments'
+        ? 'lg:grid-cols-5'
+        : 'lg:grid-cols-4';
+@endphp
+
+<form method="GET"
+      action="{{ route('reports.index') }}"
+      class="relative z-[9] {{ $formTheme }} shadow-sm rounded-xl p-4 mb-6 grid grid-cols-1 sm:grid-cols-2 {{ $gridCols }} items-end gap-3 print:hidden">
+
     <input type="hidden" name="type" value="{{ $type }}">
 
     <x-form.input
@@ -76,7 +88,7 @@
         name="date_from"
         label="С даты"
         :value="$dateFrom"
-        variant="dark"
+        :variant="$variant"
         inputClass="!py-2"
         class="w-full"
     />
@@ -86,7 +98,7 @@
         name="date_to"
         label="По дату"
         :value="$dateTo"
-        variant="dark"
+        :variant="$variant"
         inputClass="!py-2"
         class="w-full"
     />
@@ -94,84 +106,31 @@
     <x-ui.select
         name="department_id"
         label="Отдел"
-        variant="dark"
+        :variant="$variant"
         :selected="$departmentId"
         :options="$departments->pluck('name', 'id')->prepend('Все отделы', '')"
-        class="min-w-[180px] w-full"
+        class="w-full"
     />
 
     @if($type !== 'departments')
         <x-ui.select
             name="user_id"
             label="Сотрудник"
-            variant="dark"
+            :variant="$variant"
             :selected="$userId"
             :options="$employees->pluck('name', 'id')->prepend('Все сотрудники', '')"
-            class="min-w-[190px] w-full"
+            class="w-full"
         />
     @endif
 
     <x-ui.button
         type="submit"
         variant="primary"
-        class="!px-4 !py-2 !rounded-lg cursor-pointer"
+        class="w-full justify-center !px-4 !py-2 !rounded-lg cursor-pointer {{ $type !== 'departments' ? 'sm:col-span-2 lg:col-span-1' : '' }}"
     >
         Сформировать
     </x-ui.button>
 </form>
-@else
-    <form method="GET" action="{{ route('reports.index') }}" class="relative z-[9] bg-white border border-slate-200 shadow-sm rounded-xl p-4 mb-6 flex flex-wrap items-end gap-3 print:hidden">
-    <input type="hidden" name="type" value="{{ $type }}">
-
-    <x-form.input
-        type="date"
-        name="date_from"
-        label="С даты"
-        :value="$dateFrom"
-        variant="light"
-        inputClass="!py-2"
-        class="w-full"
-    />
-
-    <x-form.input
-        type="date"
-        name="date_to"
-        label="По дату"
-        :value="$dateTo"
-        variant="light"
-        inputClass="!py-2"
-        class="w-full"
-    />
-
-    <x-ui.select
-        name="department_id"
-        label="Отдел"
-        variant="light"
-        :selected="$departmentId"
-        :options="$departments->pluck('name', 'id')->prepend('Все отделы', '')"
-        class="min-w-[180px] w-full"
-    />
-
-    @if($type !== 'departments')
-        <x-ui.select
-            name="user_id"
-            label="Сотрудник"
-            variant="light"
-            :selected="$userId"
-            :options="$employees->pluck('name', 'id')->prepend('Все сотрудники', '')"
-            class="min-w-[190px] w-full"
-        />
-    @endif
-
-    <x-ui.button
-        type="submit"
-        variant="primary"
-        class="!px-4 !py-2 !rounded-lg cursor-pointer"
-    >
-        Сформировать
-    </x-ui.button>
-</form>
-@endif
     <!-- Таблица отчёта -->
     <div class="w-full rounded-xl overflow-hidden {{ $cardClass }}">
         <div class="px-5 py-3.5 flex items-center justify-between border-b {{ $hasBg ? 'border-white/10 bg-white/5' : 'border-gray-200/80 bg-gray-50/70' }}">

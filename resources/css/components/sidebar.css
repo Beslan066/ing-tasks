@@ -127,7 +127,7 @@
 
 @media(min-width: 638px) {
     .sidebar {
-        transition: max-width 0.3s ease-in-out;
+        transition: all 0.3s ease-in-out;
     }
 
     .main-container.sidebar-mode-collapsed {

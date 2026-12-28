@@ -178,7 +178,7 @@
         @scroll.window.capture="open && $event.target !== $refs.list && place()"
     @endif
     @keydown.escape="if (open) { $event.stopPropagation(); close(); $refs.button.focus() }"
-    {{ $attributes->merge(['class' => 'space-y-1.5']) }}
+    {{ $attributes->merge(['class' => $label ? 'space-y-1.5' : '']) }}
 >
     @if ($label)
         <label for="{{ $id }}-button" class="block {{ $t['label'] }} text-[13px] font-medium max-[500px]:text-[12px]">

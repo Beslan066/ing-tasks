@@ -132,7 +132,7 @@
                 <!-- Выпадающая панель фильтров -->
                 <div
                     id="filtersDropdown"
-                    class="hidden absolute left-0 top-full mt-2 w-80 bg-white rounded-lg shadow-xl border z-50 max-[500px]:w-[95vw] max-[500px]:left-[-100%] max-[500px]:transform max-[500px]:translate-x-[5%] max-[450px]:left-[-0%] max-[450px]:translate-x-[0%]"
+                    class="hidden absolute left-0 top-full mt-2 w-80 bg-white rounded-lg shadow-xl border z-[3] max-[500px]:w-[95vw] max-[500px]:left-[-100%] max-[500px]:transform max-[500px]:translate-x-[5%] max-[450px]:left-[-0%] max-[450px]:translate-x-[0%]"
                 >
                     <div class="p-4 border-b border-gray-100">
                         <div class="flex justify-between items-center">
@@ -444,53 +444,51 @@
                         >
                             <div class="p-4 space-y-4">
                                 <div class="relative">
-                                    <i
-                                        class="fas fa-tasks absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 text-sm"
-                                    ></i>
+                                    <i class="fas fa-tasks absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm pointer-events-none"></i>
                                     <input
                                         type="text"
                                         id="quickTaskName"
                                         placeholder="Что нужно сделать?"
-                                        class="w-full pl-10 pr-4 py-3 bg-gray-50 border-0 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:bg-white transition-all duration-200 text-sm"
                                         autocomplete="off"
+                                        class="w-full h-[42px] pl-10 pr-4 bg-slate-50/50 border border-slate-200 hover:border-slate-300 rounded-xl text-sm text-slate-700 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all duration-200"
                                     />
                                 </div>
 
                                 <div class="grid grid-cols-2 gap-3">
-                               <x-ui.select
-                                    id="quickTaskPriority"
-                                    variant="light"
-                                    aria-label="Приоритет задачи"
-                                    class="w-full"
-                                    :selected="$priority ?? 'средний'"
-                                    :options="[
-                                        'низкий' => 'Низкий',
-                                        'средний' => '⚡ Средний',
-                                        'высокий' => 'Высокий',
-                                        'критический' => 'Критический',
-                                    ]"
-                                />
                                     <div class="relative">
-                                        <i
-                                            class="fas fa-calendar-alt absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 text-sm"
-                                        ></i>
+                                        <i class="fas fa-flag absolute left-3 top-1/2 -translate-y-1/2 z-10 text-slate-400 text-sm pointer-events-none"></i>
+                                        <x-ui.select
+                                            id="quickTaskPriority"
+                                            variant="light"
+                                            aria-label="Приоритет задачи"
+                                            class="w-full [&_button]:h-[42px] [&_button]:pl-10"
+                                            :selected="$priority ?? 'средний'"
+                                            :options="[
+                                                'низкий' => 'Низкий',
+                                                'средний' => 'Средний',
+                                                'высокий' => 'Высокий',
+                                                'критический' => 'Критический',
+                                            ]"
+                                        />
+                                    </div>
+
+                                    <div class="relative">
+                                        <i class="fas fa-calendar-alt absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm pointer-events-none"></i>
                                         <input
                                             type="datetime-local"
                                             id="quickTaskDeadline"
-                                            class="w-full pl-10 pr-4 py-2.5 bg-gray-50 border-0 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:bg-white transition-all duration-200 text-sm cursor-pointer"
+                                            class="w-full h-[42px] pl-10 pr-3 bg-slate-50/50 border border-slate-200 hover:border-slate-300 rounded-xl text-sm text-slate-700 cursor-pointer focus:outline-none focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all duration-200"
                                         />
                                     </div>
                                 </div>
 
                                 <div class="relative">
-                                    <i
-                                        class="fas fa-align-left absolute left-3 top-3 text-gray-400 text-sm"
-                                    ></i>
+                                    <i class="fas fa-align-left absolute left-3 top-3.5 text-slate-400 text-sm pointer-events-none"></i>
                                     <textarea
                                         id="quickTaskDescription"
                                         rows="2"
                                         placeholder="Добавить описание..."
-                                        class="w-full pl-10 pr-4 py-2 bg-gray-50 border-0 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:bg-white transition-all duration-200 text-sm resize-none"
+                                        class="block w-full pl-10 pr-4 py-2.5 bg-slate-50/50 border border-slate-200 hover:border-slate-300 rounded-xl text-sm text-slate-700 placeholder:text-slate-400 resize-none focus:outline-none focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all duration-200"
                                     ></textarea>
                                 </div>
 
