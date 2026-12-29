@@ -628,30 +628,38 @@ class HomeController extends Controller
      * Страница со всеми задачами команды (архив)
      */
     public function allTeamTasks(Request $request)
-    {
-        $user = Auth::user();
+        {
+            $user = Auth::user();
 
-        // Получаем все задачи пользователя с пагинацией
-        $allTasks = Task::with(['author', 'department', 'category', 'files'])
-            ->where('company_id', $user->company_id)
-            ->where('is_personal', 0)
-            ->orderBy('created_at', 'desc')
-            ->paginate(10); // По 20 задач на странице
+            $baseQuery = Task::where('company_id', $user->company_id)
+                ->where('is_personal', 0);
 
-        // Статистика по статусам
-        $stats = [
-            'total' => Task::where('user_id', $user->id)->count(),
-            'new' => Task::where('user_id', $user->id)->where('status', 'назначена')->count(),
-            'in_progress' => Task::where('user_id', $user->id)->where('status', 'в работе')->count(),
-            'review' => Task::where('user_id', $user->id)->where('status', 'на проверке')->count(),
-            'done' => Task::where('user_id', $user->id)->where('status', 'выполнена')->count(),
-            'archived' => Task::onlyTrashed()->where('user_id', $user->id)->count(), // если есть мягкое удаление
-        ];
+            $allTasks = (clone $baseQuery)
+                ->with(['author', 'department', 'category', 'files'])
+                ->orderBy('created_at', 'desc')
+                ->paginate(10)
+                ->withQueryString();
 
-        // 1. Получаем ID задачи из GET-параметра ?open_task=...
-        $openTaskId = $request->get('open_task');
+            $statusCounts = (clone $baseQuery)
+                ->selectRaw('status, count(*) as count')
+                ->groupBy('status')
+                ->pluck('count', 'status');
 
-        // 2. Передаем в view 'frontend.tasks.all-team-task' переменную openTaskId
-        return view('frontend.tasks.all-team-task', compact('user', 'allTasks', 'stats', 'openTaskId'));
-    }
+            $stats = [
+                'total'       => $statusCounts->sum(),
+                'new'         => $statusCounts->get('назначена', 0),
+                'in_progress' => $statusCounts->get('в работе', 0),
+                'review'      => $statusCounts->get('на проверке', 0),
+                'done'        => $statusCounts->get('выполнена', 0),
+                'archived'    => Task::onlyTrashed()
+                    ->where('company_id', $user->company_id)
+                    ->where('is_personal', 0)
+                    ->count(),
+            ];
+
+
+            $openTaskId = $request->get('open_task');
+
+            return view('frontend.tasks.all-team-task', compact('user', 'allTasks', 'stats', 'openTaskId'));
+        }
 }

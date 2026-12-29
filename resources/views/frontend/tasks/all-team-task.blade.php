@@ -28,10 +28,10 @@
                         </nav>
             <div class="max-[500px]:hidden">
                 @if($backgroundEnabled && $backgroundImage)
-                    <h2 class="text-3xl font-bold text-white">Все задачи компании</h2>
+                    <h2 class="text-3xl font-bold text-white">Все задачи команды</h2>
                     <p class="text-white text-sm">Архив всех ваших задач</p>
                 @else
-                    <h2 class="text-3xl font-bold text-[#16a34a]">Все задачи компании</h2>
+                    <h2 class="text-3xl font-bold text-[#16a34a]">Все задачи команды</h2>
                     <p class="text-gray-700 text-sm">Архив всех ваших задач</p>
                 @endif
             </div>
@@ -313,12 +313,15 @@
                         @endforeach
                         </tbody>
                     </table>
-                </div>
-
-                <!-- Пагинация -->
-                <div class="px-6 py-4">
+                         <!-- Пагинация -->
+               @if ($allTasks->hasPages())
+                <div class="px-6 py-4 border-t border-white/10">
                     {{ $allTasks->links() }}
                 </div>
+            @endif
+
+                </div>
+
             </div>
         @else
             <div>
@@ -404,11 +407,12 @@
                         @endforeach
                         </tbody>
                     </table>
-                </div>
-
-                <!-- Пагинация -->
-                <div class="px-6 py-4">
-                    {{ $allTasks->links() }}
+                         <!-- Пагинация -->
+                     @if ($allTasks->hasPages())
+                        <div class="px-6 py-4 border-t border-white/10">
+                            {{ $allTasks->links() }}
+                        </div>
+                    @endif
                 </div>
             </div>
         @endif
@@ -1197,10 +1201,6 @@ console.log('1')
 
         .board-column {
             min-height: 600px;
-        }
-
-        .hidden {
-            display: none;
         }
 
         .transition-all {
