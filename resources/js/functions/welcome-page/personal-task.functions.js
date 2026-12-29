@@ -4,8 +4,16 @@ let currentTaskId = null;
 export function openPersonalTaskModal() {
     const modal = document.getElementById("taskModal");
     const form = document.getElementById("taskForm");
-
     if (!modal || !form) return;
+
+    modal.classList.remove("hidden");
+
+    const titleInput = form.querySelector('input[name="name"]');
+    if (titleInput) {
+        requestAnimationFrame(() => {
+            titleInput.focus();
+        });
+    }
 
     // Отключаем HTML5 валидацию формы
     form.setAttribute("novalidate", "novalidate");
