@@ -150,7 +150,13 @@
             var quill = new Quill('#snow-editor', {
                 theme: 'snow',
                 modules: {
-                    toolbar: '#snow-toolbar'
+                    toolbar: '#snow-toolbar',
+                    keyboard: {
+                            bindings: {
+                                tab: false,
+                                'shift tab': false
+                            }
+                        }
                 },
                 placeholder: 'Введите содержание новости...'
             });

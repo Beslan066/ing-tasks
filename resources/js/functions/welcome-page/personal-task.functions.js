@@ -68,10 +68,12 @@ export function openPersonalTaskModal() {
     const statusField = document
         .querySelector('select[name="status"]')
         ?.closest(".space-y-2");
-
+    const authorField = document
+        .querySelector('#editTaskUser-field');
     if (executorField) executorField.style.display = "none";
     if (departmentField) departmentField.style.display = "none";
     if (statusField) statusField.style.display = "none";
+    if (authorField) authorField.style.display = "none";
 
     modal.classList.remove("hidden");
     document.body.classList.add("overflow-y-hidden");
@@ -134,7 +136,15 @@ export function closeTaskModal() {
     const statusField = document
         .querySelector('select[name="status"]')
         ?.closest(".space-y-2");
+    const authorField = document
+        .querySelector('#editTaskUser-field');
+    // const descriptionField = form.querySelector('#taskDescriptionEditor');
+    // const quillInstance = Quill.find(descriptionField);
 
+    // if (quillInstance) {
+    //     quillInstance.setText('');
+    // }
+    if (authorField) authorField.style.display = "block";
     if (executorField) executorField.style.display = "block";
     if (departmentField) departmentField.style.display = "block";
     if (statusField) statusField.style.display = "block";

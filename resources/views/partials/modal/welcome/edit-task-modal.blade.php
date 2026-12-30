@@ -255,7 +255,14 @@
                             [{ 'list': 'ordered'}, { 'list': 'bullet' }],
                             ['link', 'code-block'],
                             ['clean']
-                        ]
+                        ],
+                        keyboard: {
+                            bindings: {
+                                tab: false,
+                                'shift tab': false
+                            }
+                        }
+
                     }
                 });
 

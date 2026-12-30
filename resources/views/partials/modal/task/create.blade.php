@@ -63,14 +63,14 @@
                     label="Отдел"
                     placeholder="Выберите отдел"
                     :required="true"
-                    :options="collect($departments ?? [])->pluck('name', 'id')->all()"
+                    :options="collect($departments ?? [])->pluck('name', 'id')->prepend('Без отдела', '')->all()"
                 />
 
                 <x-form.input-select
                     name="category_id"
                     label="Категория"
                     placeholder="Выберите категорию"
-                    :options="collect($categories ?? [])->pluck('name', 'id')->all()"
+                    :options="collect($categories ?? [])->pluck('name', 'id')->prepend('Без категории', '')->all()"
                 />
             </div>
 
@@ -80,8 +80,8 @@
                         name="user_id"
                         id="editTaskUser"
                         label="Исполнитель"
-                        placeholder="Не назначено"
-                        :options="collect($assignableUsers ?? [])->pluck('name', 'id')->all()"
+                        placeholder="Не назначен"
+                        :options="collect($assignableUsers ?? [])->pluck('name', 'id')->prepend('Не назначен', '')->all()"
                         :selected="$task->user_id ?? null"
                     />
                 <div class="space-y-1.5">
